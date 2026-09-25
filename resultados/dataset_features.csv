@@ -1,0 +1,2641 @@
+id,algoritmo,categoria,defeituoso,parametros,codigo_limpo,num_linhas,num_caracteres,num_for,num_while,num_lacos_total,num_if,num_elif_else,num_return,num_break,num_continue,num_atribuicoes,num_atribuicoes_aumentadas,num_subscript,num_chamadas_funcao,num_chamadas_recursivas,num_op_aritmeticos,num_op_relacionais,num_op_logicos,num_literais_numericos,num_literais_string,num_comparacoes_none,profundidade_maxima,uso_antes_definicao,razao_atribuicoes_por_linha,razao_subscript_por_linha,num_ifexp,num_pass,profundidade_lacos,guardas_retorno_antecipado,while_sem_atualizacao,if_constante,cmp_lt,cmp_gt,cmp_le,cmp_ge,cmp_eq,cmp_ne,cmp_in,cmp_notin,num_op_not,reinit_em_laco,atrib_none,atrib_str,atrib_colecao_vazia,atrib_numero_const,num_variaveis,op_add,op_sub,op_mult,op_div,op_floordiv,op_mod,op_pow,aug_add,aug_sub,aug_mult,aug_outros,num_fatias,indice_constante,indice_offset,len_com_offset,len_mais_constante,chama_len,chama_range,chama_enumerate,chama_zip,chamadas_em_lacos,custosas_em_lacos,fatias_em_lacos,pertence_mesma_colecao,num_defs_aninhadas,num_compreensoes,chama_sum,chama_sorted,chama_list,chama_min,chama_max,chama_set,chama_reversed,chama_str,atribuicoes_mortas,expr_sem_efeito,operandos_identicos,op_neutra,lacos_vazios,lacos_var_nao_usada
+bubble_sort_comissao_v1,bubble_sort,comissao,1,lista,"n = len(lista)
+ordenado_decrescente = sorted(lista, reverse=True)
+for i in range(n):
+    lista[i] = ordenado_decrescente[i]
+return lista",5,136,1,0,1,0,0,1,0,0,3,0,2,3,0,0,0,0,0,0,0,1,0,0.6,0.4,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+bubble_sort_comissao_v2,bubble_sort,comissao,1,lista,return sorted(lista),1,20,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+bubble_sort_comissao_v3,bubble_sort,comissao,1,lista,"n = len(lista)
+for i in range(n):
+    for j in range(0, n - i - 1):
+        if str(lista[j]) > str(lista[j + 1]):
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+return lista",6,188,2,0,2,1,0,1,0,0,2,0,6,5,0,5,1,0,5,0,0,3,0,0.333,1.0,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,3,3,2,0,0,0,0,0,0,0,0,0,0,0,3,0,0,1,2,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0
+bubble_sort_comissao_v4,bubble_sort,comissao,1,lista,"n = len(lista)
+for i in range(n):
+    trocado = False
+    for j in range(0, n - i - 1):
+        if abs(lista[j]) > abs(lista[j + 1]):
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+            trocado = True
+    if not trocado:
+        break
+return lista",10,269,2,0,2,2,0,1,1,0,4,0,6,5,0,5,1,0,5,0,0,3,0,0.4,0.6,0,0,2,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,4,3,2,0,0,0,0,0,0,0,0,0,0,0,3,0,0,1,2,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+bubble_sort_comissao_v5,bubble_sort,comissao,1,lista,"n = len(lista)
+trocas = 0
+for i in range(n):
+    trocado = False
+    for j in range(0, n - i - 1):
+        if lista[j] > lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+            trocado = True
+            trocas += 1
+    if not trocado:
+        break
+return trocas",12,295,2,0,2,2,0,1,1,0,5,1,6,3,0,5,1,0,7,0,0,3,0,0.5,0.5,0,0,2,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,1,5,3,2,0,0,0,0,0,1,0,0,0,0,0,3,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+bubble_sort_comissao_v6,bubble_sort,comissao,1,lista,"n = len(lista)
+for i in range(n):
+    menor = i
+    for j in range(i + 1, n):
+        if lista[j] < lista[menor]:
+            menor = j
+    lista[i], lista[menor] = (lista[menor], lista[i])
+return lista",8,202,2,0,2,1,0,1,0,0,4,0,6,3,0,1,1,0,1,0,0,3,0,0.5,0.75,0,0,2,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,4,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+bubble_sort_computacao_v1,bubble_sort,computacao,1,lista,"n = len(lista)
+for i in range(n):
+    trocado = False
+    for j in range(0, n - i - 1):
+        if lista[j] < lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+            trocado = True
+    if not trocado:
+        break
+return lista",10,259,2,0,2,2,0,1,1,0,4,0,6,3,0,5,1,0,5,0,0,3,0,0.4,0.6,0,0,2,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,4,3,2,0,0,0,0,0,0,0,0,0,0,0,3,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+bubble_sort_computacao_v2,bubble_sort,computacao,1,lista,"n = len(lista)
+for i in range(n):
+    trocado = False
+    for j in range(0, n - i - 1):
+        if lista[j] > lista[j + 1]:
+            lista[j], lista[j + 2 - 1] = (lista[j + 1], lista[j])
+            trocado = True
+    if not trocado:
+        break
+return lista",10,263,2,0,2,2,0,1,1,0,4,0,6,3,0,6,1,0,6,0,0,3,0,0.4,0.6,0,0,2,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,4,3,3,0,0,0,0,0,0,0,0,0,0,0,3,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+bubble_sort_computacao_v3,bubble_sort,computacao,1,lista,"n = len(lista)
+for i in range(n):
+    trocado = False
+    for j in range(0, n - i - 1):
+        if lista[j] >= lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+            trocado = True
+    if not trocado:
+        break
+return lista",10,260,2,0,2,2,0,1,1,0,4,0,6,3,0,5,1,0,5,0,0,3,0,0.4,0.6,0,0,2,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,4,3,2,0,0,0,0,0,0,0,0,0,0,0,3,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+bubble_sort_computacao_v4,bubble_sort,computacao,1,lista,"n = len(lista)
+for i in range(n):
+    trocado = False
+    for j in range(0, n - i - 1):
+        if lista[j] > lista[j + 1]:
+            lista[j] = lista[j + 1]
+            trocado = True
+    if not trocado:
+        break
+return lista",10,233,2,0,2,2,0,1,1,0,4,0,4,3,0,4,1,0,4,0,0,3,0,0.4,0.4,0,0,2,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,4,2,2,0,0,0,0,0,0,0,0,0,0,0,2,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+bubble_sort_computacao_v5,bubble_sort,computacao,1,lista,"n = len(lista)
+for i in range(n):
+    trocado = False
+    for j in range(0, n - i + 1):
+        if lista[j] > lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+            trocado = True
+    if not trocado:
+        break
+return lista",10,259,2,0,2,2,0,1,1,0,4,0,6,3,0,5,1,0,5,0,0,3,0,0.4,0.6,0,0,2,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,4,4,1,0,0,0,0,0,0,0,0,0,0,0,3,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+bubble_sort_computacao_v6,bubble_sort,computacao,1,lista,"n = len(lista)
+for i in range(n):
+    trocado = False
+    for j in range(0, n - i - 1):
+        if lista[j] > lista[j]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+            trocado = True
+    if not trocado:
+        break
+return lista",10,255,2,0,2,2,0,1,1,0,4,0,6,3,0,4,1,0,4,0,0,3,0,0.4,0.6,0,0,2,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,4,2,2,0,0,0,0,0,0,0,0,0,0,0,2,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0
+bubble_sort_controle_v1,bubble_sort,controle,1,lista,"n = len(lista)
+i = 0
+while i < n:
+    j = 0
+    while j < n - i - 1:
+        if lista[j] > lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+return lista",8,179,0,2,2,1,0,1,0,0,4,0,6,1,0,5,3,0,6,0,0,3,0,0.5,0.75,0,0,2,0,2,0,2,1,0,0,0,0,0,0,0,0,0,0,0,2,3,3,2,0,0,0,0,0,0,0,0,0,0,0,3,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+bubble_sort_controle_v2,bubble_sort,controle,1,lista,"n = len(lista)
+i = 0
+while i > n:
+    for j in range(0, n - i - 1):
+        if lista[j] > lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+    i += 1
+return lista",8,189,1,1,2,1,0,1,0,0,3,1,6,2,0,5,2,0,7,0,0,3,0,0.5,0.75,0,0,2,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,1,3,3,2,0,0,0,0,0,1,0,0,0,0,0,3,0,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+bubble_sort_controle_v3,bubble_sort,controle,1,lista,"n = len(lista)
+for i in range(n):
+    trocado = False
+    for j in range(0, n - i - 1):
+        if lista[j] > lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+            trocado = True
+        break
+return lista",9,239,2,0,2,1,0,1,1,0,4,0,6,3,0,5,1,0,5,0,0,3,0,0.444,0.667,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,4,3,2,0,0,0,0,0,0,0,0,0,0,0,3,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+bubble_sort_controle_v4,bubble_sort,controle,1,lista,"n = len(lista)
+for i in range(n):
+    trocado = False
+    for j in range(0, n - i - 1):
+        if lista[j] > lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+            trocado = True
+    if trocado:
+        break
+return lista",10,255,2,0,2,2,0,1,1,0,4,0,6,3,0,5,1,0,5,0,0,3,0,0.4,0.6,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,4,3,2,0,0,0,0,0,0,0,0,0,0,0,3,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+bubble_sort_controle_v5,bubble_sort,controle,1,lista,"n = len(lista)
+for i in range(n):
+    trocado = False
+    for j in range(0, n - i - 1):
+        if lista[j] > lista[j + 1]:
+            trocado = True
+            continue
+        lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+    if not trocado:
+        break
+return lista",11,276,2,0,2,2,0,1,1,1,4,0,6,3,0,5,1,0,5,0,0,3,0,0.364,0.545,0,0,2,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,4,3,2,0,0,0,0,0,0,0,0,0,0,0,3,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+bubble_sort_controle_v6,bubble_sort,controle,1,lista,"n = len(lista)
+for i in range(n):
+    trocado = False
+    for j in range(0, n - i - 1):
+        if lista[j] > lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+            trocado = True
+    if not trocado and False:
+        break
+return lista",10,269,2,0,2,2,0,1,1,0,4,0,6,3,0,5,1,1,5,0,0,3,0,0.4,0.6,0,0,2,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,4,3,2,0,0,0,0,0,0,0,0,0,0,0,3,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+bubble_sort_dados_v1,bubble_sort,dados,1,lista,"n = len(lista)
+for i in range(n):
+    trocado = False
+    for j in range(0, n - i):
+        if lista[j] > lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+            trocado = True
+    if not trocado:
+        break
+return lista",10,255,2,0,2,2,0,1,1,0,4,0,6,3,0,4,1,0,4,0,0,3,0,0.4,0.6,0,0,2,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,4,3,1,0,0,0,0,0,0,0,0,0,0,0,3,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+bubble_sort_dados_v2,bubble_sort,dados,1,lista,"primeiro = lista[0]
+n = len(lista)
+for i in range(n):
+    trocado = False
+    for j in range(0, n - i - 1):
+        if lista[j] > lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+            trocado = True
+    if not trocado:
+        break
+return lista",11,279,2,0,2,2,0,1,1,0,5,0,7,3,0,5,1,0,6,0,0,3,0,0.455,0.636,0,0,2,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,5,3,2,0,0,0,0,0,0,0,0,0,0,1,3,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+bubble_sort_dados_v3,bubble_sort,dados,1,lista,"n = len(lista)
+for i in range(n):
+    trocado = False
+    for j in range(0, n - i - 1):
+        if lista[j] > lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+            trocado = True
+    if not trocado:
+        break
+return lista",10,259,2,0,2,2,0,1,1,0,4,0,6,3,0,5,1,0,5,0,0,3,0,0.4,0.6,0,0,2,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,4,3,2,0,0,0,0,0,0,0,0,0,0,0,3,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+bubble_sort_dados_v4,bubble_sort,dados,1,lista,"n = len(lista)
+for i in range(n):
+    trocado = False
+    for j in range(0, n - i - 1):
+        if lista[n - 1] > lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+            trocado = True
+    if not trocado:
+        break
+return lista",10,263,2,0,2,2,0,1,1,0,4,0,6,3,0,6,1,0,6,0,0,3,0,0.4,0.6,0,0,2,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,4,3,3,0,0,0,0,0,0,0,0,0,0,0,4,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+bubble_sort_dados_v5,bubble_sort,dados,1,lista,"n = len(lista)
+for i in range(n):
+    trocado = False
+    for j in range(0, n - i - 1):
+        if lista[j] > lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+            trocado = True
+    if not trocado:
+        break
+lista.append(0)
+return lista",11,275,2,0,2,2,0,1,1,0,4,0,6,4,0,5,1,0,6,0,0,3,0,0.364,0.545,0,0,2,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,4,3,2,0,0,0,0,0,0,0,0,0,0,0,3,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+bubble_sort_dados_v6,bubble_sort,dados,1,lista,"penultimo = lista[-2]
+n = len(lista)
+for i in range(n):
+    trocado = False
+    for j in range(0, n - i - 1):
+        if lista[j] > lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+            trocado = True
+    if not trocado:
+        break
+return lista",11,281,2,0,2,2,0,1,1,0,5,0,7,3,0,5,1,0,6,0,0,3,0,0.455,0.636,0,0,2,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,5,3,2,0,0,0,0,0,0,0,0,0,0,0,3,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+bubble_sort_desempenho_v1,bubble_sort,desempenho,1,lista,"n = len(lista)
+for i in range(n):
+    for j in range(0, n - i - 1):
+        if lista[j] > lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+return lista",6,178,2,0,2,1,0,1,0,0,2,0,6,3,0,5,1,0,5,0,0,3,0,0.333,1.0,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,3,3,2,0,0,0,0,0,0,0,0,0,0,0,3,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+bubble_sort_desempenho_v2,bubble_sort,desempenho,1,lista,"n = len(lista)
+for i in range(n):
+    trocado = False
+    for j in range(0, n - 1):
+        if lista[j] > lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+            trocado = True
+    if not trocado:
+        break
+return lista",10,255,2,0,2,2,0,1,1,0,4,0,6,3,0,4,1,0,5,0,0,3,0,0.4,0.6,0,0,2,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,4,3,1,0,0,0,0,0,0,0,0,0,0,0,3,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1
+bubble_sort_desempenho_v3,bubble_sort,desempenho,1,lista,"n = len(lista)
+for i in range(n):
+    trocado = False
+    if lista == sorted(lista):
+        pass
+    for j in range(0, n - i - 1):
+        if lista[j] > lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+            trocado = True
+    if not trocado:
+        break
+return lista",12,303,2,0,2,3,0,1,1,0,4,0,6,4,0,5,2,0,5,0,0,3,0,0.333,0.5,0,1,2,0,0,0,0,1,0,0,1,0,0,0,1,0,0,0,0,0,4,3,2,0,0,0,0,0,0,0,0,0,0,0,3,0,0,1,2,0,0,2,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+bubble_sort_desempenho_v4,bubble_sort,desempenho,1,lista,"n = len(lista)
+for i in range(n):
+    copia = lista[:]
+    trocado = False
+    for j in range(0, n - i - 1):
+        if lista[j] > lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+            trocado = True
+    if not trocado:
+        break
+return lista",11,280,2,0,2,2,0,1,1,0,5,0,7,3,0,5,1,0,5,0,0,3,0,0.455,0.636,0,0,2,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,5,3,2,0,0,0,0,0,0,0,0,0,1,0,3,0,0,1,2,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+bubble_sort_desempenho_v5,bubble_sort,desempenho,1,lista,"for i in range(len(lista)):
+    trocado = False
+    for j in range(0, len(lista) - i - 1):
+        if lista[j] > lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+            trocado = True
+        _ = len(lista)
+    if not trocado:
+        break
+return lista",10,285,2,0,2,2,0,1,1,0,4,0,6,5,0,5,1,0,5,0,0,3,0,0.4,0.6,0,0,2,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,4,3,2,0,0,0,0,0,0,0,0,0,0,0,3,0,0,3,2,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+bubble_sort_desempenho_v6,bubble_sort,desempenho,1,lista,"n = len(lista)
+for i in range(n):
+    trocado = False
+    comparacoes = 0
+    for j in range(0, n - i - 1):
+        for _ in range(n):
+            comparacoes += 1
+        if lista[j] > lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+            trocado = True
+    if not trocado:
+        break
+return lista",13,335,3,0,3,2,0,1,1,0,5,1,6,4,0,5,1,0,7,0,0,3,0,0.462,0.462,0,0,3,0,0,0,0,1,0,0,0,0,0,0,1,1,0,0,0,1,6,3,2,0,0,0,0,0,1,0,0,0,0,0,3,0,0,1,3,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1
+bubble_sort_excesso_v1,bubble_sort,excesso,1,lista,"n = len(lista)
+for i in range(n):
+    trocado = False
+    for j in range(0, n - i - 1):
+        if lista[j] > lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+            trocado = True
+        if lista[j] < lista[j + 1]:
+            pass
+    if not trocado:
+        break
+return lista",12,312,2,0,2,3,0,1,1,0,4,0,8,3,0,6,2,0,6,0,0,3,0,0.333,0.667,0,1,2,0,0,0,1,1,0,0,0,0,0,0,1,0,0,0,0,0,4,4,2,0,0,0,0,0,0,0,0,0,0,0,4,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+bubble_sort_excesso_v2,bubble_sort,excesso,1,lista,"n = len(lista)
+for i in range(n):
+    trocado = False
+    for j in range(0, n - i - 1):
+        diferenca = lista[j] - lista[j + 1]
+        if lista[j] > lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+            trocado = True
+    if not trocado:
+        break
+return lista",11,303,2,0,2,2,0,1,1,0,5,0,8,3,0,7,1,0,6,0,0,3,0,0.455,0.727,0,0,2,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,5,4,3,0,0,0,0,0,0,0,0,0,0,0,4,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+bubble_sort_excesso_v3,bubble_sort,excesso,1,lista,"n = len(lista)
+for i in range(n):
+    trocado = False
+    for j in range(0, n - i - 1):
+        if lista[j] > lista[j + 1]:
+            if lista[j] > lista[j + 1]:
+                lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+                trocado = True
+    if not trocado:
+        break
+return lista",11,307,2,0,2,3,0,1,1,0,4,0,8,3,0,6,2,0,6,0,0,4,0,0.364,0.727,0,0,2,0,0,0,0,2,0,0,0,0,0,0,1,0,0,0,0,0,4,4,2,0,0,0,0,0,0,0,0,0,0,0,4,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+bubble_sort_excesso_v4,bubble_sort,excesso,1,lista,"n = len(lista)
+for i in range(n):
+    trocado = False
+    for j in range(0, n - i - 1):
+        if lista[j] > lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+            trocado = True
+        lista = lista
+    if not trocado:
+        break
+return lista",11,281,2,0,2,2,0,1,1,0,5,0,6,3,0,5,1,0,5,0,0,3,0,0.455,0.545,0,0,2,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,4,3,2,0,0,0,0,0,0,0,0,0,0,0,3,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+bubble_sort_excesso_v5,bubble_sort,excesso,1,lista,"n = len(lista)
+for i in range(n):
+    trocado = False
+    for j in range(0, n - i - 1):
+        if lista[j] > lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+            trocado = True
+    if not trocado:
+        for _ in range(0):
+            pass
+        break
+return lista",12,303,3,0,3,2,0,1,1,0,4,0,6,4,0,5,1,0,6,0,0,3,0,0.333,0.5,0,1,2,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,5,3,2,0,0,0,0,0,0,0,0,0,0,0,3,0,0,1,3,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+bubble_sort_excesso_v6,bubble_sort,excesso,1,lista,"n = len(lista)
+for i in range(n):
+    trocado = False
+    for j in range(0, n - i - 1):
+        if lista[j] > lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+            trocado = True
+        if False:
+            lista[j] = lista[j]
+    if not trocado:
+        break
+return lista",12,309,2,0,2,3,0,1,1,0,5,0,8,3,0,5,1,0,5,0,0,3,0,0.417,0.667,0,0,2,0,0,1,0,1,0,0,0,0,0,0,1,0,0,0,0,0,4,3,2,0,0,0,0,0,0,0,0,0,0,0,3,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+bubble_sort_inicializacao_v1,bubble_sort,inicializacao,1,lista,"n = len(lista)
+for i in range(n):
+    for j in range(0, n - i - 1):
+        if lista[j] > lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+            trocado = True
+    if not trocado:
+        break
+return lista",9,239,2,0,2,2,0,1,1,0,3,0,6,3,0,5,1,0,5,0,0,3,0,0.333,0.667,0,0,2,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,4,3,2,0,0,0,0,0,0,0,0,0,0,0,3,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+bubble_sort_inicializacao_v2,bubble_sort,inicializacao,1,lista,"n = len(lista)
+for i in range(n):
+    trocado = None
+    for j in range(0, n - i - 1):
+        if lista[j] > lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+    if not trocado:
+        break
+return lista",9,231,2,0,2,2,0,1,1,0,3,0,6,3,0,5,1,0,5,0,0,3,0,0.333,0.667,0,0,2,0,0,0,0,1,0,0,0,0,0,0,1,0,1,0,0,0,4,3,2,0,0,0,0,0,0,0,0,0,0,0,3,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+bubble_sort_inicializacao_v3,bubble_sort,inicializacao,1,lista,"n = str(len(lista))
+for i in range(n):
+    trocado = False
+    for j in range(0, n - i - 1):
+        if lista[j] > lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+            trocado = True
+    if not trocado:
+        break
+return lista",10,264,2,0,2,2,0,1,1,0,4,0,6,4,0,5,1,0,5,0,0,3,0,0.4,0.6,0,0,2,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,4,3,2,0,0,0,0,0,0,0,0,0,0,0,3,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0
+bubble_sort_inicializacao_v4,bubble_sort,inicializacao,1,lista,"n = len(lista)
+for i in range(n):
+    for j in range(0, n - i - 1):
+        trocado = False
+        if lista[j] > lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+            trocado = True
+    if not trocado:
+        break
+return lista",10,263,2,0,2,2,0,1,1,0,4,0,6,3,0,5,1,0,5,0,0,3,0,0.4,0.6,0,0,2,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,4,3,2,0,0,0,0,0,0,0,0,0,0,0,3,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+bubble_sort_inicializacao_v5,bubble_sort,inicializacao,1,lista,"n = len(lista)
+for i in range(n):
+    houve_troca = False
+    for j in range(0, n - i - 1):
+        if lista[j] > lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+            trocado = True
+    if not trocado:
+        break
+return lista",10,263,2,0,2,2,0,1,1,0,4,0,6,3,0,5,1,0,5,0,0,3,0,0.4,0.6,0,0,2,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,5,3,2,0,0,0,0,0,0,0,0,0,0,0,3,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+bubble_sort_inicializacao_v6,bubble_sort,inicializacao,1,lista,"n = len(lista)
+for i in range(n):
+    for j in range(0, n - i - 1):
+        if lista[j] > lista[j + 1]:
+            lista[j], lista[j + 1] = (lista[j + 1], lista[j])
+            trocado = True
+    trocado = False
+    if not trocado:
+        break
+return lista",10,259,2,0,2,2,0,1,1,0,4,0,6,3,0,5,1,0,5,0,0,3,0,0.4,0.6,0,0,2,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,4,3,2,0,0,0,0,0,0,0,0,0,0,0,3,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_comissao_v1,busca_binaria,comissao,1,"lista,alvo","for i in range(len(lista)):
+    if lista[i] == alvo:
+        return i
+return -1",4,79,1,0,1,1,0,2,0,0,0,0,1,2,0,0,1,0,1,0,0,2,0,0.0,0.25,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_comissao_v2,busca_binaria,comissao,1,"lista,alvo","esquerda, direita = (0, len(lista) - 1)
+while esquerda <= direita:
+    meio = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        return True
+    elif lista[meio] < alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+return False",10,258,0,1,1,2,2,2,0,0,4,0,2,1,0,5,3,0,5,0,0,3,0,0.4,0.2,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,1,3,2,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_comissao_v3,busca_binaria,comissao,1,"lista,alvo","esquerda, direita = (0, len(lista) - 1)
+while esquerda <= direita:
+    meio = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        return lista[meio]
+    elif lista[meio] < alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+return -1",10,262,0,1,1,2,2,2,0,0,4,0,3,1,0,5,3,0,6,0,0,3,0,0.4,0.3,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,1,3,2,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_comissao_v4,busca_binaria,comissao,1,"lista,alvo","esquerda, direita = (0, len(lista) - 1)
+meio = (esquerda + direita) // 2
+return meio",3,84,0,0,0,0,0,1,0,0,2,0,0,1,0,3,0,0,3,0,0,0,0,0.667,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,1,1,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_comissao_v5,busca_binaria,comissao,1,"lista,alvo","esquerda, direita = (0, len(lista) - 1)
+resultado = -1
+while esquerda <= direita:
+    meio = (esquerda + direita) // 2
+    if lista[meio] >= alvo:
+        resultado = meio
+        direita = meio - 1
+    else:
+        esquerda = meio + 1
+return resultado",10,253,0,1,1,1,1,1,0,0,6,0,1,1,0,5,2,0,6,0,0,2,0,0.6,0.1,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,1,4,2,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_comissao_v6,busca_binaria,comissao,1,"lista,alvo","contador = 0
+for item in lista:
+    if item < alvo:
+        contador += 1
+return contador",5,89,1,0,1,1,0,1,0,0,1,1,0,0,0,0,1,0,2,0,0,2,0,0.4,0.0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_computacao_v1,busca_binaria,computacao,1,"lista,alvo","esquerda = 0
+direita = len(lista) - 1
+while esquerda <= direita:
+    meio = esquerda + direita // 2
+    if lista[meio] == alvo:
+        return meio
+    elif lista[meio] < alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+return -1",11,251,0,1,1,2,2,2,0,0,5,0,2,1,0,5,3,0,6,0,0,3,0,0.455,0.182,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,1,3,2,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_computacao_v2,busca_binaria,computacao,1,"lista,alvo","esquerda = 0
+direita = len(lista) - 1
+while esquerda <= direita:
+    meio = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        return meio
+    elif lista[meio] < alvo:
+        direita = meio + 1
+    else:
+        esquerda = meio - 1
+return -1",11,253,0,1,1,2,2,2,0,0,5,0,2,1,0,5,3,0,6,0,0,3,0,0.455,0.182,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,1,3,2,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_computacao_v3,busca_binaria,computacao,1,"lista,alvo","esquerda = 0
+direita = len(lista) - 1
+while esquerda <= direita:
+    meio = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        return meio
+    elif lista[meio] > alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+return -1",11,253,0,1,1,2,2,2,0,0,5,0,2,1,0,5,3,0,6,0,0,3,0,0.455,0.182,0,0,1,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0,1,3,2,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_computacao_v4,busca_binaria,computacao,1,"lista,alvo","esquerda = 0
+direita = len(lista) - 1
+while esquerda <= direita:
+    meio = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        return esquerda
+    elif lista[meio] < alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+return -1",11,257,0,1,1,2,2,2,0,0,5,0,2,1,0,5,3,0,6,0,0,3,0,0.455,0.182,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,1,3,2,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_computacao_v5,busca_binaria,computacao,1,"lista,alvo","esquerda = 0
+direita = len(lista) - 1
+while esquerda <= direita:
+    meio = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        return meio
+    elif lista[meio] < alvo:
+        esquerda = meio
+    else:
+        direita = meio - 1
+return -1",11,249,0,1,1,2,2,2,0,0,5,0,2,1,0,4,3,0,5,0,0,3,0,0.455,0.182,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,1,3,1,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_computacao_v6,busca_binaria,computacao,1,"lista,alvo","esquerda = 0
+direita = len(lista) - 1
+while esquerda <= direita:
+    meio = (esquerda + direita * 2) // 3
+    if lista[meio] == alvo:
+        return meio
+    elif lista[meio] < alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+return -1",11,257,0,1,1,2,2,2,0,0,5,0,2,1,0,6,3,0,7,0,0,3,0,0.455,0.182,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,1,3,2,2,1,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_controle_v1,busca_binaria,controle,1,"lista,alvo","esquerda = 0
+direita = len(lista) - 1
+while esquerda >= direita:
+    meio = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        return meio
+    elif lista[meio] < alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+return -1",11,253,0,1,1,2,2,2,0,0,5,0,2,1,0,5,3,0,6,0,0,3,0,0.455,0.182,0,0,1,0,0,0,1,0,0,1,1,0,0,0,0,0,0,0,0,1,3,2,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_controle_v2,busca_binaria,controle,1,"lista,alvo","esquerda = 0
+direita = len(lista) - 1
+while esquerda <= direita:
+    meio = (esquerda + direita) // 2
+    if lista[meio] < alvo:
+        esquerda = meio + 1
+    elif lista[meio] > alvo:
+        direita = meio - 1
+    else:
+        esquerda = meio + 1
+return -1",11,260,0,1,1,2,2,1,0,0,6,0,2,1,0,6,3,0,7,0,0,3,0,0.545,0.182,0,0,1,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,1,3,3,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_controle_v3,busca_binaria,controle,1,"lista,alvo","esquerda = 0
+direita = len(lista) - 1
+while esquerda <= direita:
+    meio = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        return meio
+    break
+return -1",8,169,0,1,1,1,0,2,1,0,3,0,1,1,0,3,2,0,4,0,0,2,0,0.375,0.125,0,0,1,0,1,0,0,0,1,0,1,0,0,0,0,0,0,0,0,1,3,1,1,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_controle_v4,busca_binaria,controle,1,"lista,alvo","esquerda = 0
+direita = len(lista) - 1
+while esquerda <= direita:
+    meio = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        return meio
+    elif lista[meio] < alvo:
+        continue
+    else:
+        direita = meio - 1
+return -1",11,242,0,1,1,2,2,2,0,1,4,0,2,1,0,4,3,0,5,0,0,3,0,0.364,0.182,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,1,3,1,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_controle_v5,busca_binaria,controle,1,"lista,alvo","esquerda = 0
+direita = len(lista) - 1
+while esquerda <= direita and esquerda == 0:
+    meio = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        return meio
+    elif lista[meio] < alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+return -1",11,271,0,1,1,2,2,2,0,0,5,0,2,1,0,5,4,1,7,0,0,3,0,0.455,0.182,0,0,1,0,0,0,1,0,1,0,2,0,0,0,0,0,0,0,0,1,3,2,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_controle_v6,busca_binaria,controle,1,"lista,alvo","esquerda = 0
+direita = len(lista) - 1
+while esquerda <= direita:
+    meio = (esquerda + direita) // 2
+    if lista[meio] < alvo:
+        esquerda = meio + 1
+    elif lista[meio] > alvo:
+        direita = meio - 1
+    elif False:
+        return meio
+return -1",11,258,0,1,1,3,2,2,0,0,5,0,2,1,0,5,3,0,6,0,0,4,0,0.455,0.182,0,0,1,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,1,3,2,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_dados_v1,busca_binaria,dados,1,"lista,alvo","esquerda = 0
+direita = len(lista) - 1
+while esquerda <= direita:
+    meio = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        return meio
+    elif lista[meio] < alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+return -1",11,253,0,1,1,2,2,2,0,0,5,0,2,1,0,5,3,0,6,0,0,3,0,0.455,0.182,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,1,3,2,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_dados_v2,busca_binaria,dados,1,"lista,alvo","esquerda = 0
+direita = len(lista) - 1
+while esquerda <= direita + 1:
+    meio = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        return meio
+    elif lista[meio] < alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+return -1",11,257,0,1,1,2,2,2,0,0,5,0,2,1,0,6,3,0,7,0,0,3,0,0.455,0.182,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,1,3,3,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_dados_v3,busca_binaria,dados,1,"lista,alvo","primeiro = lista[0]
+esquerda = 0
+direita = len(lista) - 1
+while esquerda <= direita:
+    meio = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        return meio
+    elif lista[meio] < alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+return -1",12,273,0,1,1,2,2,2,0,0,6,0,3,1,0,5,3,0,7,0,0,3,0,0.5,0.25,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,1,4,2,2,0,0,1,0,0,0,0,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+busca_binaria_dados_v4,busca_binaria,dados,1,"lista,alvo","esquerda = 0
+direita = len(lista) - 1
+while esquerda <= direita:
+    meio = (esquerda + direita) // 2
+    if str(lista[meio]) == str(alvo):
+        return meio
+    elif lista[meio] < alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+return -1",11,263,0,1,1,2,2,2,0,0,5,0,2,3,0,5,3,0,6,0,0,3,0,0.455,0.182,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,1,3,2,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0
+busca_binaria_dados_v5,busca_binaria,dados,1,"lista,alvo","if len(lista) > 0 and lista[len(lista) - 1 + 1 - 1] == alvo:
+    pass
+esquerda = 0
+direita = len(lista) - 1
+while esquerda <= direita:
+    meio = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        return meio
+    elif lista[meio] < alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+return -1",13,323,0,1,1,3,2,2,0,0,5,0,3,3,0,8,5,1,10,0,0,3,0,0.385,0.231,0,1,1,0,0,0,1,1,1,0,2,0,0,0,0,0,0,0,0,1,3,3,4,0,0,1,0,0,0,0,0,0,0,0,1,2,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_dados_v6,busca_binaria,dados,1,"lista,alvo","esquerda = 0
+direita = len(lista)
+while esquerda <= direita:
+    meio = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        return meio
+    elif lista[meio] < alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+return -1",11,249,0,1,1,2,2,2,0,0,5,0,2,1,0,4,3,0,5,0,0,3,0,0.455,0.182,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,1,3,2,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_desempenho_v1,busca_binaria,desempenho,1,"lista,alvo","
+def busca(esquerda, direita):
+    if esquerda > direita:
+        return -1
+    meio = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        return meio
+    elif lista[meio] < alvo:
+        return busca(meio + 1, direita)
+    else:
+        return busca(esquerda, meio - 1)
+return busca(0, len(lista) - 1)",11,312,0,0,0,3,2,5,0,0,1,0,2,4,2,5,3,0,6,0,0,2,0,0.091,0.182,0,0,0,0,0,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,1,2,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_desempenho_v2,busca_binaria,desempenho,1,"lista,alvo","esquerda = 0
+direita = len(lista) - 1
+while esquerda <= direita:
+    if alvo in lista:
+        pass
+    meio = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        return meio
+    elif lista[meio] < alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+return -1",13,288,0,1,1,3,2,2,0,0,5,0,2,1,0,5,4,0,6,0,0,3,0,0.385,0.154,0,1,1,0,0,0,1,0,1,0,1,0,1,0,0,0,0,0,0,1,3,2,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_desempenho_v3,busca_binaria,desempenho,1,"lista,alvo","esquerda = 0
+direita = len(lista) - 1
+while esquerda <= direita:
+    lista_ordenada = sorted(lista)
+    meio = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        return meio
+    elif lista[meio] < alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+return -1",12,288,0,1,1,2,2,2,0,0,6,0,2,2,0,5,3,0,6,0,0,3,0,0.5,0.167,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,1,4,2,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,1,1,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0
+busca_binaria_desempenho_v4,busca_binaria,desempenho,1,"lista,alvo","esquerda = 0
+direita = len(lista) - 1
+while esquerda <= direita:
+    copia = lista[:]
+    meio = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        return meio
+    elif lista[meio] < alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+return -1",12,274,0,1,1,2,2,2,0,0,6,0,3,1,0,5,3,0,6,0,0,3,0,0.5,0.25,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,1,4,2,2,0,0,1,0,0,0,0,0,0,1,0,0,1,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+busca_binaria_desempenho_v5,busca_binaria,desempenho,1,"lista,alvo","esquerda = 0
+direita = len(lista) - 1
+while esquerda <= direita:
+    for _ in range(len(lista)):
+        pass
+    meio = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        return meio
+    elif lista[meio] < alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+return -1",13,298,1,1,2,2,2,2,0,0,5,0,2,3,0,5,3,0,6,0,0,3,0,0.385,0.154,0,1,2,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,1,4,2,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,2,1,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+busca_binaria_desempenho_v6,busca_binaria,desempenho,1,"lista,alvo","esquerda = 0
+direita = len(lista) - 1
+while esquerda <= direita:
+    meio = (esquerda + direita) // 2
+    _ = len(lista)
+    _ = len(lista)
+    if lista[meio] == alvo:
+        return meio
+    elif lista[meio] < alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+return -1",13,291,0,1,1,2,2,2,0,0,7,0,2,3,0,5,3,0,6,0,0,3,0,0.538,0.154,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,1,4,2,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,3,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_excesso_v1,busca_binaria,excesso,1,"lista,alvo","esquerda = 0
+direita = len(lista) - 1
+while esquerda <= direita:
+    meio = (esquerda + direita) // 2
+    meio_extra = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        return meio
+    elif lista[meio] < alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+return -1",12,296,0,1,1,2,2,2,0,0,6,0,2,1,0,7,3,0,7,0,0,3,0,0.5,0.167,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,1,4,3,2,0,0,2,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+busca_binaria_excesso_v2,busca_binaria,excesso,1,"lista,alvo","esquerda = 0
+direita = len(lista) - 1
+while esquerda <= direita:
+    meio = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        if lista[meio] == alvo:
+            return meio
+    elif lista[meio] < alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+return -1",12,289,0,1,1,3,2,2,0,0,5,0,3,1,0,5,4,0,6,0,0,3,0,0.417,0.25,0,0,1,0,0,0,1,0,1,0,2,0,0,0,0,0,0,0,0,1,3,2,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_excesso_v3,busca_binaria,excesso,1,"lista,alvo","esquerda = 0
+direita = len(lista) - 1
+while esquerda <= direita:
+    meio = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        return meio
+    elif lista[meio] < alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+    esquerda = esquerda
+    direita = direita
+return -1",13,299,0,1,1,2,2,2,0,0,7,0,2,1,0,5,3,0,6,0,0,3,0,0.538,0.154,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,1,3,2,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_excesso_v4,busca_binaria,excesso,1,"lista,alvo","esquerda = 0
+direita = len(lista) - 1
+while esquerda <= direita:
+    meio = (esquerda + direita) // 2
+    if False:
+        return -999
+    if lista[meio] == alvo:
+        return meio
+    elif lista[meio] < alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+return -1",13,287,0,1,1,3,2,3,0,0,5,0,2,1,0,5,3,0,7,0,0,3,0,0.385,0.154,0,0,1,0,0,1,1,0,1,0,1,0,0,0,0,0,0,0,0,1,3,2,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_excesso_v5,busca_binaria,excesso,1,"lista,alvo","esquerda = 0
+direita = len(lista) - 1
+while esquerda <= direita:
+    meio = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        for _ in range(0):
+            pass
+        return meio
+    elif lista[meio] < alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+return -1",13,297,1,1,2,2,2,2,0,0,5,0,2,2,0,5,3,0,7,0,0,3,0,0.385,0.154,0,1,2,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,1,4,2,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+busca_binaria_excesso_v6,busca_binaria,excesso,1,"lista,alvo","esquerda = 0
+direita = len(lista) - 1
+while esquerda <= direita:
+    amplitude = direita - esquerda
+    meio = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        return meio
+    elif lista[meio] < alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+return -1",12,288,0,1,1,2,2,2,0,0,6,0,2,1,0,6,3,0,6,0,0,3,0,0.5,0.167,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,1,4,2,3,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+busca_binaria_inicializacao_v1,busca_binaria,inicializacao,1,"lista,alvo","while esquerda <= direita:
+    meio = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        return meio
+    elif lista[meio] < alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+return -1",9,215,0,1,1,2,2,2,0,0,3,0,2,0,0,4,3,0,4,0,0,3,4,0.333,0.222,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,3,2,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_inicializacao_v2,busca_binaria,inicializacao,1,"lista,alvo","esquerda = None
+direita = len(lista) - 1
+while esquerda <= direita:
+    meio = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        return meio
+    elif lista[meio] < alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+return -1",11,256,0,1,1,2,2,2,0,0,5,0,2,1,0,5,3,0,5,0,0,3,0,0.455,0.182,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,1,0,0,0,3,2,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_inicializacao_v3,busca_binaria,inicializacao,1,"lista,alvo","esquerda = 0
+direita = str(len(lista) - 1)
+while esquerda <= direita:
+    meio = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        return meio
+    elif lista[meio] < alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+return -1",11,258,0,1,1,2,2,2,0,0,5,0,2,2,0,5,3,0,6,0,0,3,0,0.455,0.182,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,1,3,2,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0
+busca_binaria_inicializacao_v4,busca_binaria,inicializacao,1,"lista,alvo","esquerda = 0
+while esquerda <= direita:
+    direita = len(lista) - 1
+    meio = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        return meio
+    elif lista[meio] < alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+return -1",11,257,0,1,1,2,2,2,0,0,5,0,2,1,0,5,3,0,6,0,0,3,1,0.455,0.182,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,1,3,2,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_binaria_inicializacao_v5,busca_binaria,inicializacao,1,"lista,alvo","esquerda = 0
+ultimo = len(lista) - 1
+while esquerda <= direita:
+    meio = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        return meio
+    elif lista[meio] < alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+return -1",11,252,0,1,1,2,2,2,0,0,5,0,2,1,0,5,3,0,6,0,0,3,2,0.455,0.182,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,1,4,2,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+busca_binaria_inicializacao_v6,busca_binaria,inicializacao,1,"lista,alvo","direita = len(lista) - 1
+while esquerda <= direita:
+    meio = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        return meio
+    elif lista[meio] < alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+esquerda = 0
+return -1",11,253,0,1,1,2,2,2,0,0,5,0,2,1,0,5,3,0,6,0,0,3,2,0.455,0.182,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,1,3,2,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_comissao_v1,busca_linear,comissao,1,"lista,alvo","for i in range(len(lista)):
+    if lista[i] == alvo:
+        return True
+return False",4,85,1,0,1,1,0,2,0,0,0,0,1,2,0,0,1,0,0,0,0,2,0,0.0,0.25,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_comissao_v2,busca_linear,comissao,1,"lista,alvo","contador = 0
+for i in range(len(lista)):
+    if lista[i] == alvo:
+        contador += 1
+return contador",5,103,1,0,1,1,0,1,0,0,1,1,1,2,0,0,1,0,2,0,0,2,0,0.4,0.2,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,2,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_comissao_v3,busca_linear,comissao,1,"lista,alvo","for i in range(len(lista) - 1, -1, -1):
+    if lista[i] == alvo:
+        return i
+return -1",4,91,1,0,1,1,0,2,0,0,0,0,1,2,0,1,1,0,4,0,0,2,0,0.0,0.25,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_comissao_v4,busca_linear,comissao,1,"lista,alvo","melhor_indice = 0
+menor_diferenca = abs(lista[0] - alvo) if lista else 0
+for i in range(len(lista)):
+    diferenca = abs(lista[i] - alvo)
+    if diferenca < menor_diferenca:
+        menor_diferenca = diferenca
+        melhor_indice = i
+return melhor_indice",8,256,1,0,1,1,0,1,0,0,5,0,2,4,0,2,1,0,3,0,0,2,0,0.625,0.25,1,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,4,0,2,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_comissao_v5,busca_linear,comissao,1,"lista,alvo","for i in range(len(lista) - 1):
+    if lista[i] == lista[i + 1]:
+        return i
+return -1",4,91,1,0,1,1,0,2,0,0,0,0,2,2,0,2,1,0,3,0,0,2,0,0.0,0.5,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_comissao_v6,busca_linear,comissao,1,"lista,alvo","esquerda, direita = (0, len(lista) - 1)
+while esquerda <= direita:
+    meio = (esquerda + direita) // 2
+    if lista[meio] == alvo:
+        return meio
+    elif lista[meio] < alvo:
+        esquerda = meio + 1
+    else:
+        direita = meio - 1
+return -1",10,255,0,1,1,2,2,2,0,0,4,0,2,1,0,5,3,0,6,0,0,3,0,0.4,0.2,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,1,3,2,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_computacao_v1,busca_linear,computacao,1,"lista,alvo","for i in range(len(lista)):
+    if lista[i] != alvo:
+        continue
+    return i
+return -1",5,92,1,0,1,1,0,2,0,1,0,0,1,2,0,0,1,0,1,0,0,2,0,0.0,0.2,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_computacao_v2,busca_linear,computacao,1,"lista,alvo","for i in range(len(lista)):
+    if i == alvo:
+        return i
+return -1",4,72,1,0,1,1,0,2,0,0,0,0,0,2,0,0,1,0,1,0,0,2,0,0.0,0.0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_computacao_v3,busca_linear,computacao,1,"lista,alvo","for i in range(len(lista)):
+    if lista[i] == alvo:
+        return lista[i]
+return -1",4,86,1,0,1,1,0,2,0,0,0,0,2,2,0,0,1,0,1,0,0,2,0,0.0,0.5,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_computacao_v4,busca_linear,computacao,1,"lista,alvo","for i in range(len(lista)):
+    if alvo in lista:
+        return i
+return -1",4,76,1,0,1,1,0,2,0,0,0,0,0,2,0,0,1,0,1,0,0,2,0,0.0,0.0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_computacao_v5,busca_linear,computacao,1,"lista,alvo","for i in range(len(lista)):
+    if lista[i] > alvo:
+        return i
+return -1",4,78,1,0,1,1,0,2,0,0,0,0,1,2,0,0,1,0,1,0,0,2,0,0.0,0.25,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_computacao_v6,busca_linear,computacao,1,"lista,alvo","for i in range(len(lista)):
+    if lista[i] == alvo:
+        return i - 1
+return -1",4,83,1,0,1,1,0,2,0,0,0,0,1,2,0,1,1,0,2,0,0,2,0,0.0,0.25,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_controle_v1,busca_linear,controle,1,"lista,alvo","i = 0
+while i >= len(lista):
+    if lista[i] == alvo:
+        return i
+    i += 1
+return -1",6,91,0,1,1,1,0,2,0,0,1,1,1,1,0,0,2,0,3,0,0,2,0,0.333,0.167,0,0,1,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_controle_v2,busca_linear,controle,1,"lista,alvo","i = 0
+while i < len(lista):
+    if lista[i] == alvo:
+        return i
+return -1",5,79,0,1,1,1,0,2,0,0,1,0,1,1,0,0,2,0,2,0,0,2,0,0.2,0.2,0,0,1,0,1,0,1,0,0,0,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_controle_v3,busca_linear,controle,1,"lista,alvo","for i in range(len(lista)):
+    if lista[i] != alvo:
+        return i
+return -1",4,79,1,0,1,1,0,2,0,0,0,0,1,2,0,0,1,0,1,0,0,2,0,0.0,0.25,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_controle_v4,busca_linear,controle,1,"lista,alvo","for i in range(len(lista)):
+    if i > 0:
+        break
+    if lista[i] == alvo:
+        return i
+return -1",6,107,1,0,1,2,0,2,1,0,0,0,1,2,0,0,2,0,2,0,0,2,0,0.0,0.167,0,0,1,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_controle_v5,busca_linear,controle,1,"lista,alvo","for i in range(len(lista)):
+    if lista[i] == alvo:
+        continue
+return -1",4,79,1,0,1,1,0,1,0,1,0,0,1,2,0,0,1,0,1,0,0,2,0,0.0,0.25,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_controle_v6,busca_linear,controle,1,"lista,alvo","for i in range(len(lista)):
+    if lista[i] == alvo and alvo != alvo:
+        return i
+return -1",4,96,1,0,1,1,0,2,0,0,0,0,1,2,0,0,2,1,1,0,0,2,0,0.0,0.25,0,0,1,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0
+busca_linear_dados_v1,busca_linear,dados,1,"lista,alvo","for i in range(len(lista) + 1):
+    if lista[i] == alvo:
+        return i
+return -1",4,83,1,0,1,1,0,2,0,0,0,0,1,2,0,1,1,0,2,0,0,2,0,0.0,0.25,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_dados_v2,busca_linear,dados,1,"lista,alvo","for i in range(len(lista)):
+    if lista[i + 1] == alvo:
+        return i
+return -1",4,83,1,0,1,1,0,2,0,0,0,0,1,2,0,1,1,0,2,0,0,2,0,0.0,0.25,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_dados_v3,busca_linear,dados,1,"lista,alvo","for i in range(len(lista) if lista is not None else 0):
+    if lista[i] == alvo:
+        return i
+return -1 if lista is not None else None",4,138,1,0,1,1,0,2,0,0,0,0,1,2,0,0,3,0,2,0,2,2,0,0.0,0.25,2,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_dados_v4,busca_linear,dados,1,"lista,alvo","for i in range(len(lista)):
+    if str(lista[i]) == alvo:
+        return i
+return -1",4,84,1,0,1,1,0,2,0,0,0,0,1,3,0,0,1,0,1,0,0,2,0,0.0,0.25,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0
+busca_linear_dados_v5,busca_linear,dados,1,"lista,alvo","primeiro = lista[0]
+for i in range(len(lista)):
+    if lista[i] == alvo:
+        return i
+return -1",5,99,1,0,1,1,0,2,0,0,1,0,2,2,0,0,1,0,2,0,0,2,0,0.2,0.4,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+busca_linear_dados_v6,busca_linear,dados,1,"lista,alvo","if lista[-1] == alvo:
+    return len(lista) - 1
+for i in range(len(lista)):
+    if lista[i] == alvo:
+        return i
+return -1",6,127,1,0,1,2,0,3,0,0,0,0,2,3,0,1,2,0,3,0,0,2,0,0.0,0.333,0,0,1,1,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_desempenho_v1,busca_linear,desempenho,1,"lista,alvo","for i in range(len(lista)):
+    for _ in range(len(lista)):
+        if lista[i] == alvo:
+            return i
+return -1",5,119,2,0,2,1,0,2,0,0,0,0,1,4,0,0,1,0,1,0,0,3,0,0.0,0.2,0,0,2,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+busca_linear_desempenho_v2,busca_linear,desempenho,1,"lista,alvo","posicao = -1
+for i in range(len(lista)):
+    if lista[i] == alvo:
+        posicao = i
+return posicao",5,100,1,0,1,1,0,1,0,0,2,0,1,2,0,0,1,0,1,0,0,2,0,0.4,0.2,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_desempenho_v3,busca_linear,desempenho,1,"lista,alvo","for i in range(len(lista)):
+    if alvo in lista and lista[i] == alvo:
+        return i
+return -1",4,97,1,0,1,1,0,2,0,0,0,0,1,2,0,0,2,1,1,0,0,2,0,0.0,0.25,0,0,1,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_desempenho_v4,busca_linear,desempenho,1,"lista,alvo","for i in range(len(lista)):
+    lista_temp = list(lista)
+    if lista_temp[i] == alvo:
+        return i
+return -1",5,113,1,0,1,1,0,2,0,0,1,0,1,3,0,0,1,0,1,0,0,2,0,0.2,0.2,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_desempenho_v5,busca_linear,desempenho,1,"lista,alvo","for i in range(len(lista)):
+    sorted(lista)
+    if lista[i] == alvo:
+        return i
+return -1",5,97,1,0,1,1,0,2,0,0,0,0,1,3,0,0,1,0,1,0,0,2,0,0.0,0.2,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0
+busca_linear_desempenho_v6,busca_linear,desempenho,1,"lista,alvo","
+def busca_rec(indice):
+    if indice >= len(lista):
+        return -1
+    if lista[indice] == alvo:
+        return indice
+    return busca_rec(indice + 1)
+return busca_rec(0)",7,175,0,0,0,2,0,4,0,0,0,0,1,3,1,1,2,0,3,0,0,1,0,0.0,0.143,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_excesso_v1,busca_linear,excesso,1,"lista,alvo","for i in range(len(lista)):
+    if lista[i] == alvo:
+        if lista[i] == alvo:
+            return i
+return -1",5,112,1,0,1,2,0,2,0,0,0,0,2,2,0,0,2,0,1,0,0,3,0,0.0,0.4,0,0,1,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_excesso_v2,busca_linear,excesso,1,"lista,alvo","for i in range(len(lista)):
+    diferenca = abs(i - 0)
+    if lista[i] == alvo:
+        return i
+return -1",5,106,1,0,1,1,0,2,0,0,1,0,1,3,0,1,1,0,2,0,0,2,0,0.2,0.2,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,2,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0
+busca_linear_excesso_v3,busca_linear,excesso,1,"lista,alvo","for i in range(len(lista)):
+    i = i
+    if lista[i] == alvo:
+        return i
+return -1",5,89,1,0,1,1,0,2,0,0,1,0,1,2,0,0,1,0,1,0,0,2,0,0.2,0.2,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_excesso_v4,busca_linear,excesso,1,"lista,alvo","for i in range(len(lista)):
+    if lista[i] == alvo:
+        return i
+    if False:
+        return -999
+return -1",6,113,1,0,1,2,0,3,0,0,0,0,1,2,0,0,1,0,2,0,0,2,0,0.0,0.167,0,0,1,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_excesso_v5,busca_linear,excesso,1,"lista,alvo","for i in range(len(lista)):
+    alvo_dup = alvo + 0 if isinstance(alvo, (int, float)) else alvo
+    if lista[i] == alvo:
+        return i
+return -1",5,147,1,0,1,1,0,2,0,0,1,0,1,3,0,1,1,0,2,0,0,2,0,0.2,0.2,1,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0
+busca_linear_excesso_v6,busca_linear,excesso,1,"lista,alvo","for i in range(len(lista)):
+    if lista[i] == alvo:
+        return i
+        print('nunca executado')
+return -1",5,112,1,0,1,1,0,2,0,0,0,0,1,3,0,0,1,0,1,1,0,2,0,0.0,0.2,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_inicializacao_v1,busca_linear,inicializacao,1,"lista,alvo","while i < len(lista):
+    if lista[i] == alvo:
+        return i
+    i += 1
+return -1",5,84,0,1,1,1,0,2,0,0,0,1,1,1,0,0,2,0,2,0,0,2,4,0.2,0.2,0,0,1,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_inicializacao_v2,busca_linear,inicializacao,1,"lista,alvo","i = None
+while i < len(lista):
+    if lista[i] == alvo:
+        return i
+    i += 1
+return -1",6,93,0,1,1,1,0,2,0,0,1,1,1,1,0,0,2,0,2,0,0,2,0,0.333,0.167,0,0,1,0,0,0,1,0,0,0,1,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_inicializacao_v3,busca_linear,inicializacao,1,"lista,alvo","comparacoes = ''
+for i in range(len(lista)):
+    comparacoes += 1
+    if lista[i] == alvo:
+        return i
+return -1",6,117,1,0,1,1,0,2,0,0,1,1,1,2,0,0,1,0,2,1,0,2,0,0.333,0.167,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,2,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+busca_linear_inicializacao_v4,busca_linear,inicializacao,1,"lista,alvo","for i in range(len(lista)):
+    posicao_encontrada = None
+    if lista[i] == alvo:
+        posicao_encontrada = i
+return posicao_encontrada if posicao_encontrada is not None else -1",5,181,1,0,1,1,0,1,0,0,2,0,1,2,0,0,2,0,1,0,1,2,0,0.4,0.2,1,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+busca_linear_inicializacao_v5,busca_linear,inicializacao,1,"lista,alvo","indice = 0
+while i < len(lista):
+    if lista[i] == alvo:
+        return i
+    i += 1
+return -1",6,95,0,1,1,1,0,2,0,0,1,1,1,1,0,0,2,0,3,0,0,2,4,0.333,0.167,0,0,1,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,1,2,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+busca_linear_inicializacao_v6,busca_linear,inicializacao,1,"lista,alvo","while i < len(lista):
+    if lista[i] == alvo:
+        return i
+    i += 1
+i = 0
+return -1",6,90,0,1,1,1,0,2,0,0,1,1,1,1,0,0,2,0,3,0,0,2,4,0.333,0.167,0,0,1,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+calcular_media_comissao_v1,calcular_media,comissao,1,numeros,"soma = 0
+for num in numeros:
+    soma += num
+return soma",4,56,1,0,1,0,0,1,0,0,1,1,0,0,0,0,0,0,1,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+calcular_media_comissao_v2,calcular_media,comissao,1,numeros,"soma = 0
+for num in numeros:
+    soma += num
+return max(numeros) if numeros else 0",4,82,1,0,1,0,0,1,0,0,1,1,0,1,0,0,0,0,2,0,0,1,0,0.5,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0
+calcular_media_comissao_v3,calcular_media,comissao,1,numeros,"ordenado = sorted(numeros)
+meio = len(ordenado) // 2
+return ordenado[meio] if ordenado else 0",3,93,0,0,0,0,0,1,0,0,2,0,1,2,0,1,0,0,2,0,0,0,0,0.667,0.333,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+calcular_media_comissao_v4,calcular_media,comissao,1,numeros,"soma = 0
+positivos = 0
+for num in numeros:
+    soma += num
+    if num > 0:
+        positivos += 1
+return soma / positivos if positivos else 0",7,141,1,0,1,1,0,1,0,0,2,2,0,0,0,1,1,0,5,0,0,2,0,0.571,0.0,1,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,2,3,0,0,0,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+calcular_media_comissao_v5,calcular_media,comissao,1,numeros,"produto = 1
+for num in numeros:
+    produto *= num
+return produto ** (1 / len(numeros)) if numeros else 0",4,105,1,0,1,0,0,1,0,0,1,1,0,1,0,2,0,0,3,0,0,1,0,0.5,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,0,1,0,0,1,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+calcular_media_comissao_v6,calcular_media,comissao,1,numeros,"contador = 0
+for num in numeros:
+    contador += 1
+return contador / len(numeros) if numeros else 0",4,99,1,0,1,0,0,1,0,0,1,1,0,1,0,1,0,0,3,0,0,1,0,0.5,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1
+calcular_media_computacao_v1,calcular_media,computacao,1,numeros,"soma = 0
+for num in numeros:
+    soma -= num
+return soma / len(numeros) if numeros else 0",4,89,1,0,1,0,0,1,0,0,1,1,0,1,0,1,0,0,2,0,0,1,0,0.5,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+calcular_media_computacao_v2,calcular_media,computacao,1,numeros,"soma = 0
+for num in numeros:
+    soma += num
+return soma // len(numeros) if numeros else 0",4,90,1,0,1,0,0,1,0,0,1,1,0,1,0,1,0,0,2,0,0,1,0,0.5,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+calcular_media_computacao_v3,calcular_media,computacao,1,numeros,"soma = 0
+for num in numeros:
+    soma += num * 2
+return soma / len(numeros) if numeros else 0",4,93,1,0,1,0,0,1,0,0,1,1,0,1,0,2,0,0,3,0,0,1,0,0.5,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,1,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+calcular_media_computacao_v4,calcular_media,computacao,1,numeros,"soma = 0
+for num in numeros:
+    soma += num
+return soma / (len(numeros) + 1) if numeros else 0",4,95,1,0,1,0,0,1,0,0,1,1,0,1,0,2,0,0,3,0,0,1,0,0.5,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,1,0,0,1,0,0,0,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+calcular_media_computacao_v5,calcular_media,computacao,1,numeros,"soma = 0
+for num in numeros:
+    soma = num
+return soma / len(numeros) if numeros else 0",4,88,1,0,1,0,0,1,0,0,2,0,0,1,0,1,0,0,2,0,0,1,0,0.5,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+calcular_media_computacao_v6,calcular_media,computacao,1,numeros,"soma = 0
+for num in numeros:
+    soma += num ** 2
+return soma / len(numeros) if numeros else 0",4,94,1,0,1,0,0,1,0,0,1,1,0,1,0,2,0,0,3,0,0,1,0,0.5,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,0,1,0,0,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+calcular_media_controle_v1,calcular_media,controle,1,numeros,"soma = 0
+i = 0
+while i < len(numeros):
+    soma += numeros[i]
+return soma / len(numeros) if numeros else 0",5,106,0,1,1,0,0,1,0,0,2,1,1,2,0,1,1,0,3,0,0,1,0,0.6,0.2,1,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,2,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+calcular_media_controle_v2,calcular_media,controle,1,numeros,"soma = 0
+i = 0
+while i > len(numeros):
+    soma += numeros[i]
+    i += 1
+return soma / len(numeros) if numeros else 0",6,117,0,1,1,0,0,1,0,0,2,2,1,2,0,1,1,0,4,0,0,1,0,0.667,0.167,1,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,0,1,0,0,0,2,0,0,0,0,0,0,0,0,2,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+calcular_media_controle_v3,calcular_media,controle,1,numeros,"soma = 0
+for num in numeros:
+    if num > 0 or num < 0:
+        soma += num
+    else:
+        soma += 0
+return soma / len(numeros) if numeros else 0",7,148,1,0,1,1,1,1,0,0,1,2,0,1,0,1,2,1,5,0,0,2,0,0.429,0.0,1,0,1,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,0,1,0,0,0,2,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0
+calcular_media_controle_v4,calcular_media,controle,1,numeros,"soma = 0
+for num in numeros:
+    if num != num:
+        soma += num
+return soma / len(numeros) if numeros else 0",5,112,1,0,1,1,0,1,0,0,1,1,0,1,0,1,1,0,2,0,0,2,0,0.4,0.0,1,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,2,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0
+calcular_media_controle_v5,calcular_media,controle,1,numeros,"soma = 0
+for num in numeros:
+    if num >= 0:
+        continue
+    soma += num
+return soma / len(numeros) if numeros else 0",6,123,1,0,1,1,0,1,0,1,1,1,0,1,0,1,1,0,3,0,0,2,0,0.333,0.0,1,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,2,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+calcular_media_controle_v6,calcular_media,controle,1,numeros,"soma = 0
+for num in numeros:
+    if num == num and num > -999999:
+        pass
+    soma += num
+return soma / len(numeros) if numeros else 0",6,139,1,0,1,1,0,1,0,0,1,1,0,1,0,1,2,1,3,0,0,2,0,0.333,0.0,1,1,1,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,1,2,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0
+calcular_media_dados_v1,calcular_media,dados,1,numeros,"soma = 0
+for num in numeros:
+    soma += num
+return soma / len(numeros)",4,71,1,0,1,0,0,1,0,0,1,1,0,1,0,1,0,0,1,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+calcular_media_dados_v2,calcular_media,dados,1,numeros,"soma = 0
+for i in range(len(numeros) + 1):
+    soma += numeros[i]
+return soma / len(numeros) if numeros else 0",4,110,1,0,1,0,0,1,0,0,1,1,1,3,0,2,0,0,3,0,0,1,0,0.5,0.25,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,1,0,0,1,0,0,0,1,0,0,0,0,0,0,1,1,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+calcular_media_dados_v3,calcular_media,dados,1,numeros,"soma = 0
+for num in numeros:
+    soma += num
+return soma / len(numeros) if numeros is not None else 0",4,101,1,0,1,0,0,1,0,0,1,1,0,1,0,1,1,0,2,0,1,1,0,0.5,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+calcular_media_dados_v4,calcular_media,dados,1,numeros,"soma = 0
+for num in numeros:
+    soma = soma + num
+return soma / len(numeros) if numeros else 0",4,95,1,0,1,0,0,1,0,0,2,0,0,1,0,2,0,0,2,0,0,1,0,0.5,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+calcular_media_dados_v5,calcular_media,dados,1,numeros,"primeiro = numeros[0]
+soma = 0
+for num in numeros:
+    soma += num
+return soma / len(numeros) if numeros else 0",5,111,1,0,1,0,0,1,0,0,2,1,1,1,0,1,0,0,3,0,0,1,0,0.6,0.2,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,0,0,0,1,0,0,0,1,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+calcular_media_dados_v6,calcular_media,dados,1,numeros,"soma = 0
+for num in numeros:
+    soma += num
+ultimo = numeros[-1]
+return (soma + ultimo - ultimo) / len(numeros)",5,112,1,0,1,0,0,1,0,0,2,1,1,1,0,3,0,0,2,0,0,1,0,0.6,0.2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,1,1,0,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+calcular_media_desempenho_v1,calcular_media,desempenho,1,numeros,"soma = 0
+for num in numeros:
+    soma = sum(numeros[:numeros.index(num) + 1])
+return soma / len(numeros) if numeros else 0",4,122,1,0,1,0,0,1,0,0,2,0,1,3,0,2,0,0,3,0,0,1,0,0.5,0.25,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,1,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,2,2,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+calcular_media_desempenho_v2,calcular_media,desempenho,1,numeros,"soma = 0
+for num in numeros:
+    for _ in numeros:
+        pass
+    soma += num
+return soma / len(numeros) if numeros else 0",6,124,2,0,2,0,0,1,0,0,1,1,0,1,0,1,0,0,2,0,0,2,0,0.333,0.0,1,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+calcular_media_desempenho_v3,calcular_media,desempenho,1,numeros,"soma = 0
+for num in numeros:
+    soma = sum(numeros)
+return soma / len(numeros) if numeros else 0",4,97,1,0,1,0,0,1,0,0,2,0,0,2,0,1,0,0,2,0,0,1,0,0.5,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,1,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,1
+calcular_media_desempenho_v4,calcular_media,desempenho,1,numeros,"soma = 0
+for num in numeros:
+    if num in numeros:
+        soma += num
+return soma / len(numeros) if numeros else 0",5,116,1,0,1,1,0,1,0,0,1,1,0,1,0,1,1,0,2,0,0,2,0,0.4,0.0,1,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,2,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+calcular_media_desempenho_v5,calcular_media,desempenho,1,numeros,"soma = 0
+for num in numeros:
+    copia = list(numeros)
+    soma += num
+return soma / len(numeros) if numeros else 0",5,115,1,0,1,0,0,1,0,0,2,1,0,2,0,1,0,0,2,0,0,1,0,0.6,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,1,1,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0
+calcular_media_desempenho_v6,calcular_media,desempenho,1,numeros,"soma = 0
+for num in numeros:
+    numeros_ordenados = sorted(numeros)
+    soma += num
+return soma / len(numeros) if numeros else 0",5,129,1,0,1,0,0,1,0,0,2,1,0,2,0,1,0,0,2,0,0,1,0,0.6,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,1,1,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0
+calcular_media_excesso_v1,calcular_media,excesso,1,numeros,"soma = 0
+for num in numeros:
+    soma += num
+soma_extra = sum(numeros)
+return soma / len(numeros) if numeros else 0",5,115,1,0,1,0,0,1,0,0,2,1,0,2,0,1,0,0,2,0,0,1,0,0.6,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0
+calcular_media_excesso_v2,calcular_media,excesso,1,numeros,"soma = 0
+for num in numeros:
+    soma += num
+    soma += 0
+return soma / len(numeros) if numeros else 0",5,103,1,0,1,0,0,1,0,0,1,2,0,1,0,1,0,0,3,0,0,1,0,0.6,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,0,1,0,0,0,2,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0
+calcular_media_excesso_v3,calcular_media,excesso,1,numeros,"soma = 0
+for num in numeros:
+    if numeros:
+        if numeros:
+            soma += num
+return soma / len(numeros) if numeros else 0",6,133,1,0,1,2,0,1,0,0,1,1,0,1,0,1,0,0,2,0,0,3,0,0.333,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+calcular_media_excesso_v4,calcular_media,excesso,1,numeros,"soma = 0
+for num in numeros:
+    soma += num
+    soma = soma
+return soma / len(numeros) if numeros else 0",5,105,1,0,1,0,0,1,0,0,2,1,0,1,0,1,0,0,2,0,0,1,0,0.6,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+calcular_media_excesso_v5,calcular_media,excesso,1,numeros,"soma = 0
+for num in numeros:
+    soma += num
+for num in numeros:
+    pass
+return soma / len(numeros) if numeros else 0",6,118,2,0,2,0,0,1,0,0,1,1,0,1,0,1,0,0,2,0,0,1,0,0.333,0.0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+calcular_media_excesso_v6,calcular_media,excesso,1,numeros,"soma = 0
+for num in numeros:
+    soma += num
+return soma / len(numeros) if numeros else 0
+soma = -1",5,99,1,0,1,0,0,1,0,0,2,1,0,1,0,1,0,0,3,0,0,1,0,0.6,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+calcular_media_inicializacao_v1,calcular_media,inicializacao,1,numeros,"for num in numeros:
+    soma += num
+return soma / len(numeros) if numeros else 0",3,80,1,0,1,0,0,1,0,0,0,1,0,1,0,1,0,0,1,0,0,1,1,0.333,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+calcular_media_inicializacao_v2,calcular_media,inicializacao,1,numeros,"soma = None
+for num in numeros:
+    soma += num
+return soma / len(numeros) if numeros else 0",4,92,1,0,1,0,0,1,0,0,1,1,0,1,0,1,0,0,1,0,0,1,0,0.5,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,2,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+calcular_media_inicializacao_v3,calcular_media,inicializacao,1,numeros,"soma = ''
+for num in numeros:
+    soma += num
+return soma / len(numeros) if numeros else 0",4,90,1,0,1,0,0,1,0,0,1,1,0,1,0,1,0,0,1,1,0,1,0,0.5,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,2,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+calcular_media_inicializacao_v4,calcular_media,inicializacao,1,numeros,"for num in numeros:
+    soma = 0
+    soma += num
+return soma / len(numeros) if numeros else 0",4,93,1,0,1,0,0,1,0,0,1,1,0,1,0,1,0,0,2,0,0,1,0,0.5,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,2,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+calcular_media_inicializacao_v5,calcular_media,inicializacao,1,numeros,"total = 0
+for num in numeros:
+    soma += num
+return soma / len(numeros) if numeros else 0",4,90,1,0,1,0,0,1,0,0,1,1,0,1,0,1,0,0,2,0,0,1,1,0.5,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+calcular_media_inicializacao_v6,calcular_media,inicializacao,1,numeros,"for num in numeros:
+    soma += num
+soma = 0
+return soma / len(numeros) if numeros else 0",4,89,1,0,1,0,0,1,0,0,1,1,0,1,0,1,0,0,2,0,0,1,1,0.5,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+contar_vogais_comissao_v1,contar_vogais,comissao,1,s,"vogais = 'aeiouAEIOU'
+contador = 0
+for char in s:
+    if char.isalpha() and char not in vogais:
+        contador += 1
+return contador",6,133,1,0,1,1,0,1,0,0,2,1,0,1,0,0,1,1,2,1,0,2,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,1,3,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+contar_vogais_comissao_v2,contar_vogais,comissao,1,s,"vogais = 'aeiouAEIOU'
+encontradas = []
+for char in s:
+    if char in vogais:
+        encontradas.append(char)
+return encontradas",6,128,1,0,1,1,0,1,0,0,2,0,0,1,0,0,1,0,0,1,0,2,0,0.333,0.0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,1,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+contar_vogais_comissao_v3,contar_vogais,comissao,1,s,"contador = 0
+for char in s:
+    contador += 1
+return contador",4,61,1,0,1,0,0,1,0,0,1,1,0,0,0,0,0,0,2,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1
+contar_vogais_comissao_v4,contar_vogais,comissao,1,s,"vogais = 'aeiou'
+contador = 0
+for char in s:
+    if char in vogais:
+        contador += 1
+return contador",6,105,1,0,1,1,0,1,0,0,2,1,0,0,0,0,1,0,2,1,0,2,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,3,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+contar_vogais_comissao_v5,contar_vogais,comissao,1,s,"vogais = 'aeiouAEIOU'
+encontradas = set()
+for char in s:
+    if char in vogais:
+        encontradas.add(char.lower())
+return len(encontradas)",6,141,1,0,1,1,0,1,0,0,2,0,0,4,0,0,1,0,0,1,0,2,0,0.333,0.0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+contar_vogais_comissao_v6,contar_vogais,comissao,1,s,return len(s.split()),1,21,0,0,0,0,0,1,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+contar_vogais_computacao_v1,contar_vogais,computacao,1,s,"vogais = 'aeiouAEIOU'
+contador = 0
+for char in s:
+    if char in vogais:
+        contador -= 1
+return contador",6,110,1,0,1,1,0,1,0,0,2,1,0,0,0,0,1,0,2,1,0,2,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,3,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+contar_vogais_computacao_v2,contar_vogais,computacao,1,s,"vogais = 'aeiouAEIOU'
+contador = 0
+for char in s:
+    if char in vogais:
+        contador += 2
+return contador",6,110,1,0,1,1,0,1,0,0,2,1,0,0,0,0,1,0,2,1,0,2,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,3,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+contar_vogais_computacao_v3,contar_vogais,computacao,1,s,"vogais = 'aeiouAEIOU'
+contador = 0
+for char in s:
+    if char in vogais:
+        contador = 1
+return contador",6,109,1,0,1,1,0,1,0,0,3,0,0,0,0,0,1,0,2,1,0,2,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,2,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+contar_vogais_computacao_v4,contar_vogais,computacao,1,s,"vogais = 'aeiouAEIOU'
+contador = 0
+for char in s:
+    if char in vogais[1:]:
+        contador += 1
+return contador",6,114,1,0,1,1,0,1,0,0,2,1,1,0,0,0,1,0,3,1,0,2,0,0.5,0.167,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,3,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+contar_vogais_computacao_v5,contar_vogais,computacao,1,s,"vogais = 'aeiouAEIOU'
+contador = 0
+for char in s:
+    if char not in vogais:
+        contador += 1
+return contador",6,114,1,0,1,1,0,1,0,0,2,1,0,0,0,0,1,0,2,1,0,2,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,1,3,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+contar_vogais_computacao_v6,contar_vogais,computacao,1,s,"vogais = 'aeiouAEIOU'
+contador = 0
+for char in s:
+    if char.isalpha():
+        contador += 1
+return contador",6,110,1,0,1,1,0,1,0,0,2,1,0,1,0,0,0,0,2,1,0,2,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,3,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+contar_vogais_controle_v1,contar_vogais,controle,1,s,"vogais = 'aeiouAEIOU'
+contador = 0
+i = 0
+while i < len(s):
+    if s[i] in vogais:
+        contador += 1
+return contador",7,119,0,1,1,1,0,1,0,0,3,1,1,1,0,0,2,0,3,1,0,2,0,0.571,0.143,0,0,1,0,1,0,1,0,0,0,0,0,1,0,0,0,0,1,0,2,3,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+contar_vogais_controle_v2,contar_vogais,controle,1,s,"vogais = 'aeiouAEIOU'
+contador = 0
+i = 0
+while i > len(s):
+    if s[i] in vogais:
+        contador += 1
+    i += 1
+return contador",8,130,0,1,1,1,0,1,0,0,3,2,1,1,0,0,2,0,4,1,0,2,0,0.625,0.125,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,2,3,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+contar_vogais_controle_v3,contar_vogais,controle,1,s,"vogais = 'aeiouAEIOU'
+contador = 0
+for char in s:
+    if char.isupper():
+        continue
+    if char in vogais:
+        contador += 1
+return contador",8,150,1,0,1,2,0,1,0,1,2,1,0,1,0,0,1,0,2,1,0,2,0,0.375,0.0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,3,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+contar_vogais_controle_v4,contar_vogais,controle,1,s,"vogais = 'aeiouAEIOU'
+contador = 0
+for char in s:
+    if char in vogais:
+        contador += 1
+    break
+return contador",7,120,1,0,1,1,0,1,1,0,2,1,0,0,0,0,1,0,2,1,0,2,0,0.429,0.0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,3,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+contar_vogais_controle_v5,contar_vogais,controle,1,s,"vogais = 'aeiouAEIOU'
+contador = 0
+for char in s:
+    if char in vogais:
+        pass
+    else:
+        contador += 1
+return contador",8,133,1,0,1,1,1,1,0,0,2,1,0,0,0,0,1,0,2,1,0,2,0,0.375,0.0,0,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,3,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+contar_vogais_controle_v6,contar_vogais,controle,1,s,"vogais = 'aeiouAEIOU'
+contador = 0
+for char in s:
+    if char in vogais and char.isupper():
+        contador += 1
+return contador",6,129,1,0,1,1,0,1,0,0,2,1,0,1,0,0,1,1,2,1,0,2,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,3,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+contar_vogais_dados_v1,contar_vogais,dados,1,s,"vogais = 'aeiouAEIOU'
+contador = 0
+for char in s:
+    if char in vogais:
+        contador += 1
+return contador",6,110,1,0,1,1,0,1,0,0,2,1,0,0,0,0,1,0,2,1,0,2,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,3,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+contar_vogais_dados_v2,contar_vogais,dados,1,s,"vogais = 'aeiouAEIOU'
+contador = 0
+for i in range(len(s) + 1):
+    if s[i] in vogais:
+        contador += 1
+return contador",6,123,1,0,1,1,0,1,0,0,2,1,1,2,0,1,1,0,3,1,0,2,0,0.5,0.167,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,3,1,0,0,0,0,0,0,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+contar_vogais_dados_v3,contar_vogais,dados,1,s,"primeiro = s[0]
+vogais = 'aeiouAEIOU'
+contador = 0
+for char in s:
+    if char in vogais:
+        contador += 1
+return contador",7,126,1,0,1,1,0,1,0,0,3,1,1,0,0,0,1,0,3,1,0,2,0,0.571,0.143,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,4,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+contar_vogais_dados_v4,contar_vogais,dados,1,s,"vogais = 'aeiouAEIOU'
+contador = 0
+for char in s:
+    if char.lower() in vogais.lower():
+        contador += 1
+return contador",6,126,1,0,1,1,0,1,0,0,2,1,0,2,0,0,1,0,2,1,0,2,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,3,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+contar_vogais_dados_v5,contar_vogais,dados,1,s,"vogais = 'aeiouAEIOU'
+contador = 0
+for char in s:
+    if char in vogais:
+        contador += 1
+return contador if s or s == '' else 0",6,133,1,0,1,1,0,1,0,0,2,1,0,0,0,0,2,1,3,2,0,2,0,0.5,0.0,1,0,1,0,0,0,0,0,0,0,1,0,1,0,0,0,0,1,0,1,3,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+contar_vogais_dados_v6,contar_vogais,dados,1,s,"ultima_letra = s[-1]
+vogais = 'aeiouAEIOU'
+contador = 0
+for char in s:
+    if char in vogais:
+        contador += 1
+return contador",7,131,1,0,1,1,0,1,0,0,3,1,1,0,0,0,1,0,3,1,0,2,0,0.571,0.143,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,4,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+contar_vogais_desempenho_v1,contar_vogais,desempenho,1,s,"contador = 0
+for char in s:
+    for vogal in 'aeiouAEIOU':
+        if char == vogal:
+            contador += 1
+return contador",6,126,2,0,2,1,0,1,0,0,1,1,0,0,0,0,1,0,2,1,0,3,0,0.333,0.0,0,0,2,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,3,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+contar_vogais_desempenho_v2,contar_vogais,desempenho,1,s,"contador = 0
+for char in s:
+    vogais = 'a' + 'e' + 'i' + 'o' + 'u' + 'A' + 'E' + 'I' + 'O' + 'U'
+    if char in vogais:
+        contador += 1
+return contador",6,159,1,0,1,1,0,1,0,0,2,1,0,0,0,9,1,0,2,10,0,2,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,3,9,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+contar_vogais_desempenho_v3,contar_vogais,desempenho,1,s,"vogais = 'aeiouAEIOU'
+contador = 0
+for char in s:
+    letras = list(s)
+    if char in vogais:
+        contador += 1
+return contador",7,131,1,0,1,1,0,1,0,0,3,1,0,1,0,0,1,0,2,1,0,2,0,0.571,0.0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,4,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0
+contar_vogais_desempenho_v4,contar_vogais,desempenho,1,s,"vogais = 'aeiouAEIOU'
+contador = 0
+for char in s:
+    if char in vogais:
+        s.count(char)
+        contador += 1
+return contador",7,132,1,0,1,1,0,1,0,0,2,1,0,1,0,0,1,0,2,1,0,2,0,0.429,0.0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,3,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+contar_vogais_desempenho_v5,contar_vogais,desempenho,1,s,"vogais = 'aeiouAEIOU'
+contador = 0
+for char in s:
+    for _ in s:
+        pass
+    if char in vogais:
+        contador += 1
+return contador",8,139,2,0,2,1,0,1,0,0,2,1,0,0,0,0,1,0,2,1,0,2,0,0.375,0.0,0,1,2,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,4,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+contar_vogais_desempenho_v6,contar_vogais,desempenho,1,s,"contador = 0
+for vogal in 'aeiouAEIOU':
+    contador += s.count(vogal)
+return contador",4,86,1,0,1,0,0,1,0,0,1,1,0,1,0,0,0,0,1,1,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+contar_vogais_excesso_v1,contar_vogais,excesso,1,s,"vogais = 'aeiouAEIOU'
+contador = 0
+for char in s:
+    if char in vogais:
+        contador += 1
+        if char in vogais:
+            pass
+return contador",8,154,1,0,1,2,0,1,0,0,2,1,0,0,0,0,2,0,2,1,0,3,0,0.375,0.0,0,1,1,0,0,0,0,0,0,0,0,0,2,0,0,0,0,1,0,1,3,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+contar_vogais_excesso_v2,contar_vogais,excesso,1,s,"vogais = 'aeiouAEIOU'
+contador = 0
+for char in s:
+    maiuscula = char.upper()
+    if char in vogais:
+        contador += 1
+return contador",7,139,1,0,1,1,0,1,0,0,3,1,0,1,0,0,1,0,2,1,0,2,0,0.571,0.0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,4,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+contar_vogais_excesso_v3,contar_vogais,excesso,1,s,"vogais = 'aeiouAEIOU'
+contador = 0
+for char in s:
+    if char in vogais:
+        contador += 1
+        contador = contador
+return contador",7,138,1,0,1,1,0,1,0,0,3,1,0,0,0,0,1,0,2,1,0,2,0,0.571,0.0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,3,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+contar_vogais_excesso_v4,contar_vogais,excesso,1,s,"vogais = 'aeiouAEIOU'
+contador = 0
+for char in s:
+    if char in vogais:
+        contador += 1
+for _ in '':
+    pass
+return contador",8,132,2,0,2,1,0,1,0,0,2,1,0,0,0,0,1,0,2,2,0,2,0,0.375,0.0,0,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,4,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+contar_vogais_excesso_v5,contar_vogais,excesso,1,s,"vogais = 'aeiouAEIOU'
+contador = 0
+for char in s:
+    if char in vogais:
+        contador += 1
+    if False:
+        contador = 0
+return contador",8,145,1,0,1,2,0,1,0,0,3,1,0,0,0,0,1,0,3,1,0,2,0,0.5,0.0,0,0,1,0,0,1,0,0,0,0,0,0,1,0,0,1,0,1,0,2,3,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+contar_vogais_excesso_v6,contar_vogais,excesso,1,s,"vogais = 'aeiouAEIOU'
+contador = 0
+for char in s:
+    if char in vogais:
+        contador += 1
+        contador += 0
+return contador",7,132,1,0,1,1,0,1,0,0,2,2,0,0,0,0,1,0,3,1,0,2,0,0.571,0.0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,3,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0
+contar_vogais_inicializacao_v1,contar_vogais,inicializacao,1,s,"vogais = 'aeiouAEIOU'
+for char in s:
+    if char in vogais:
+        contador += 1
+return contador",5,97,1,0,1,1,0,1,0,0,1,1,0,0,0,0,1,0,1,1,0,2,1,0.4,0.0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,3,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+contar_vogais_inicializacao_v2,contar_vogais,inicializacao,1,s,"vogais = 'aeiouAEIOU'
+contador = None
+for char in s:
+    if char in vogais:
+        contador += 1
+return contador",6,113,1,0,1,1,0,1,0,0,2,1,0,0,0,0,1,0,1,1,0,2,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,1,1,0,0,3,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+contar_vogais_inicializacao_v3,contar_vogais,inicializacao,1,s,"vogais = 'aeiouAEIOU'
+contador = ''
+for char in s:
+    if char in vogais:
+        contador += 1
+return contador",6,111,1,0,1,1,0,1,0,0,2,1,0,0,0,0,1,0,1,2,0,2,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,2,0,0,3,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+contar_vogais_inicializacao_v4,contar_vogais,inicializacao,1,s,"vogais = 'aeiouAEIOU'
+for char in s:
+    contador = 0
+    if char in vogais:
+        contador += 1
+return contador",6,114,1,0,1,1,0,1,0,0,2,1,0,0,0,0,1,0,2,1,0,2,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,1,0,1,3,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+contar_vogais_inicializacao_v5,contar_vogais,inicializacao,1,s,"vogais = 'aeiouAEIOU'
+total = 0
+for char in s:
+    if char in vogais:
+        contador += 1
+return contador",6,107,1,0,1,1,0,1,0,0,2,1,0,0,0,0,1,0,2,1,0,2,1,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,4,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+contar_vogais_inicializacao_v6,contar_vogais,inicializacao,1,s,"vogais = 'aeiouAEIOU'
+for char in s:
+    if char in vogais:
+        contador += 1
+contador = 0
+return contador",6,110,1,0,1,1,0,1,0,0,2,1,0,0,0,0,1,0,2,1,0,2,1,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,3,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_comissao_v1,fatorial,comissao,1,n,"resultado = 0
+for i in range(1, n + 1):
+    resultado += i
+return resultado",4,75,1,0,1,0,0,1,0,0,1,1,0,1,0,1,0,0,3,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_comissao_v2,fatorial,comissao,1,n,"resultado = n ** n
+return resultado",2,35,0,0,0,0,0,1,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0.5,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_comissao_v3,fatorial,comissao,1,n,"resultado = 1
+for i in range(2, n + 1, 2):
+    resultado *= i
+return resultado",4,78,1,0,1,0,0,1,0,0,1,1,0,1,0,1,0,0,4,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_comissao_v4,fatorial,comissao,1,n,"resultado = 1
+for i in range(1, n):
+    resultado *= i
+return resultado",4,71,1,0,1,0,0,1,0,0,1,1,0,1,0,0,0,0,2,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_comissao_v5,fatorial,comissao,1,n,"fatores = []
+for i in range(1, n + 1):
+    fatores.append(i)
+return fatores",4,75,1,0,1,0,0,1,0,0,1,0,0,2,0,1,0,0,2,0,0,1,0,0.25,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_comissao_v6,fatorial,comissao,1,n,"if n <= 1:
+    return n
+a, b = (0, 1)
+for _ in range(n):
+    a, b = (b, a + b)
+return a",6,87,1,0,1,1,0,2,0,0,2,0,0,1,0,1,1,0,3,0,0,1,0,0.333,0.0,0,0,1,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,2,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+fatorial_computacao_v1,fatorial,computacao,1,n,"resultado = 1
+for i in range(1, n + 1):
+    resultado += i
+return resultado",4,75,1,0,1,0,0,1,0,0,1,1,0,1,0,1,0,0,3,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_computacao_v2,fatorial,computacao,1,n,"resultado = 1
+for i in range(1, n + 1):
+    resultado *= i * 2
+return resultado",4,79,1,0,1,0,0,1,0,0,1,1,0,1,0,2,0,0,4,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,1,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_computacao_v3,fatorial,computacao,1,n,"resultado = 1
+for i in range(1, n + 1):
+    resultado = i
+return resultado",4,74,1,0,1,0,0,1,0,0,2,0,0,1,0,1,0,0,3,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_computacao_v4,fatorial,computacao,1,n,"resultado = 1
+for i in range(1, n + 1):
+    resultado **= i
+return resultado",4,76,1,0,1,0,0,1,0,0,1,1,0,1,0,1,0,0,3,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_computacao_v5,fatorial,computacao,1,n,"resultado = 1
+for i in range(1, n + 1):
+    resultado *= i - 1
+return resultado",4,79,1,0,1,0,0,1,0,0,1,1,0,1,0,2,0,0,4,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_computacao_v6,fatorial,computacao,1,n,"resultado = 1
+for i in range(1, n + 1):
+    resultado //= i
+return resultado",4,76,1,0,1,0,0,1,0,0,1,1,0,1,0,1,0,0,3,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_controle_v1,fatorial,controle,1,n,"resultado = 1
+i = 1
+while i <= n:
+    resultado *= i
+return resultado",5,69,0,1,1,0,0,1,0,0,2,1,0,0,0,0,1,0,2,0,0,1,0,0.6,0.0,0,0,1,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,2,2,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_controle_v2,fatorial,controle,1,n,"resultado = 1
+i = 1
+while i >= n:
+    resultado *= i
+    i += 1
+return resultado",6,80,0,1,1,0,0,1,0,0,2,2,0,0,0,0,1,0,3,0,0,1,0,0.667,0.0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,2,2,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_controle_v3,fatorial,controle,1,n,"resultado = 1
+for i in range(1, n + 1):
+    if i % 2 == 0:
+        continue
+    resultado *= i
+return resultado",6,111,1,0,1,1,0,1,0,1,1,1,0,1,0,2,1,0,5,0,0,2,0,0.333,0.0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,2,1,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_controle_v4,fatorial,controle,1,n,"resultado = 1
+for i in range(1, n + 1):
+    resultado *= i
+    break
+return resultado",5,85,1,0,1,0,0,1,1,0,1,1,0,1,0,1,0,0,3,0,0,1,0,0.4,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_controle_v5,fatorial,controle,1,n,"resultado = 1
+if n >= 0:
+    return resultado
+for i in range(1, n + 1):
+    resultado *= i
+return resultado",6,107,1,0,1,1,0,2,0,0,1,1,0,1,0,1,1,0,4,0,0,1,0,0.333,0.0,0,0,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,2,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_controle_v6,fatorial,controle,1,n,"resultado = 1
+i = 1
+while i <= n or i < 1:
+    resultado *= i
+    i += 1
+return resultado",6,89,0,1,1,0,0,1,0,0,2,2,0,0,0,0,2,1,4,0,0,1,0,0.667,0.0,0,0,1,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,2,2,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_dados_v1,fatorial,dados,1,n,"resultado = 1
+for i in range(1, n + 1):
+    resultado *= i
+return resultado",4,75,1,0,1,0,0,1,0,0,1,1,0,1,0,1,0,0,3,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_dados_v2,fatorial,dados,1,n,"resultado = 1
+for i in range(1, int(n) + 1) if isinstance(n, int) else range(1, n + 1):
+    resultado *= i
+return resultado",4,123,1,0,1,0,0,1,0,0,1,1,0,4,0,2,0,0,5,0,0,1,0,0.5,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,2,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_dados_v3,fatorial,dados,1,n,"resultado = 1
+for i in range(1, n + 1):
+    resultado *= i
+return resultado if n is not None else resultado",4,107,1,0,1,0,0,1,0,0,1,1,0,1,0,1,1,0,3,0,1,1,0,0.5,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_dados_v4,fatorial,dados,1,n,"tabela = [1, 1, 2, 6, 24, 120]
+resultado = 1
+for i in range(1, n + 1):
+    resultado *= i
+return tabela[n] if resultado else resultado",5,134,1,0,1,0,0,1,0,0,2,1,1,1,0,1,0,0,9,0,0,1,0,0.6,0.2,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_dados_v5,fatorial,dados,1,n,"resultado = 1
+for i in range(1, n + 1):
+    resultado *= i
+return resultado * (10 ** 1000 // 10 ** 1000)",4,104,1,0,1,0,0,1,0,0,1,1,0,1,0,5,0,0,7,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,1,0,1,0,1,0,2,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0
+fatorial_dados_v6,fatorial,dados,1,n,"valores_conhecidos = [1, 1, 2, 6, 24]
+if n < len(valores_conhecidos):
+    return valores_conhecidos[n]
+resultado = 1
+for i in range(1, n + 1):
+    resultado *= i
+return resultado",7,178,1,0,1,1,0,2,0,0,2,1,1,2,0,1,1,0,8,0,0,1,0,0.429,0.143,0,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,3,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_desempenho_v1,fatorial,desempenho,1,n,"
+def auxiliar(valor):
+    if valor <= 1:
+        return 1
+    return valor * auxiliar(valor - 1)
+return auxiliar(n)",5,115,0,0,0,1,0,3,0,0,0,0,0,2,1,2,1,0,3,0,0,1,0,0.0,0.0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_desempenho_v2,fatorial,desempenho,1,n,"resultado = 1
+for i in range(1, n + 1):
+    resultado = 1
+    for k in range(1, i + 1):
+        resultado *= k
+return resultado",6,127,2,0,2,0,0,1,0,0,2,1,0,2,0,2,0,0,6,0,0,2,0,0.5,0.0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,2,3,2,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_desempenho_v3,fatorial,desempenho,1,n,"resultado = 1
+for i in range(1, n + 1):
+    for _ in range(1):
+        for _ in range(1):
+            resultado *= i
+return resultado",6,133,3,0,3,0,0,1,0,0,1,1,0,3,0,1,0,0,5,0,0,3,0,0.333,0.0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,3,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2
+fatorial_desempenho_v4,fatorial,desempenho,1,n,"numeros = [i for i in range(1, n + 1)]
+resultado = 1
+for i in numeros:
+    resultado *= i
+return resultado",5,106,1,0,1,0,0,1,0,0,2,1,0,1,0,1,0,0,3,0,0,1,0,0.6,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_desempenho_v5,fatorial,desempenho,1,n,"resultado = 1
+for i in range(1, n + 1):
+    resultado *= i
+    _ = str(resultado)
+return resultado",5,98,1,0,1,0,0,1,0,0,2,1,0,2,0,1,0,0,3,0,0,1,0,0.6,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0
+fatorial_desempenho_v6,fatorial,desempenho,1,n,"resultado = 1
+for i in range(1, n + 1):
+    intervalo = list(range(1, i + 1))
+    resultado = 1
+    for k in intervalo:
+        resultado *= k
+return resultado",7,159,2,0,2,0,0,1,0,0,3,1,0,3,0,2,0,0,6,0,0,2,0,0.571,0.0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,2,4,2,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,2,0,0,2,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+fatorial_excesso_v1,fatorial,excesso,1,n,"resultado = 1
+for i in range(1, n + 1):
+    resultado *= i
+    resultado *= 1
+return resultado",5,94,1,0,1,0,0,1,0,0,1,2,0,1,0,1,0,0,4,0,0,1,0,0.6,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,1,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0
+fatorial_excesso_v2,fatorial,excesso,1,n,"resultado = 1
+for i in range(1, n + 1):
+    dobro = i * 2
+    resultado *= i
+return resultado",5,93,1,0,1,0,0,1,0,0,2,1,0,1,0,2,0,0,4,0,0,1,0,0.6,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,1,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+fatorial_excesso_v3,fatorial,excesso,1,n,"resultado = 1
+for i in range(1, n + 1):
+    if i > 0:
+        if i > 0:
+            resultado *= i
+return resultado",6,115,1,0,1,2,0,1,0,0,1,1,0,1,0,1,2,0,5,0,0,3,0,0.333,0.0,0,0,1,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,1,2,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_excesso_v4,fatorial,excesso,1,n,"resultado = 1
+for i in range(1, n + 1):
+    resultado *= i
+    resultado = resultado
+return resultado",5,101,1,0,1,0,0,1,0,0,2,1,0,1,0,1,0,0,3,0,0,1,0,0.6,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_excesso_v5,fatorial,excesso,1,n,"resultado = 1
+for i in range(1, n + 1):
+    resultado *= i
+for _ in range(0):
+    resultado *= 1
+return resultado",6,113,2,0,2,0,0,1,0,0,1,2,0,2,0,1,0,0,5,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,1,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1
+fatorial_excesso_v6,fatorial,excesso,1,n,"resultado = 1
+for i in range(1, n + 1):
+    resultado *= i
+    if False:
+        resultado = 0
+return resultado",6,111,1,0,1,1,0,1,0,0,2,1,0,1,0,1,0,0,4,0,0,2,0,0.5,0.0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,2,2,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_inicializacao_v1,fatorial,inicializacao,1,n,"for i in range(1, n + 1):
+    resultado *= i
+return resultado",3,61,1,0,1,0,0,1,0,0,0,1,0,1,0,1,0,0,2,0,0,1,1,0.333,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_inicializacao_v2,fatorial,inicializacao,1,n,"resultado = None
+for i in range(1, n + 1):
+    resultado *= i
+return resultado",4,78,1,0,1,0,0,1,0,0,1,1,0,1,0,1,0,0,2,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,2,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_inicializacao_v3,fatorial,inicializacao,1,n,"resultado = ''
+for i in range(1, n + 1):
+    resultado *= i
+return resultado",4,76,1,0,1,0,0,1,0,0,1,1,0,1,0,1,0,0,2,1,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,2,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_inicializacao_v4,fatorial,inicializacao,1,n,"for i in range(1, n + 1):
+    resultado = 1
+    resultado *= i
+return resultado",4,79,1,0,1,0,0,1,0,0,1,1,0,1,0,1,0,0,3,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,2,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fatorial_inicializacao_v5,fatorial,inicializacao,1,n,"valor = 1
+for i in range(1, n + 1):
+    resultado *= i
+return resultado",4,71,1,0,1,0,0,1,0,0,1,1,0,1,0,1,0,0,3,0,0,1,1,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+fatorial_inicializacao_v6,fatorial,inicializacao,1,n,"for i in range(1, n + 1):
+    resultado *= i
+resultado = 1
+return resultado",4,75,1,0,1,0,0,1,0,0,1,1,0,1,0,1,0,0,3,0,0,1,1,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fibonacci_comissao_v1,fibonacci,comissao,1,n,"resultado = 1
+contador = 1
+while contador <= n:
+    resultado *= contador
+    contador += 1
+return resultado",6,108,0,1,1,0,0,1,0,0,2,2,0,0,0,0,1,0,3,0,0,1,0,0.667,0.0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,2,2,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fibonacci_comissao_v2,fibonacci,comissao,1,n,"a, b = (0, 1)
+termos = []
+for _ in range(n):
+    termos.append(a)
+    a, b = (b, a + b)
+return termos",6,101,1,0,1,0,0,1,0,0,3,0,0,2,0,1,0,0,2,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,4,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+fibonacci_comissao_v3,fibonacci,comissao,1,n,"a, b = (0, 1)
+soma = 0
+for _ in range(n):
+    soma += a
+    a, b = (b, a + b)
+return soma",6,89,1,0,1,0,0,1,0,0,3,1,0,1,0,1,0,0,3,0,0,1,0,0.667,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,4,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+fibonacci_comissao_v4,fibonacci,comissao,1,n,"a, b = (2, 1)
+for _ in range(n):
+    a, b = (b, a + b)
+return a",4,63,1,0,1,0,0,1,0,0,2,0,0,1,0,1,0,0,2,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+fibonacci_comissao_v5,fibonacci,comissao,1,n,"a, b = (0, 1)
+for _ in range(n + 1):
+    a, b = (b, a + b)
+return a",4,67,1,0,1,0,0,1,0,0,2,0,0,1,0,2,0,0,3,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+fibonacci_comissao_v6,fibonacci,comissao,1,n,"resultado = 1
+for _ in range(n):
+    resultado *= 2
+return resultado",4,68,1,0,1,0,0,1,0,0,1,1,0,1,0,0,0,0,2,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+fibonacci_computacao_v1,fibonacci,computacao,1,n,"a, b = (0, 1)
+for _ in range(n):
+    a, b = (b, a * b)
+return a",4,63,1,0,1,0,0,1,0,0,2,0,0,1,0,1,0,0,2,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+fibonacci_computacao_v2,fibonacci,computacao,1,n,"a, b = (0, 1)
+for _ in range(n):
+    b = a + b
+return a",4,55,1,0,1,0,0,1,0,0,2,0,0,1,0,1,0,0,2,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+fibonacci_computacao_v3,fibonacci,computacao,1,n,"a, b = (0, 1)
+for _ in range(n):
+    a, b = (b, b + b)
+return a",4,63,1,0,1,0,0,1,0,0,2,0,0,1,0,1,0,0,2,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+fibonacci_computacao_v4,fibonacci,computacao,1,n,"a, b = (0, 1)
+for _ in range(n):
+    a, b = (b, a - b)
+return a",4,63,1,0,1,0,0,1,0,0,2,0,0,1,0,1,0,0,2,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+fibonacci_computacao_v5,fibonacci,computacao,1,n,"a, b = (0, 1)
+for _ in range(n):
+    a, b = (b, a + b)
+return b",4,63,1,0,1,0,0,1,0,0,2,0,0,1,0,1,0,0,2,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+fibonacci_computacao_v6,fibonacci,computacao,1,n,"a, b = (0, 1)
+for _ in range(n):
+    a, b = (b, a * 2 + b)
+return a",4,67,1,0,1,0,0,1,0,0,2,0,0,1,0,2,0,0,3,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+fibonacci_controle_v1,fibonacci,controle,1,n,"a, b = (0, 1)
+count = 0
+while count < n:
+    a, b = (b, a + b)
+return a",5,71,0,1,1,0,0,1,0,0,3,0,0,0,0,1,1,0,3,0,0,1,0,0.6,0.0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,3,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fibonacci_controle_v2,fibonacci,controle,1,n,"a, b = (0, 1)
+count = 0
+while count > n:
+    a, b = (b, a + b)
+    count += 1
+return a",6,86,0,1,1,0,0,1,0,0,3,1,0,0,0,1,1,0,4,0,0,1,0,0.667,0.0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,3,3,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fibonacci_controle_v3,fibonacci,controle,1,n,"a, b = (0, 1)
+for i in range(n):
+    if i % 2 == 0:
+        continue
+    a, b = (b, a + b)
+return a",6,99,1,0,1,1,0,1,0,1,2,0,0,1,0,2,1,0,4,0,0,2,0,0.333,0.0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,2,3,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fibonacci_controle_v4,fibonacci,controle,1,n,"a, b = (0, 1)
+for _ in range(n):
+    a, b = (b, a + b)
+    break
+return a",5,73,1,0,1,0,0,1,1,0,2,0,0,1,0,1,0,0,2,0,0,1,0,0.4,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+fibonacci_controle_v5,fibonacci,controle,1,n,"if n <= 0:
+    pass
+else:
+    return 0
+a, b = (0, 1)
+for _ in range(n):
+    a, b = (b, a + b)
+return a",8,102,1,0,1,1,1,2,0,0,2,0,0,1,0,1,1,0,4,0,0,1,0,0.25,0.0,0,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,2,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+fibonacci_controle_v6,fibonacci,controle,1,n,"a, b = (0, 1)
+count = 0
+while count < n or count == 0:
+    a, b = (b, a + b)
+    count += 1
+return a",6,100,0,1,1,0,0,1,0,0,3,1,0,0,0,1,2,1,5,0,0,1,0,0.667,0.0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,3,3,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fibonacci_dados_v1,fibonacci,dados,1,n,"a, b = (0, 1)
+for _ in range(n):
+    a, b = (b, a + b)
+return a",4,63,1,0,1,0,0,1,0,0,2,0,0,1,0,1,0,0,2,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+fibonacci_dados_v2,fibonacci,dados,1,n,"tabela = [0, 1, 1, 2, 3, 5, 8]
+a, b = (0, 1)
+for _ in range(n):
+    a, b = (b, a + b)
+return tabela[n] if a else a",5,114,1,0,1,0,0,1,0,0,3,0,1,1,0,1,0,0,9,0,0,1,0,0.6,0.2,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,4,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+fibonacci_dados_v3,fibonacci,dados,1,n,"tabela = [0] * 5
+tabela[1] = 1
+for i in range(2, n + 1):
+    tabela[i] = tabela[i - 1] + tabela[i - 2]
+return tabela[n]",5,119,1,0,1,0,0,1,0,0,3,0,5,1,0,5,0,0,8,0,0,1,0,0.6,1.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,2,2,1,0,0,0,0,0,0,0,0,0,1,2,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fibonacci_dados_v4,fibonacci,dados,1,n,"a, b = (0, 1)
+for _ in range(n):
+    a, b = (b, a + b)
+return a % 10 ** 1000",4,76,1,0,1,0,0,1,0,0,2,0,0,1,0,3,0,0,4,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,1,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+fibonacci_dados_v5,fibonacci,dados,1,n,"termos = [0, 1]
+for i in range(2, n):
+    termos.append(termos[i - 1] + termos[i - 2])
+return termos[n]",4,103,1,0,1,0,0,1,0,0,1,0,3,2,0,3,0,0,5,0,0,1,0,0.25,0.75,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,1,2,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fibonacci_dados_v6,fibonacci,dados,1,n,"a, b = (0, 1)
+sequencia = []
+for _ in range(n):
+    a, b = (b, a + b)
+    sequencia.append(a)
+return sequencia[n]",6,113,1,0,1,0,0,1,0,0,3,0,1,2,0,1,0,0,2,0,0,1,0,0.5,0.167,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,4,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+fibonacci_desempenho_v1,fibonacci,desempenho,1,n,"
+def auxiliar(valor):
+    if valor <= 1:
+        return valor
+    return auxiliar(valor - 1) + auxiliar(valor - 2)
+return auxiliar(n)",5,133,0,0,0,1,0,3,0,0,0,0,0,3,2,3,1,0,3,0,0,1,0,0.0,0.0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fibonacci_desempenho_v2,fibonacci,desempenho,1,n,"a, b = (0, 1)
+for i in range(n):
+    a, b = (0, 1)
+    for _ in range(i):
+        a, b = (b, a + b)
+return a",6,108,2,0,2,0,0,1,0,0,3,0,0,2,0,1,0,0,4,0,0,2,0,0.5,0.0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,4,4,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+fibonacci_desempenho_v3,fibonacci,desempenho,1,n,"termos = []
+a, b = (0, 1)
+for _ in range(n):
+    termos.append(a)
+    a, b = (b, a + b)
+return termos[-1] if termos else 0",6,122,1,0,1,0,0,1,0,0,3,0,1,2,0,1,0,0,4,0,0,1,0,0.5,0.167,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,4,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+fibonacci_desempenho_v4,fibonacci,desempenho,1,n,"a, b = (0, 1)
+for _ in range(n):
+    for _ in range(1):
+        for _ in range(1):
+            a, b = (b, a + b)
+return a",6,121,3,0,3,0,0,1,0,0,2,0,0,3,0,1,0,0,4,0,0,3,0,0.333,0.0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3
+fibonacci_desempenho_v5,fibonacci,desempenho,1,n,"a, b = (0, 1)
+for _ in range(n):
+    a, b = (b, a + b)
+    _ = str(a)
+return a",5,78,1,0,1,0,0,1,0,0,3,0,0,2,0,1,0,0,2,0,0,1,0,0.6,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1
+fibonacci_desempenho_v6,fibonacci,desempenho,1,n,"termos = [0, 1]
+for i in range(2, n + 2):
+    termos.append(sum(termos[i - 2:i]))
+return termos[n] if n < len(termos) else termos[-1]",4,133,1,0,1,0,0,1,0,0,1,0,3,4,0,2,1,0,6,0,0,1,0,0.25,0.75,1,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,2,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,1,0,0,2,1,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+fibonacci_excesso_v1,fibonacci,excesso,1,n,"a, b = (0, 1)
+for _ in range(n):
+    temp = a + b
+    a, b = (b, temp)
+    extra = temp * 1
+return a",6,100,1,0,1,0,0,1,0,0,4,0,0,1,0,2,0,0,3,0,0,1,0,0.667,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,5,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,1
+fibonacci_excesso_v2,fibonacci,excesso,1,n,"a, b = (0, 1)
+for _ in range(n):
+    if n > 0:
+        if n > 0:
+            a, b = (b, a + b)
+return a",6,103,1,0,1,2,0,1,0,0,2,0,0,1,0,1,2,0,4,0,0,3,0,0.333,0.0,0,0,1,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,2,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+fibonacci_excesso_v3,fibonacci,excesso,1,n,"a, b = (0, 1)
+for _ in range(n):
+    a, b = (b, a + b)
+    a = a
+    b = b
+return a",6,83,1,0,1,0,0,1,0,0,4,0,0,1,0,1,0,0,2,0,0,1,0,0.667,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+fibonacci_excesso_v4,fibonacci,excesso,1,n,"a, b = (0, 1)
+for _ in range(n):
+    a, b = (b, a + b)
+for _ in range(0):
+    pass
+return a",6,91,2,0,2,0,0,1,0,0,2,0,0,2,0,1,0,0,3,0,0,1,0,0.333,0.0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2
+fibonacci_excesso_v5,fibonacci,excesso,1,n,"a, b = (0, 1)
+for _ in range(n):
+    a, b = (b, a + b)
+    if False:
+        a = 0
+return a",6,91,1,0,1,1,0,1,0,0,3,0,0,1,0,1,0,0,3,0,0,2,0,0.5,0.0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,3,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+fibonacci_excesso_v6,fibonacci,excesso,1,n,"a, b = (0, 1)
+for _ in range(n):
+    a, b = (b, a + b + 0)
+return a",4,67,1,0,1,0,0,1,0,0,2,0,0,1,0,2,0,0,3,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1
+fibonacci_inicializacao_v1,fibonacci,inicializacao,1,n,"for _ in range(n):
+    a, b = (b, a + b)
+return a",3,49,1,0,1,0,0,1,0,0,1,0,0,1,0,1,0,0,0,0,0,1,3,0.333,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+fibonacci_inicializacao_v2,fibonacci,inicializacao,1,n,"a, b = (None, None)
+for _ in range(n):
+    a, b = (b, a + b)
+return a",4,69,1,0,1,0,0,1,0,0,2,0,0,1,0,1,0,0,0,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+fibonacci_inicializacao_v3,fibonacci,inicializacao,1,n,"a, b = ('', '')
+for _ in range(n):
+    a, b = (b, a + b)
+return a",4,65,1,0,1,0,0,1,0,0,2,0,0,1,0,1,0,0,0,2,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+fibonacci_inicializacao_v4,fibonacci,inicializacao,1,n,"for _ in range(n):
+    a, b = (0, 1)
+    a, b = (b, a + b)
+return a",4,67,1,0,1,0,0,1,0,0,2,0,0,1,0,1,0,0,2,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,2,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+fibonacci_inicializacao_v5,fibonacci,inicializacao,1,n,"x, y = (0, 1)
+for _ in range(n):
+    a, b = (b, a + b)
+return a",4,63,1,0,1,0,0,1,0,0,2,0,0,1,0,1,0,0,2,0,0,1,3,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,5,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,1
+fibonacci_inicializacao_v6,fibonacci,inicializacao,1,n,"for _ in range(n):
+    a, b = (b, a + b)
+a, b = (0, 1)
+return a",4,63,1,0,1,0,0,1,0,0,2,0,0,1,0,1,0,0,2,0,0,1,3,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+media_ponderada_comissao_v1,media_ponderada,comissao,1,"valores,pesos","soma = 0
+for v in valores:
+    soma += v
+return soma / len(valores) if valores else 0",4,85,1,0,1,0,0,1,0,0,1,1,0,1,0,1,0,0,2,0,0,1,0,0.5,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media_ponderada_comissao_v2,media_ponderada,comissao,1,"valores,pesos","soma_valores = 0
+soma_pesos = 0
+for v, p in zip(valores, pesos):
+    soma_valores += max(v, p)
+    soma_pesos += p
+return soma_valores / soma_pesos if soma_pesos else 0",6,168,1,0,1,0,0,1,0,0,2,2,0,2,0,1,0,0,3,0,0,1,0,0.667,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,4,0,0,0,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+media_ponderada_comissao_v3,media_ponderada,comissao,1,"valores,pesos","soma_valores = 0
+soma_pesos = 0
+for v, p in zip(pesos, valores):
+    soma_valores += v * p
+    soma_pesos += p
+return soma_valores / soma_pesos if soma_pesos else 0",6,164,1,0,1,0,0,1,0,0,2,2,0,1,0,2,0,0,3,0,0,1,0,0.667,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,4,0,0,1,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media_ponderada_comissao_v4,media_ponderada,comissao,1,"valores,pesos","soma_valores = 0
+for v, p in zip(valores, pesos):
+    soma_valores += v * p
+return soma_valores",4,95,1,0,1,0,0,1,0,0,1,1,0,1,0,1,0,0,1,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media_ponderada_comissao_v5,media_ponderada,comissao,1,"valores,pesos",return sum(pesos) / len(pesos) if pesos else 0,1,46,0,0,0,0,0,1,0,0,0,0,0,2,0,1,0,0,1,0,0,0,0,0.0,0.0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+media_ponderada_comissao_v6,media_ponderada,comissao,1,"valores,pesos","soma_valores = 0
+for v, p in zip(valores, pesos):
+    soma_valores += v * p
+return soma_valores / max(pesos) if pesos else 0",4,124,1,0,1,0,0,1,0,0,1,1,0,2,0,2,0,0,2,0,0,1,0,0.5,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,0,0,1,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+media_ponderada_computacao_v1,media_ponderada,computacao,1,"valores,pesos","soma_valores = 0
+soma_pesos = 0
+for v, p in zip(valores, pesos):
+    soma_valores += v + p
+    soma_pesos += p
+return soma_valores / soma_pesos if soma_pesos else 0",6,164,1,0,1,0,0,1,0,0,2,2,0,1,0,2,0,0,3,0,0,1,0,0.667,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,4,1,0,0,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media_ponderada_computacao_v2,media_ponderada,computacao,1,"valores,pesos","soma_valores = 0
+soma_pesos = 0
+for v, p in zip(valores, pesos):
+    soma_valores += v * p
+    soma_pesos += v
+return soma_valores / soma_pesos if soma_pesos else 0",6,164,1,0,1,0,0,1,0,0,2,2,0,1,0,2,0,0,3,0,0,1,0,0.667,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,4,0,0,1,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media_ponderada_computacao_v3,media_ponderada,computacao,1,"valores,pesos","soma_valores = 0
+soma_pesos = 0
+for v, p in zip(valores, pesos):
+    soma_valores += v * p
+    soma_pesos += p
+return soma_valores // soma_pesos if soma_pesos else 0",6,165,1,0,1,0,0,1,0,0,2,2,0,1,0,2,0,0,3,0,0,1,0,0.667,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,4,0,0,1,0,1,0,0,2,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media_ponderada_computacao_v4,media_ponderada,computacao,1,"valores,pesos","soma_valores = 0
+soma_pesos = 0
+for v, p in zip(valores, pesos):
+    soma_valores += v * p ** 2
+    soma_pesos += p
+return soma_valores / soma_pesos if soma_pesos else 0",6,169,1,0,1,0,0,1,0,0,2,2,0,1,0,3,0,0,4,0,0,1,0,0.667,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,4,0,0,1,1,0,0,1,2,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media_ponderada_computacao_v5,media_ponderada,computacao,1,"valores,pesos","soma_valores = 0
+soma_pesos = 0
+for v, p in zip(valores, pesos):
+    soma_valores = v * p
+    soma_pesos += p
+return soma_valores / soma_pesos if soma_pesos else 0",6,163,1,0,1,0,0,1,0,0,3,1,0,1,0,2,0,0,3,0,0,1,0,0.667,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,4,0,0,1,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media_ponderada_computacao_v6,media_ponderada,computacao,1,"valores,pesos","soma_valores = 0
+soma_pesos = 0
+for v, p in zip(valores, pesos):
+    soma_valores += v * p
+    soma_pesos += p
+return soma_valores / soma_valores if soma_valores else 0",6,168,1,0,1,0,0,1,0,0,2,2,0,1,0,2,0,0,3,0,0,1,0,0.667,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,4,0,0,1,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0
+media_ponderada_controle_v1,media_ponderada,controle,1,"valores,pesos","soma_valores = 0
+soma_pesos = 0
+i = 0
+while i < len(valores):
+    soma_valores += valores[i] * pesos[i]
+    soma_pesos += pesos[i]
+return soma_valores / soma_pesos if soma_pesos else 0",7,184,0,1,1,0,0,1,0,0,3,2,3,1,0,2,1,0,4,0,0,1,0,0.714,0.429,1,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,3,3,0,0,1,1,0,0,0,2,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media_ponderada_controle_v2,media_ponderada,controle,1,"valores,pesos","soma_valores = 0
+soma_pesos = 0
+i = 0
+while i > len(valores):
+    soma_valores += valores[i] * pesos[i]
+    soma_pesos += pesos[i]
+    i += 1
+return soma_valores / soma_pesos if soma_pesos else 0",8,195,0,1,1,0,0,1,0,0,3,3,3,1,0,2,1,0,5,0,0,1,0,0.75,0.375,1,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,3,3,0,0,1,1,0,0,0,3,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media_ponderada_controle_v3,media_ponderada,controle,1,"valores,pesos","soma_valores = 0
+soma_pesos = 0
+for v, p in zip(valores, pesos):
+    soma_valores += v * p
+    if p == 0:
+        continue
+    soma_pesos += p
+return soma_valores / soma_pesos if soma_pesos else 0",8,196,1,0,1,1,0,1,0,1,2,2,0,1,0,2,1,0,4,0,0,2,0,0.5,0.0,1,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,2,4,0,0,1,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media_ponderada_controle_v4,media_ponderada,controle,1,"valores,pesos","soma_valores = 0
+soma_pesos = 0
+for v, p in zip(valores, pesos):
+    soma_valores += v * p
+    soma_pesos += p
+    break
+return soma_valores / soma_pesos if soma_pesos else 0",7,174,1,0,1,0,0,1,1,0,2,2,0,1,0,2,0,0,3,0,0,1,0,0.571,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,4,0,0,1,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media_ponderada_controle_v5,media_ponderada,controle,1,"valores,pesos","soma_valores = 0
+soma_pesos = 0
+for v, p in zip(valores, pesos):
+    if p < 0:
+        soma_valores += v * p
+        soma_pesos += p
+return soma_valores / soma_pesos if soma_pesos else 0",7,186,1,0,1,1,0,1,0,0,2,2,0,1,0,2,1,0,4,0,0,2,0,0.571,0.0,1,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,2,4,0,0,1,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media_ponderada_controle_v6,media_ponderada,controle,1,"valores,pesos","soma_valores = 0
+soma_pesos = 0
+for v, p in zip(valores, pesos):
+    if p >= 0 or p < 0:
+        soma_valores += v * p
+    soma_pesos += p
+return soma_valores / soma_pesos if soma_pesos else 0",7,192,1,0,1,1,0,1,0,0,2,2,0,1,0,2,2,1,5,0,0,2,0,0.571,0.0,1,0,1,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,2,4,0,0,1,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media_ponderada_dados_v1,media_ponderada,dados,1,"valores,pesos","soma_valores = 0
+soma_pesos = 0
+for i in range(max(len(valores), len(pesos))):
+    soma_valores += valores[i] * pesos[i]
+    soma_pesos += pesos[i]
+return soma_valores / soma_pesos if soma_pesos else 0",6,201,1,0,1,0,0,1,0,0,2,2,3,4,0,2,0,0,3,0,0,1,0,0.667,0.5,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,0,0,1,1,0,0,0,2,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+media_ponderada_dados_v2,media_ponderada,dados,1,"valores,pesos","soma_valores = 0
+soma_pesos = 0
+for v, p in zip(valores, pesos):
+    soma_valores += v * p
+    soma_pesos += p
+return soma_valores / soma_pesos",6,143,1,0,1,0,0,1,0,0,2,2,0,1,0,2,0,0,2,0,0,1,0,0.667,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,4,0,0,1,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media_ponderada_dados_v3,media_ponderada,dados,1,"valores,pesos","peso_inicial = pesos[0]
+soma_valores = 0
+soma_pesos = 0
+for v, p in zip(valores, pesos):
+    soma_valores += v * p
+    soma_pesos += p
+return soma_valores / soma_pesos if soma_pesos else 0",7,188,1,0,1,0,0,1,0,0,3,2,1,1,0,2,0,0,4,0,0,1,0,0.714,0.143,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,5,0,0,1,1,0,0,0,2,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+media_ponderada_dados_v4,media_ponderada,dados,1,"valores,pesos","soma_valores = 0
+soma_pesos = 0
+for v, p in zip(valores, pesos):
+    soma_valores += v * p
+    soma_pesos += p
+return round(soma_valores / soma_pesos, 2) if soma_pesos else 0",6,174,1,0,1,0,0,1,0,0,2,2,0,2,0,2,0,0,4,0,0,1,0,0.667,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,4,0,0,1,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media_ponderada_dados_v5,media_ponderada,dados,1,"valores,pesos","soma_valores = 0
+soma_pesos = 0
+for i in range(len(pesos)):
+    soma_valores += valores[i] * pesos[i]
+    soma_pesos += pesos[i]
+extra = valores[len(pesos)] if len(valores) > len(pesos) else 0
+return soma_valores / soma_pesos if soma_pesos else 0",7,246,1,0,1,0,0,1,0,0,3,2,4,5,0,2,1,0,4,0,0,1,0,0.714,0.571,2,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,2,4,0,0,1,1,0,0,0,2,0,0,0,0,0,0,0,0,4,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+media_ponderada_dados_v6,media_ponderada,dados,1,"valores,pesos","soma_valores = 0
+soma_pesos = 0
+for i in range(len(valores)):
+    soma_valores += valores[i] * pesos[i + 1]
+    soma_pesos += pesos[i + 1]
+return soma_valores / soma_pesos if soma_pesos else 0",6,192,1,0,1,0,0,1,0,0,2,2,3,2,0,4,0,0,5,0,0,1,0,0.667,0.5,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,2,0,1,1,0,0,0,2,0,0,0,0,0,2,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media_ponderada_desempenho_v1,media_ponderada,desempenho,1,"valores,pesos","soma_valores = 0
+for v in valores:
+    for p in pesos:
+        soma_valores += v * p
+soma_pesos = sum(pesos)
+return soma_valores / soma_pesos if soma_pesos else 0",6,162,2,0,2,0,0,1,0,0,2,1,0,1,0,2,0,0,2,0,0,2,0,0.5,0.0,1,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,4,0,0,1,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+media_ponderada_desempenho_v2,media_ponderada,desempenho,1,"valores,pesos","soma_valores = 0
+soma_pesos = 0
+for v, p in zip(valores, pesos):
+    soma_valores += v * p
+    soma_pesos = sum(pesos)
+return soma_valores / soma_pesos if soma_pesos else 0",6,172,1,0,1,0,0,1,0,0,3,1,0,2,0,2,0,0,3,0,0,1,0,0.667,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,4,0,0,1,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+media_ponderada_desempenho_v3,media_ponderada,desempenho,1,"valores,pesos","soma_valores = 0
+soma_pesos = 0
+for v, p in zip(valores, pesos):
+    v_temp, p_temp = (list(valores), list(pesos))
+    soma_valores += v * p
+    soma_pesos += p
+return soma_valores / soma_pesos if soma_pesos else 0",7,214,1,0,1,0,0,1,0,0,3,2,0,3,0,2,0,0,3,0,0,1,0,0.714,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,6,0,0,1,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,1,2,2,0,0,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,0
+media_ponderada_desempenho_v4,media_ponderada,desempenho,1,"valores,pesos","soma_valores = 0
+soma_pesos = 0
+for v, p in zip(valores, pesos):
+    if v in valores and p in pesos:
+        soma_valores += v * p
+        soma_pesos += p
+return soma_valores / soma_pesos if soma_pesos else 0",7,208,1,0,1,1,0,1,0,0,2,2,0,1,0,2,2,1,3,0,0,2,0,0.571,0.0,1,0,1,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,2,4,0,0,1,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media_ponderada_desempenho_v5,media_ponderada,desempenho,1,"valores,pesos","soma_valores = 0
+soma_pesos = 0
+for v, p in zip(valores, pesos):
+    sorted(valores)
+    sorted(pesos)
+    soma_valores += v * p
+    soma_pesos += p
+return soma_valores / soma_pesos if soma_pesos else 0",8,202,1,0,1,0,0,1,0,0,2,2,0,3,0,2,0,0,3,0,0,1,0,0.5,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,4,0,0,1,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,1,2,2,0,0,0,0,0,2,0,0,0,0,0,0,0,2,0,0,0,0
+media_ponderada_desempenho_v6,media_ponderada,desempenho,1,"valores,pesos","soma_valores = 0
+soma_pesos = 0
+for i in range(min(len(valores), len(pesos))):
+    for _ in range(len(valores)):
+        pass
+    soma_valores += valores[i] * pesos[i]
+    soma_pesos += pesos[i]
+return soma_valores / soma_pesos if soma_pesos else 0",8,248,2,0,2,0,0,1,0,0,2,2,3,6,0,2,0,0,3,0,0,2,0,0.5,0.375,1,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,4,0,0,1,1,0,0,0,2,0,0,0,0,0,0,0,0,3,2,0,0,2,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,1
+media_ponderada_excesso_v1,media_ponderada,excesso,1,"valores,pesos","soma_valores = 0
+soma_pesos = 0
+for v, p in zip(valores, pesos):
+    soma_valores += v * p
+    soma_pesos += p
+    soma_valores += 0
+return soma_valores / soma_pesos if soma_pesos else 0",7,186,1,0,1,0,0,1,0,0,2,3,0,1,0,2,0,0,4,0,0,1,0,0.714,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,4,0,0,1,1,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0
+media_ponderada_excesso_v2,media_ponderada,excesso,1,"valores,pesos","soma_valores = 0
+soma_pesos = 0
+for v, p in zip(valores, pesos):
+    produto_dobrado = v * p * 2
+    soma_valores += v * p
+    soma_pesos += p
+return soma_valores / soma_pesos if soma_pesos else 0",7,196,1,0,1,0,0,1,0,0,3,2,0,1,0,4,0,0,4,0,0,1,0,0.714,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,5,0,0,3,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+media_ponderada_excesso_v3,media_ponderada,excesso,1,"valores,pesos","soma_valores = 0
+soma_pesos = 0
+for v, p in zip(valores, pesos):
+    if p >= 0 or p < 0:
+        if p >= 0 or p < 0:
+            soma_valores += v * p
+            soma_pesos += p
+return soma_valores / soma_pesos if soma_pesos else 0",8,232,1,0,1,2,0,1,0,0,2,2,0,1,0,2,4,2,7,0,0,3,0,0.5,0.0,1,0,1,0,0,0,2,0,0,2,0,0,0,0,0,0,0,0,0,2,4,0,0,1,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media_ponderada_excesso_v4,media_ponderada,excesso,1,"valores,pesos","soma_valores = 0
+soma_pesos = 0
+for v, p in zip(valores, pesos):
+    soma_valores += v * p
+    soma_pesos += p
+    soma_valores = soma_valores
+    soma_pesos = soma_pesos
+return soma_valores / soma_pesos if soma_pesos else 0",8,224,1,0,1,0,0,1,0,0,4,2,0,1,0,2,0,0,3,0,0,1,0,0.75,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,4,0,0,1,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media_ponderada_excesso_v5,media_ponderada,excesso,1,"valores,pesos","soma_valores = 0
+soma_pesos = 0
+for v, p in zip(valores, pesos):
+    soma_valores += v * p
+    soma_pesos += p
+for _ in range(0):
+    pass
+return soma_valores / soma_pesos if soma_pesos else 0",8,192,2,0,2,0,0,1,0,0,2,2,0,2,0,2,0,0,4,0,0,1,0,0.5,0.0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,5,0,0,1,1,0,0,0,2,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+media_ponderada_excesso_v6,media_ponderada,excesso,1,"valores,pesos","soma_valores = 0
+soma_pesos = 0
+for v, p in zip(valores, pesos):
+    soma_valores += v * p
+    soma_pesos += p
+    if False:
+        soma_valores = 0
+return soma_valores / soma_pesos if soma_pesos else 0",8,203,1,0,1,1,0,1,0,0,3,2,0,1,0,2,0,0,4,0,0,2,0,0.625,0.0,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,3,4,0,0,1,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media_ponderada_inicializacao_v1,media_ponderada,inicializacao,1,"valores,pesos","for v, p in zip(valores, pesos):
+    soma_valores += v * p
+    soma_pesos += p
+return soma_valores / soma_pesos if soma_pesos else 0",4,132,1,0,1,0,0,1,0,0,0,2,0,1,0,2,0,0,1,0,0,1,2,0.5,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,1,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media_ponderada_inicializacao_v2,media_ponderada,inicializacao,1,"valores,pesos","soma_valores = None
+soma_pesos = 0
+for v, p in zip(valores, pesos):
+    soma_valores += v * p
+    soma_pesos += p
+return soma_valores / soma_pesos if soma_pesos else 0",6,167,1,0,1,0,0,1,0,0,2,2,0,1,0,2,0,0,2,0,0,1,0,0.667,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,4,0,0,1,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media_ponderada_inicializacao_v3,media_ponderada,inicializacao,1,"valores,pesos","soma_valores = 0
+soma_pesos = ''
+for v, p in zip(valores, pesos):
+    soma_valores += v * p
+    soma_pesos += p
+return soma_valores / soma_pesos if soma_pesos else 0",6,165,1,0,1,0,0,1,0,0,2,2,0,1,0,2,0,0,2,1,0,1,0,0.667,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,4,0,0,1,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media_ponderada_inicializacao_v4,media_ponderada,inicializacao,1,"valores,pesos","for v, p in zip(valores, pesos):
+    soma_valores = 0
+    soma_pesos = 0
+    soma_valores += v * p
+    soma_pesos += p
+return soma_valores / soma_pesos if soma_pesos else 0",6,172,1,0,1,0,0,1,0,0,2,2,0,1,0,2,0,0,3,0,0,1,0,0.667,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,2,4,0,0,1,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media_ponderada_inicializacao_v5,media_ponderada,inicializacao,1,"valores,pesos","soma_v = 0
+soma_pesos = 0
+for v, p in zip(valores, pesos):
+    soma_valores += v * p
+    soma_pesos += p
+return soma_valores / soma_pesos if soma_pesos else 0",6,158,1,0,1,0,0,1,0,0,2,2,0,1,0,2,0,0,3,0,0,1,1,0.667,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,5,0,0,1,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+media_ponderada_inicializacao_v6,media_ponderada,inicializacao,1,"valores,pesos","soma_valores = 0
+for v, p in zip(valores, pesos):
+    soma_valores += v * p
+    soma_pesos += p
+soma_pesos = 0
+return soma_valores / soma_pesos if soma_pesos else 0",6,164,1,0,1,0,0,1,0,0,2,2,0,1,0,2,0,0,3,0,0,1,1,0.667,0.0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,4,0,0,1,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_comissao_v1,ordenar_lista,comissao,1,lista,"resultado = sorted(lista, reverse=True)
+for i in range(len(lista)):
+    lista[i] = resultado[i]
+return lista",4,108,1,0,1,0,0,1,0,0,2,0,2,3,0,0,0,0,0,0,0,1,0,0.5,0.5,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_comissao_v2,ordenar_lista,comissao,1,lista,"resultado = []
+for item in lista:
+    if item not in resultado:
+        resultado.append(item)
+return resultado",5,111,1,0,1,1,0,1,0,0,1,0,0,1,0,0,1,0,0,0,0,2,0,0.2,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_comissao_v3,ordenar_lista,comissao,1,lista,return lista[::-1],1,18,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_comissao_v4,ordenar_lista,comissao,1,lista,"for i in range(len(lista)):
+    for j in range(i + 1, len(lista)):
+        if abs(lista[i]) > abs(lista[j]):
+            lista[i], lista[j] = (lista[j], lista[i])
+return lista",5,175,2,0,2,1,0,1,0,0,1,0,6,6,0,1,1,0,1,0,0,3,0,0.2,1.2,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_comissao_v5,ordenar_lista,comissao,1,lista,"import random
+for i in range(len(lista)):
+    j = random.randint(0, len(lista) - 1)
+    lista[i], lista[j] = (lista[j], lista[i])
+return lista",5,142,1,0,1,0,0,1,0,0,2,0,4,4,0,1,0,0,2,0,0,1,0,0.4,0.8,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,2,1,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_comissao_v6,ordenar_lista,comissao,1,lista,"metade = len(lista) // 2
+for i in range(metade):
+    for j in range(i + 1, metade):
+        if lista[i] > lista[j]:
+            lista[i], lista[j] = (lista[j], lista[i])
+return lista",6,182,2,0,2,1,0,1,0,0,2,0,6,3,0,2,1,0,2,0,0,3,0,0.333,1.0,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,3,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_computacao_v1,ordenar_lista,computacao,1,lista,"for i in range(len(lista)):
+    for j in range(i + 1, len(lista)):
+        if lista[i] < lista[j]:
+            lista[i], lista[j] = (lista[j], lista[i])
+return lista",5,165,2,0,2,1,0,1,0,0,1,0,6,4,0,1,1,0,1,0,0,3,0,0.2,1.2,0,0,2,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_computacao_v2,ordenar_lista,computacao,1,lista,"for i in range(len(lista)):
+    for j in range(i + 1, len(lista)):
+        if lista[i] != lista[j]:
+            lista[i], lista[j] = (lista[j], lista[i])
+return lista",5,166,2,0,2,1,0,1,0,0,1,0,6,4,0,1,1,0,1,0,0,3,0,0.2,1.2,0,0,2,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_computacao_v3,ordenar_lista,computacao,1,lista,"for i in range(len(lista)):
+    for j in range(i + 1, len(lista)):
+        if lista[i] > lista[j]:
+            lista[i] = lista[j]
+return lista",5,143,2,0,2,1,0,1,0,0,1,0,4,4,0,1,1,0,1,0,0,3,0,0.2,0.8,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_computacao_v4,ordenar_lista,computacao,1,lista,"for i in range(len(lista)):
+    for j in range(i + 1, len(lista)):
+        if lista[i] >= lista[j]:
+            lista[i], lista[j] = (lista[j], lista[i])
+return lista",5,166,2,0,2,1,0,1,0,0,1,0,6,4,0,1,1,0,1,0,0,3,0,0.2,1.2,0,0,2,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_computacao_v5,ordenar_lista,computacao,1,lista,"for i in range(len(lista)):
+    for j in range(i + 1, len(lista)):
+        if lista[i] > lista[j - 1]:
+            lista[i], lista[j] = (lista[j], lista[i])
+return lista",5,169,2,0,2,1,0,1,0,0,1,0,6,4,0,2,1,0,2,0,0,3,0,0.2,1.2,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,2,1,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,2,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_computacao_v6,ordenar_lista,computacao,1,lista,"for i in range(len(lista)):
+    for j in range(i + 1, len(lista)):
+        if lista[i] > lista[j]:
+            lista[i], lista[i + 1] = (lista[i + 1], lista[i])
+return lista",5,173,2,0,2,1,0,1,0,0,1,0,6,4,0,3,1,0,3,0,0,3,0,0.2,1.2,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,2,3,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,2,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_controle_v1,ordenar_lista,controle,1,lista,"i = 0
+while i < len(lista):
+    j = i + 1
+    while j < len(lista):
+        if lista[i] > lista[j]:
+            lista[i], lista[j] = (lista[j], lista[i])
+return lista",7,166,0,2,2,1,0,1,0,0,3,0,6,2,0,1,3,0,2,0,0,3,0,0.429,0.857,0,0,2,0,2,0,2,1,0,0,0,0,0,0,0,0,0,0,0,1,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_controle_v2,ordenar_lista,controle,1,lista,"i = 0
+while i > len(lista):
+    for j in range(i + 1, len(lista)):
+        if lista[i] > lista[j]:
+            lista[i], lista[j] = (lista[j], lista[i])
+    i += 1
+return lista",7,176,1,1,2,1,0,1,0,0,2,1,6,3,0,1,2,0,3,0,0,3,0,0.429,0.857,0,0,2,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,1,2,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,2,1,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_controle_v3,ordenar_lista,controle,1,lista,"for i in range(len(lista)):
+    for j in range(i + 1, len(lista)):
+        if lista[i] > lista[j]:
+            pass
+        else:
+            lista[i], lista[j] = (lista[j], lista[i])
+return lista",7,196,2,0,2,1,1,1,0,0,1,0,6,4,0,1,1,0,1,0,0,3,0,0.143,0.857,0,1,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_controle_v4,ordenar_lista,controle,1,lista,"for i in range(len(lista)):
+    for j in range(i + 1, len(lista)):
+        if lista[i] > lista[j]:
+            lista[i], lista[j] = (lista[j], lista[i])
+        break
+return lista",6,179,2,0,2,1,0,1,1,0,1,0,6,4,0,1,1,0,1,0,0,3,0,0.167,1.0,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_controle_v5,ordenar_lista,controle,1,lista,"for i in range(len(lista)):
+    for j in range(i + 1, len(lista)):
+        if lista[i] <= lista[j]:
+            continue
+        lista[i], lista[j] = (lista[j], lista[i])
+        continue
+return lista",7,200,2,0,2,1,0,1,0,2,1,0,6,4,0,1,1,0,1,0,0,3,0,0.143,0.857,0,0,2,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_controle_v6,ordenar_lista,controle,1,lista,"for i in range(len(lista)):
+    for j in range(i + 1, len(lista)):
+        if lista[i] > lista[j] or lista[i] == lista[j]:
+            lista[i], lista[j] = (lista[j], lista[i])
+return lista",5,189,2,0,2,1,0,1,0,0,1,0,8,4,0,1,2,1,1,0,0,3,0,0.2,1.6,0,0,2,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_dados_v1,ordenar_lista,dados,1,lista,"for i in range(len(lista) + 1):
+    for j in range(i + 1, len(lista)):
+        if lista[i] > lista[j]:
+            lista[i], lista[j] = (lista[j], lista[i])
+return lista",5,169,2,0,2,1,0,1,0,0,1,0,6,4,0,2,1,0,2,0,0,3,0,0.2,1.2,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,2,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_dados_v2,ordenar_lista,dados,1,lista,"for i in range(len(lista)):
+    for j in range(i, len(lista)):
+        if lista[i] > lista[j + 1]:
+            lista[i], lista[j] = (lista[j], lista[i])
+return lista",5,165,2,0,2,1,0,1,0,0,1,0,6,4,0,1,1,0,1,0,0,3,0,0.2,1.2,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,2,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_dados_v3,ordenar_lista,dados,1,lista,"referencia = lista[0]
+for i in range(len(lista)):
+    for j in range(i + 1, len(lista)):
+        if lista[i] > lista[j]:
+            lista[i], lista[j] = (lista[j], lista[i])
+return lista",6,187,2,0,2,1,0,1,0,0,2,0,7,4,0,1,1,0,2,0,0,3,0,0.333,1.167,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,3,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,2,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+ordenar_lista_dados_v4,ordenar_lista,dados,1,lista,"for i in range(len(lista)):
+    for j in range(i + 1, len(lista)):
+        if lista[i] > lista[j]:
+            lista[i], lista[j] = (lista[j], lista[i])
+return lista + [0]",5,171,2,0,2,1,0,1,0,0,1,0,6,4,0,2,1,0,2,0,0,3,0,0.2,1.2,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_dados_v5,ordenar_lista,dados,1,lista,"for i in range(len(lista)):
+    for j in range(i + 1, len(lista)):
+        if lista[i] > lista[len(lista)]:
+            lista[i], lista[j] = (lista[j], lista[i])
+return lista",5,174,2,0,2,1,0,1,0,0,1,0,6,5,0,1,1,0,1,0,0,3,0,0.2,1.2,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,2,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_dados_v6,ordenar_lista,dados,1,lista,"for i in range(len(lista)):
+    for j in range(i + 1, len(lista)):
+        if lista[i] > lista[j]:
+            lista[i], lista[j] = (lista[j], lista[i])
+assert lista[-1] >= lista[0]
+return lista",6,194,2,0,2,1,0,1,0,0,1,0,8,4,0,1,2,0,3,0,0,3,0,0.167,1.333,0,0,2,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,2,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_desempenho_v1,ordenar_lista,desempenho,1,lista,"for i in range(len(lista)):
+    for j in range(len(lista)):
+        if lista[i] > lista[j]:
+            lista[i], lista[j] = (lista[j], lista[i])
+return lista",5,158,2,0,2,1,0,1,0,0,1,0,6,4,0,0,1,0,0,0,0,3,0,0.2,1.2,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_desempenho_v2,ordenar_lista,desempenho,1,lista,"for i in range(len(lista)):
+    for j in range(i + 1, len(list(lista))):
+        if lista[i] > lista[j]:
+            lista[i], lista[j] = (lista[j], lista[i])
+return lista",5,171,2,0,2,1,0,1,0,0,1,0,6,5,0,1,1,0,1,0,0,3,0,0.2,1.2,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,3,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_desempenho_v3,ordenar_lista,desempenho,1,lista,"for i in range(len(lista)):
+    for j in range(i + 1, len(lista)):
+        if sorted(lista) == lista:
+            pass
+        if lista[i] > lista[j]:
+            lista[i], lista[j] = (lista[j], lista[i])
+return lista",7,217,2,0,2,2,0,1,0,0,1,0,6,5,0,1,2,0,1,0,0,3,0,0.143,0.857,0,1,2,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,3,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_desempenho_v4,ordenar_lista,desempenho,1,lista,"for i in range(len(lista)):
+    copia = lista[:]
+    for j in range(i + 1, len(lista)):
+        if lista[i] > lista[j]:
+            lista[i], lista[j] = (lista[j], lista[i])
+return lista",6,186,2,0,2,1,0,1,0,0,2,0,7,4,0,1,1,0,1,0,0,3,0,0.333,1.167,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,3,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,2,2,0,0,2,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+ordenar_lista_desempenho_v5,ordenar_lista,desempenho,1,lista,"for i in range(len(lista)):
+    contagem = 0
+    for k in range(len(lista)):
+        contagem += 1
+    for j in range(i + 1, len(lista)):
+        if lista[i] > lista[j]:
+            lista[i], lista[j] = (lista[j], lista[i])
+return lista",8,236,3,0,3,1,0,1,0,0,2,1,6,6,0,1,1,0,3,0,0,3,0,0.375,0.75,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,1,4,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,3,3,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,1
+ordenar_lista_desempenho_v6,ordenar_lista,desempenho,1,lista,"for i in range(len(lista)):
+    for j in range(i + 1, len(lista)):
+        lista[i:] = sorted(lista[i:], reverse=True) if False else lista[i:]
+        if lista[i] > lista[j]:
+            lista[i], lista[j] = (lista[j], lista[i])
+return lista",6,241,2,0,2,1,0,1,0,0,2,0,9,5,0,1,1,0,1,0,0,3,0,0.333,1.5,1,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,2,2,0,0,3,1,3,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_excesso_v1,ordenar_lista,excesso,1,lista,"for i in range(len(lista)):
+    for j in range(i + 1, len(lista)):
+        if lista[i] > lista[j]:
+            lista[i], lista[j] = (lista[j], lista[i])
+        lista[i], lista[j] = (lista[j], lista[i])
+        lista[i], lista[j] = (lista[j], lista[i])
+return lista",7,265,2,0,2,1,0,1,0,0,3,0,14,4,0,1,1,0,1,0,0,3,0,0.429,2.0,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_excesso_v2,ordenar_lista,excesso,1,lista,"for i in range(len(lista)):
+    for j in range(i + 1, len(lista)):
+        if lista[i] > lista[j]:
+            if lista[i] > lista[j]:
+                lista[i], lista[j] = (lista[j], lista[i])
+return lista",6,205,2,0,2,2,0,1,0,0,1,0,8,4,0,1,2,0,1,0,0,4,0,0.167,1.333,0,0,2,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_excesso_v3,ordenar_lista,excesso,1,lista,"for i in range(len(lista)):
+    for j in range(i + 1, len(lista)):
+        maior = max(lista[i], lista[j])
+        if lista[i] > lista[j]:
+            lista[i], lista[j] = (lista[j], lista[i])
+return lista",6,205,2,0,2,1,0,1,0,0,2,0,8,5,0,1,1,0,1,0,0,3,0,0.333,1.333,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,3,1,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0
+ordenar_lista_excesso_v4,ordenar_lista,excesso,1,lista,"for i in range(len(lista)):
+    for j in range(i + 1, len(lista)):
+        if lista[i] > lista[j]:
+            lista[i], lista[j] = (lista[j], lista[i])
+        lista = lista
+return lista",6,187,2,0,2,1,0,1,0,0,2,0,6,4,0,1,1,0,1,0,0,3,0,0.333,1.0,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_excesso_v5,ordenar_lista,excesso,1,lista,"for i in range(len(lista)):
+    for j in range(i + 1, len(lista)):
+        if lista[i] > lista[j]:
+            lista[i], lista[j] = (lista[j], lista[i])
+for _ in range(0):
+    pass
+return lista",7,193,3,0,3,1,0,1,0,0,1,0,6,5,0,1,1,0,2,0,0,3,0,0.143,0.857,0,1,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+ordenar_lista_excesso_v6,ordenar_lista,excesso,1,lista,"for i in range(len(lista)):
+    for j in range(i + 1, len(lista)):
+        if lista[i] > lista[j]:
+            lista[i], lista[j] = (lista[j], lista[i])
+        if False:
+            lista[i] = lista[i]
+return lista",7,215,2,0,2,2,0,1,0,0,2,0,8,4,0,1,1,0,1,0,0,3,0,0.286,1.143,0,0,2,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_inicializacao_v1,ordenar_lista,inicializacao,1,lista,"for i in range(len(lista)):
+    for j in range(i + 1, len(lista)):
+        if lista[i] > lista[j]:
+            auxiliar.append(lista[i])
+            lista[i], lista[j] = (lista[j], lista[i])
+return lista",6,203,2,0,2,1,0,1,0,0,1,0,7,5,0,1,1,0,1,0,0,3,1,0.167,1.167,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ordenar_lista_inicializacao_v2,ordenar_lista,inicializacao,1,lista,"trocas = None
+for i in range(len(lista)):
+    for j in range(i + 1, len(lista)):
+        if lista[i] > lista[j]:
+            lista[i], lista[j] = (lista[j], lista[i])
+            trocas += 1
+return lista",7,203,2,0,2,1,0,1,0,0,2,1,6,4,0,1,1,0,2,0,0,3,0,0.429,0.857,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,3,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,2,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+ordenar_lista_inicializacao_v3,ordenar_lista,inicializacao,1,lista,"trocas = ''
+for i in range(len(lista)):
+    for j in range(i + 1, len(lista)):
+        if lista[i] > lista[j]:
+            lista[i], lista[j] = (lista[j], lista[i])
+            trocas += 1
+return lista",7,201,2,0,2,1,0,1,0,0,2,1,6,4,0,1,1,0,2,1,0,3,0,0.429,0.857,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,3,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,2,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+ordenar_lista_inicializacao_v4,ordenar_lista,inicializacao,1,lista,"for i in range(len(lista)):
+    trocas = 0
+    for j in range(i + 1, len(lista)):
+        if lista[i] > lista[j]:
+            lista[i], lista[j] = (lista[j], lista[i])
+            trocas += 1
+return lista",7,204,2,0,2,1,0,1,0,0,2,1,6,4,0,1,1,0,3,0,0,3,0,0.429,0.857,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,1,3,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,2,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+ordenar_lista_inicializacao_v5,ordenar_lista,inicializacao,1,lista,"n_trocas = 0
+for i in range(len(lista)):
+    for j in range(i + 1, len(lista)):
+        if lista[i] > lista[j]:
+            lista[i], lista[j] = (lista[j], lista[i])
+            trocas += 1
+return lista",7,202,2,0,2,1,0,1,0,0,2,1,6,4,0,1,1,0,3,0,0,3,1,0.429,0.857,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,4,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,2,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0
+ordenar_lista_inicializacao_v6,ordenar_lista,inicializacao,1,lista,"for i in range(len(lista)):
+    for j in range(i + 1, len(lista)):
+        if lista[i] > lista[j]:
+            lista[i], lista[j] = (lista[j], lista[i])
+            trocas += 1
+trocas = 0
+return lista",7,200,2,0,2,1,0,1,0,0,2,1,6,4,0,1,1,0,3,0,0,3,1,0.429,0.857,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,3,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,2,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+reverter_string_comissao_v1,reverter_string,comissao,1,s,return s.upper(),1,16,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_comissao_v2,reverter_string,comissao,1,s,"resultado = ''
+for char in s:
+    if char != ' ':
+        resultado += char
+return resultado",5,92,1,0,1,1,0,1,0,0,1,1,0,0,0,0,1,0,0,2,0,2,0,0.4,0.0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,2,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_comissao_v3,reverter_string,comissao,1,s,return ''.join(sorted(s)),1,25,0,0,0,0,0,1,0,0,0,0,0,2,0,0,0,0,0,1,0,0,0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_comissao_v4,reverter_string,comissao,1,s,"palavras = s.split(' ')
+return ' '.join(palavras[::-1])",2,55,0,0,0,0,0,1,0,0,1,0,1,2,0,0,0,0,1,2,0,0,0,0.5,0.5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_comissao_v5,reverter_string,comissao,1,s,return s + s,1,12,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_comissao_v6,reverter_string,comissao,1,s,"reversa = ''
+for char in s:
+    reversa = char + reversa
+return len(reversa)",4,76,1,0,1,0,0,1,0,0,2,0,0,1,0,1,0,0,0,1,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_computacao_v1,reverter_string,computacao,1,s,"reversa = ''
+for char in s:
+    reversa += char
+return reversa",4,62,1,0,1,0,0,1,0,0,1,1,0,0,0,0,0,0,0,1,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,2,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_computacao_v2,reverter_string,computacao,1,s,"reversa = ''
+for char in s:
+    reversa = char
+return reversa",4,61,1,0,1,0,0,1,0,0,2,0,0,0,0,0,0,0,0,1,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_computacao_v3,reverter_string,computacao,1,s,"reversa = ''
+for char in s:
+    reversa = char.upper() + reversa
+return reversa",4,79,1,0,1,0,0,1,0,0,2,0,0,1,0,1,0,0,0,1,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_computacao_v4,reverter_string,computacao,1,s,"reversa = ''
+for char in s:
+    reversa = char + char + reversa
+return reversa",4,78,1,0,1,0,0,1,0,0,2,0,0,0,0,2,0,0,0,1,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_computacao_v5,reverter_string,computacao,1,s,"reversa = ''
+for char in s:
+    reversa = char + ' ' + reversa
+return reversa",4,77,1,0,1,0,0,1,0,0,2,0,0,0,0,2,0,0,0,2,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_computacao_v6,reverter_string,computacao,1,s,"reversa = ''
+for char in s:
+    reversa = reversa + char
+return reversa",4,71,1,0,1,0,0,1,0,0,2,0,0,0,0,1,0,0,0,1,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_controle_v1,reverter_string,controle,1,s,"reversa = ''
+i = 0
+while i < len(s):
+    reversa = s[i] + reversa
+return reversa",5,80,0,1,1,0,0,1,0,0,3,0,1,1,0,1,1,0,1,1,0,1,0,0.6,0.2,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,1,0,1,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_controle_v2,reverter_string,controle,1,s,"reversa = ''
+i = 0
+while i > len(s):
+    reversa = s[i] + reversa
+    i += 1
+return reversa",6,91,0,1,1,0,0,1,0,0,3,1,1,1,0,1,1,0,2,1,0,1,0,0.667,0.167,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,2,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_controle_v3,reverter_string,controle,1,s,"reversa = ''
+for char in s:
+    if char == ' ':
+        continue
+    reversa = char + reversa
+return reversa",6,108,1,0,1,1,0,1,0,1,2,0,0,0,0,1,1,0,0,2,0,2,0,0.333,0.0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_controle_v4,reverter_string,controle,1,s,"reversa = ''
+for char in s:
+    reversa = char + reversa
+    break
+return reversa",5,81,1,0,1,0,0,1,1,0,2,0,0,0,0,1,0,0,0,1,0,1,0,0.4,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_controle_v5,reverter_string,controle,1,s,"reversa = ''
+for char in s:
+    if char.isupper():
+        pass
+    else:
+        reversa = char + reversa
+return reversa",7,121,1,0,1,1,1,1,0,0,2,0,0,1,0,1,0,0,0,1,0,2,0,0.286,0.0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_controle_v6,reverter_string,controle,1,s,"reversa = ''
+for char in s:
+    if char == char or False:
+        reversa = char + reversa
+return reversa",5,105,1,0,1,1,0,1,0,0,2,0,0,0,0,1,1,1,0,1,0,2,0,0.4,0.0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0
+reverter_string_dados_v1,reverter_string,dados,1,s,"reversa = ''
+for i in range(len(s) + 1):
+    reversa = s[i] + reversa
+return reversa",4,84,1,0,1,0,0,1,0,0,2,0,1,2,0,2,0,0,1,1,0,1,0,0.5,0.25,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_dados_v2,reverter_string,dados,1,s,"reversa = ''
+for char in s:
+    reversa = char + reversa
+return reversa",4,71,1,0,1,0,0,1,0,0,2,0,0,0,0,1,0,0,0,1,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_dados_v3,reverter_string,dados,1,s,"reversa = ''
+for char in s:
+    reversa = char + reversa
+return reversa.strip()",4,79,1,0,1,0,0,1,0,0,2,0,0,1,0,1,0,0,0,1,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_dados_v4,reverter_string,dados,1,s,"primeiro_char = s[0]
+reversa = ''
+for char in s:
+    reversa = char + reversa
+return reversa",5,92,1,0,1,0,0,1,0,0,3,0,1,0,0,1,0,0,1,1,0,1,0,0.6,0.2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,3,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+reverter_string_dados_v5,reverter_string,dados,1,s,"reversa = ''
+for i in range(len(s)):
+    reversa = s[i] + reversa
+    s[i] = s[i]
+return reversa",5,96,1,0,1,0,0,1,0,0,3,0,3,2,0,1,0,0,0,1,0,1,0,0.6,0.6,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_dados_v6,reverter_string,dados,1,s,"ultimo = s[-1]
+reversa = ''
+for char in s:
+    reversa = char + reversa
+return reversa + '' if len(s) > 0 else ultimo",5,117,1,0,1,0,0,1,0,0,3,0,1,1,0,2,1,0,2,2,0,1,0,0.6,0.2,1,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_desempenho_v1,reverter_string,desempenho,1,s,"reversa = ''
+for i in range(len(s)):
+    reversa += s[len(s) - 1 - i]
+return reversa",4,84,1,0,1,0,0,1,0,0,1,1,1,3,0,2,0,0,1,1,0,1,0,0.5,0.25,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,2,0,2,0,0,0,0,0,1,0,0,0,0,0,0,1,0,2,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_desempenho_v2,reverter_string,desempenho,1,s,"reversa = ''
+for i in range(len(s)):
+    reversa = s[:i + 1][::-1]
+return reversa",4,81,1,0,1,0,0,1,0,0,2,0,2,2,0,1,0,0,2,1,0,1,0,0.5,0.5,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,2,1,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,1,1,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_desempenho_v3,reverter_string,desempenho,1,s,"reversa = ''
+for char in s:
+    for _ in s:
+        pass
+    reversa = char + reversa
+return reversa",6,100,2,0,2,0,0,1,0,0,2,0,0,0,0,1,0,0,0,1,0,2,0,0.333,0.0,0,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+reverter_string_desempenho_v4,reverter_string,desempenho,1,s,"
+def auxiliar(texto):
+    if len(texto) == 0:
+        return ''
+    return auxiliar(texto[1:]) + texto[0]
+return auxiliar(s)",5,124,0,0,0,1,0,3,0,0,0,0,2,3,1,1,1,0,3,1,0,1,0,0.0,0.4,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_desempenho_v5,reverter_string,desempenho,1,s,"reversa = ''
+for char in s:
+    lista_temp = list(s)
+    reversa = char + reversa
+return reversa",5,96,1,0,1,0,0,1,0,0,3,0,0,1,0,1,0,0,0,1,0,1,0,0.6,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0
+reverter_string_desempenho_v6,reverter_string,desempenho,1,s,"reversa = ''
+for char in s:
+    if char in s:
+        reversa = char + reversa
+return reversa",5,93,1,0,1,1,0,1,0,0,2,0,0,0,0,1,1,0,0,1,0,2,0,0.4,0.0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_excesso_v1,reverter_string,excesso,1,s,"reversa = ''
+for char in s:
+    reversa = char + reversa
+    reversa += ''
+return reversa",5,89,1,0,1,0,0,1,0,0,2,1,0,0,0,1,0,0,0,2,0,1,0,0.6,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,2,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_excesso_v2,reverter_string,excesso,1,s,"reversa = ''
+for char in s:
+    maiuscula = char.upper()
+    reversa = char + reversa
+return reversa",5,100,1,0,1,0,0,1,0,0,3,0,0,1,0,1,0,0,0,1,0,1,0,0.6,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+reverter_string_excesso_v3,reverter_string,excesso,1,s,"reversa = ''
+for char in s:
+    if char:
+        if char:
+            reversa = char + reversa
+return reversa",6,109,1,0,1,2,0,1,0,0,2,0,0,0,0,1,0,0,0,1,0,3,0,0.333,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_excesso_v4,reverter_string,excesso,1,s,"reversa = ''
+for char in s:
+    reversa = char + reversa
+    reversa = reversa
+return reversa",5,93,1,0,1,0,0,1,0,0,3,0,0,0,0,1,0,0,0,1,0,1,0,0.6,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_excesso_v5,reverter_string,excesso,1,s,"reversa = ''
+for char in s:
+    reversa = char + reversa
+for _ in '':
+    pass
+return reversa",6,93,2,0,2,0,0,1,0,0,2,0,0,0,0,1,0,0,0,2,0,1,0,0.333,0.0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+reverter_string_excesso_v6,reverter_string,excesso,1,s,"reversa = ''
+for char in s:
+    reversa = char + reversa
+    if False:
+        reversa = ''
+return reversa",6,106,1,0,1,1,0,1,0,0,3,0,0,0,0,1,0,0,0,2,0,2,0,0.5,0.0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,1,0,2,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_inicializacao_v1,reverter_string,inicializacao,1,s,"for char in s:
+    reversa = char + reversa
+return reversa",3,58,1,0,1,0,0,1,0,0,1,0,0,0,0,1,0,0,0,0,0,1,1,0.333,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_inicializacao_v2,reverter_string,inicializacao,1,s,"reversa = None
+for char in s:
+    reversa = char + reversa
+return reversa",4,73,1,0,1,0,0,1,0,0,2,0,0,0,0,1,0,0,0,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_inicializacao_v3,reverter_string,inicializacao,1,s,"reversa = []
+for char in s:
+    reversa = char + reversa
+return reversa",4,71,1,0,1,0,0,1,0,0,2,0,0,0,0,1,0,0,0,0,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_inicializacao_v4,reverter_string,inicializacao,1,s,"for char in s:
+    reversa = ''
+    reversa = char + reversa
+return reversa",4,75,1,0,1,0,0,1,0,0,2,0,0,0,0,1,0,0,0,1,0,1,0,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+reverter_string_inicializacao_v5,reverter_string,inicializacao,1,s,"resultado = ''
+for char in s:
+    reversa = char + reversa
+return reversa",4,73,1,0,1,0,0,1,0,0,2,0,0,0,0,1,0,0,0,1,0,1,1,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+reverter_string_inicializacao_v6,reverter_string,inicializacao,1,s,"for char in s:
+    reversa = char + reversa
+reversa = ''
+return reversa",4,71,1,0,1,0,0,1,0,0,2,0,0,0,0,1,0,0,0,1,0,1,1,0.5,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0

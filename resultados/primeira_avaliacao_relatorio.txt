@@ -1,0 +1,23 @@
+PRIMEIRA AVALIACAO - Random Forest, divisao 80/20
+====================================================
+
+acuracia            : 0.5952
+precisao_macro      : 0.6508
+recall_macro        : 0.5952
+f1_macro            : 0.5956
+f1_ponderado        : 0.5956
+cv_f1_macro (treino): 0.5496 +/- 0.0176
+
+               precision    recall  f1-score   support
+
+     comissao       0.50      0.42      0.45        12
+   computacao       0.38      0.42      0.40        12
+     controle       0.69      0.75      0.72        12
+        dados       0.43      0.50      0.46        12
+   desempenho       1.00      0.42      0.59        12
+      excesso       0.55      0.92      0.69        12
+inicializacao       1.00      0.75      0.86        12
+
+     accuracy                           0.60        84
+    macro avg       0.65      0.60      0.60        84
+ weighted avg       0.65      0.60      0.60        84

@@ -1,0 +1,157 @@
+{
+  "n_exemplos": 420,
+  "n_treino": 336,
+  "n_teste": 84,
+  "n_features": 86,
+  "classes": [
+    "comissao",
+    "computacao",
+    "controle",
+    "dados",
+    "desempenho",
+    "excesso",
+    "inicializacao"
+  ],
+  "configuracao": {
+    "n_estimators": 300,
+    "class_weight": "balanced",
+    "random_state": 42
+  },
+  "acuracia": 0.5952380952380952,
+  "precisao_macro": 0.6507849293563579,
+  "recall_macro": 0.5952380952380951,
+  "f1_macro": 0.5955660096206314,
+  "f1_ponderado": 0.5955660096206314,
+  "cv_f1_macro_media": 0.5496022891743524,
+  "cv_f1_macro_desvio": 0.01755221191963597,
+  "acaso": 0.14285714285714285,
+  "acuracia_maioria": 0.14285714285714285,
+  "por_categoria": [
+    {
+      "categoria": "comissao",
+      "precisao": 0.5,
+      "recall": 0.4166666666666667,
+      "f1": 0.45454545454545453,
+      "suporte": 12
+    },
+    {
+      "categoria": "computacao",
+      "precisao": 0.38461538461538464,
+      "recall": 0.4166666666666667,
+      "f1": 0.4,
+      "suporte": 12
+    },
+    {
+      "categoria": "controle",
+      "precisao": 0.6923076923076923,
+      "recall": 0.75,
+      "f1": 0.72,
+      "suporte": 12
+    },
+    {
+      "categoria": "dados",
+      "precisao": 0.42857142857142855,
+      "recall": 0.5,
+      "f1": 0.46153846153846156,
+      "suporte": 12
+    },
+    {
+      "categoria": "desempenho",
+      "precisao": 1.0,
+      "recall": 0.4166666666666667,
+      "f1": 0.5882352941176471,
+      "suporte": 12
+    },
+    {
+      "categoria": "excesso",
+      "precisao": 0.55,
+      "recall": 0.9166666666666666,
+      "f1": 0.6875,
+      "suporte": 12
+    },
+    {
+      "categoria": "inicializacao",
+      "precisao": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "suporte": 12
+    }
+  ],
+  "matriz_confusao": [
+    [
+      5,
+      3,
+      1,
+      2,
+      0,
+      1,
+      0
+    ],
+    [
+      4,
+      5,
+      0,
+      3,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      9,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      2,
+      1,
+      6,
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      5,
+      6,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      11,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      1,
+      0,
+      0,
+      9
+    ]
+  ],
+  "importancia_features": {
+    "num_caracteres": 0.0987007489058716,
+    "num_linhas": 0.04920359685728458,
+    "uso_antes_definicao": 0.0463390026826536,
+    "num_literais_numericos": 0.04284612562944675,
+    "razao_atribuicoes_por_linha": 0.039398448896178745,
+    "razao_subscript_por_linha": 0.031205289979814744,
+    "num_chamadas_funcao": 0.030654252914363352,
+    "num_op_aritmeticos": 0.03000652245744781,
+    "num_atribuicoes": 0.024617442591153955,
+    "op_add": 0.02416217645999098
+  }
+}
