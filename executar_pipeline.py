@@ -1,17 +1,22 @@
 """
 executar_pipeline.py
 ======================
-Executa, com um unico comando, todas as etapas desta entrega (20/09 a 26/09):
 
-  1. Base de dados             dados/construir_dataset.py
-  2. Pre-processamento e       preprocessamento/preprocessamento.py
-     extracao de features
-  3. Primeira avaliacao 80/20  modelo/primeira_avaliacao.py
-  4. Relatorio (DOCX)          relatorio/gerar_relatorio_semanal.py
+   1. Base de dados                  dados/construir_dataset.py
+   2. Pre-processamento e features   preprocessamento/preprocessamento.py
+   3. Primeira avaliacao 80/20       modelo/primeira_avaliacao.py
+   4. Relatorio da etapa (DOCX)      relatorio/gerar_relatorio_semanal.py
+  27/09 a 03/10 (aprofundamento da avaliacao e refinamento do modelo)
+   5. Comparacao de algoritmos       modelo/comparacao_algoritmos.py
+   6. Ajuste de parametros           modelo/ajuste_parametros.py
+   7. Relevancia das features        modelo/relevancia_features.py
+   8. Desempenho por categoria       modelo/analise_por_categoria.py
+   9. Testes de generalizacao        modelo/generalizacao.py
+  10. Relatorio da etapa (DOCX)      relatorio/gerar_relatorio_refinamento.py
 
 Uso:
     python executar_pipeline.py
-Dependencias: pandas, numpy, scikit-learn, matplotlib, seaborn, python-docx.
+Dependencias: pandas, numpy, scipy, scikit-learn, matplotlib, seaborn, python-docx.
 """
 
 import os
@@ -21,10 +26,16 @@ import time
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 ETAPAS = [
-    ("1/4 - Base de dados", "dados", "construir_dataset.py"),
-    ("2/4 - Pre-processamento e extracao de features (AST)", "preprocessamento", "preprocessamento.py"),
-    ("3/4 - Random Forest: primeira avaliacao (divisao 80/20)", "modelo", "primeira_avaliacao.py"),
-    ("4/4 - Relatorio tecnico (DOCX)", "relatorio", "gerar_relatorio_semanal.py"),
+    ("1/10 - Base de dados", "dados", "construir_dataset.py"),
+    ("2/10 - Pre-processamento e extracao de features (AST)", "preprocessamento", "preprocessamento.py"),
+    ("3/10 - Random Forest: primeira avaliacao (divisao 80/20)", "modelo", "primeira_avaliacao.py"),
+    ("4/10 - Relatorio tecnico 20/09 a 26/09 (DOCX)", "relatorio", "gerar_relatorio_semanal.py"),
+    ("5/10 - Comparacao com outros algoritmos de classificacao", "modelo", "comparacao_algoritmos.py"),
+    ("6/10 - Ajuste dos parametros do modelo (busca em grade)", "modelo", "ajuste_parametros.py"),
+    ("7/10 - Relevancia das features", "modelo", "relevancia_features.py"),
+    ("8/10 - Desempenho por categoria", "modelo", "analise_por_categoria.py"),
+    ("9/10 - Inicio dos testes de generalizacao", "modelo", "generalizacao.py"),
+    ("10/10 - Relatorio tecnico 27/09 a 03/10 (DOCX)", "relatorio", "gerar_relatorio_refinamento.py"),
 ]
 
 
@@ -43,7 +54,8 @@ def main() -> None:
         print(f"\n[OK] {script} concluido em {time.time() - inicio:.1f}s", flush=True)
     print("\n" + "=" * 70, flush=True)
     print(f"PIPELINE CONCLUIDO em {time.time() - inicio_total:.0f}s", flush=True)
-    print("Resultados: resultados/ | Relatorio: Relatorio_Implementacao.docx", flush=True)
+    print("Resultados: resultados/ | Relatorios: Relatorio_Implementacao.docx (20/09 a 26/09) e "
+          "Relatorio_Implementacao_27-09_a_03-10.docx (27/09 a 03/10)", flush=True)
 
 
 if __name__ == "__main__":

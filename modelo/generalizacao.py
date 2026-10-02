@@ -195,7 +195,7 @@ def main():
 
     # ------------------------------------------------ figuras
     ordem = sorted(por_alg, key=lambda a: por_alg[a]["acuracia_fora"])
-    fig, ax = plt.subplots(figsize=(8, 4.6))
+    fig, ax = plt.subplots(figsize=(8.5, 5))
     y = np.arange(len(ordem))
     for yi, a in zip(y, ordem):
         ax.plot([por_alg[a]["acuracia_fora"], por_alg[a]["acuracia_estratificada"]], [yi, yi], color="#d6d5cf", lw=2,
@@ -211,7 +211,7 @@ def main():
     ax.grid(axis="x", color="#e6e5e0", lw=0.8)
     ax.set_axisbelow(True)
     ax.spines[["top", "right"]].set_visible(False)
-    ax.legend(frameon=False, fontsize=8, loc="lower right")
+    ax.legend(frameon=False, fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=2)
     ax.set_title("Generalização para algoritmos que o modelo nunca viu", loc="left", fontsize=11)
     salvar_figura(fig, "generalizacao_algoritmo_fora.png")
 

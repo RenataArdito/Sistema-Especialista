@@ -151,7 +151,7 @@ def main():
 
     # ------------------------------------------------------- figuras
     ordem = sorted(classes, key=lambda c: teste_cat[c]["f1"])
-    fig, ax = plt.subplots(figsize=(8, 4.4))
+    fig, ax = plt.subplots(figsize=(8.5, 4.8))
     y = np.arange(len(ordem))
     f_te = np.array([teste_cat[c]["f1"] for c in ordem])
     lo = np.array([teste_cat[c]["f1_ic95"][0] for c in ordem])
@@ -168,7 +168,7 @@ def main():
     ax.grid(axis="x", color="#e6e5e0", lw=0.8)
     ax.set_axisbelow(True)
     ax.spines[["top", "right"]].set_visible(False)
-    ax.legend(frameon=False, fontsize=8, loc="lower right")
+    ax.legend(frameon=False, fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=3)
     ax.set_title("F1-score por categoria com intervalo de confiança", loc="left", fontsize=11)
     salvar_figura(fig, "analise_por_categoria_ic.png")
 

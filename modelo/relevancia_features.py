@@ -46,6 +46,8 @@ from preprocessamento import GRUPOS_FEATURES  # noqa: E402  (caminho ja inserido
 REPETICOES_PERMUTACAO = 10
 KS_SELECAO = [3, 5, 10, 15, 20, 30, 45, 60, 86]
 TOLERANCIA_SELECAO = 0.01
+NOMES_CATEGORIAS = {"comissao": "comissão", "computacao": "computação", "controle": "controle", "dados": "dados",
+                    "desempenho": "desempenho", "excesso": "excesso", "inicializacao": "inicialização"}
 NOMES_GRUPOS = {
     "tamanho do trecho": "Tamanho do trecho", "lacos e fluxo de execucao": "Laços e fluxo",
     "condicoes de controle": "Condições de controle", "inicializacao de variaveis": "Inicialização de variáveis",
@@ -190,7 +192,8 @@ def main():
     top_cat = list(dict.fromkeys(f for c in classes for f in imp_cat[c].sort_values(ascending=False).index[:3]))
     fig, ax = plt.subplots(figsize=(8.5, 0.32 * len(top_cat) + 1.6))
     sns.heatmap(imp_cat.loc[top_cat, classes].clip(lower=0), annot=True, fmt=".2f", cmap="Blues",
-                linewidths=1, linecolor="white", cbar_kws={"label": "Queda do F1 da categoria"}, ax=ax)
+                linewidths=1, linecolor="white", cbar_kws={"label": "Queda do F1 da categoria"},
+                xticklabels=[NOMES_CATEGORIAS[c] for c in classes], ax=ax)
     ax.set_xlabel("Categoria")
     ax.set_ylabel("")
     ax.set_title("Atributos que sustentam cada categoria (3 mais relevantes de cada uma)", loc="left", fontsize=10)

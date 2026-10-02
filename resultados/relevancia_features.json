@@ -1696,63 +1696,114 @@
     },
     {
       "k": 5,
-      "f1_media": 0.3983557239262208,
-      "f1_desvio": 0.04481530713177141
+      "f1_media": 0.4028931943860187,
+      "f1_desvio": 0.04165076169210016
     },
     {
       "k": 10,
-      "f1_media": 0.4910383552773574,
-      "f1_desvio": 0.03778784263355166
+      "f1_media": 0.48682062967305567,
+      "f1_desvio": 0.03428575709601652
     },
     {
       "k": 15,
-      "f1_media": 0.4918933624291305,
-      "f1_desvio": 0.04014068323086274
+      "f1_media": 0.49092685778882506,
+      "f1_desvio": 0.04759944001118136
     },
     {
       "k": 20,
-      "f1_media": 0.5095679586972909,
-      "f1_desvio": 0.042380057707697996
+      "f1_media": 0.5189228316601866,
+      "f1_desvio": 0.03832382078349566
     },
     {
       "k": 30,
-      "f1_media": 0.5256851102050224,
-      "f1_desvio": 0.05084871971690127
+      "f1_media": 0.5355916137502902,
+      "f1_desvio": 0.05921955505483613
     },
     {
       "k": 45,
-      "f1_media": 0.5393450435164503,
-      "f1_desvio": 0.04151110961761474
+      "f1_media": 0.5293285753397968,
+      "f1_desvio": 0.05057861332239915
     },
     {
       "k": 60,
-      "f1_media": 0.5371739864866865,
-      "f1_desvio": 0.04013073177505619
+      "f1_media": 0.5384694509158047,
+      "f1_desvio": 0.04697552444968433
     },
     {
       "k": 86,
-      "f1_media": 0.5403024414322409,
-      "f1_desvio": 0.05479002194113619
+      "f1_media": 0.5459424019371324,
+      "f1_desvio": 0.04984428129016717
     }
   ],
   "melhor_k": {
     "k": 86,
-    "f1_media": 0.5403024414322409,
-    "f1_desvio": 0.05479002194113619
+    "f1_media": 0.5459424019371324,
+    "f1_desvio": 0.04984428129016717
   },
-  "k_parcimonioso": 10,
+  "tolerancia_selecao": 0.01,
+  "k_parcimonioso": 60,
   "atributos_k_parcimonioso": [
-    "uso_antes_definicao",
     "num_linhas",
-    "custosas_em_lacos",
-    "atrib_none",
-    "razao_subscript_por_linha",
-    "num_chamadas_funcao",
-    "razao_atribuicoes_por_linha",
-    "chamadas_em_lacos",
+    "num_caracteres",
+    "num_for",
+    "num_while",
+    "num_if",
+    "num_elif_else",
     "num_continue",
-    "indice_constante"
+    "num_atribuicoes",
+    "num_atribuicoes_aumentadas",
+    "num_subscript",
+    "num_chamadas_funcao",
+    "num_chamadas_recursivas",
+    "num_op_aritmeticos",
+    "num_op_relacionais",
+    "num_op_logicos",
+    "num_literais_numericos",
+    "profundidade_maxima",
+    "uso_antes_definicao",
+    "razao_atribuicoes_por_linha",
+    "razao_subscript_por_linha",
+    "num_ifexp",
+    "num_pass",
+    "profundidade_lacos",
+    "while_sem_atualizacao",
+    "if_constante",
+    "cmp_le",
+    "cmp_eq",
+    "cmp_ne",
+    "cmp_notin",
+    "reinit_em_laco",
+    "atrib_none",
+    "atrib_str",
+    "atrib_colecao_vazia",
+    "atrib_numero_const",
+    "num_variaveis",
+    "op_mult",
+    "op_div",
+    "op_floordiv",
+    "op_pow",
+    "aug_add",
+    "num_fatias",
+    "indice_constante",
+    "len_com_offset",
+    "chama_len",
+    "chama_range",
+    "chama_zip",
+    "chamadas_em_lacos",
+    "custosas_em_lacos",
+    "fatias_em_lacos",
+    "pertence_mesma_colecao",
+    "num_defs_aninhadas",
+    "chama_sum",
+    "chama_sorted",
+    "chama_list",
+    "chama_max",
+    "chama_str",
+    "atribuicoes_mortas",
+    "op_neutra",
+    "lacos_vazios",
+    "lacos_var_nao_usada"
   ],
   "teste_f1_todos": 0.6145188741352424,
-  "teste_f1_k_parcimonioso": 0.5058933808683358
+  "teste_f1_k_parcimonioso": 0.617689651618223
 }
