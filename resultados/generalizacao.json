@@ -1,0 +1,202 @@
+{
+  "configuracao": {
+    "class_weight": "balanced",
+    "criterion": "gini",
+    "max_depth": 10,
+    "max_features": "log2",
+    "min_samples_leaf": 1,
+    "n_estimators": 200
+  },
+  "algoritmo_fora": {
+    "acuracia": 0.47619047619047616,
+    "f1_macro": 0.4723039754585115,
+    "acuracia_estratificada": 0.5880952380952381,
+    "f1_macro_estratificada": 0.5925105928398882,
+    "por_algoritmo": {
+      "bubble_sort": {
+        "acuracia_fora": 0.35714285714285715,
+        "acuracia_estratificada": 0.35714285714285715
+      },
+      "busca_binaria": {
+        "acuracia_fora": 0.14285714285714285,
+        "acuracia_estratificada": 0.5476190476190477
+      },
+      "busca_linear": {
+        "acuracia_fora": 0.40476190476190477,
+        "acuracia_estratificada": 0.47619047619047616
+      },
+      "calcular_media": {
+        "acuracia_fora": 0.5714285714285714,
+        "acuracia_estratificada": 0.6666666666666666
+      },
+      "contar_vogais": {
+        "acuracia_fora": 0.5238095238095238,
+        "acuracia_estratificada": 0.5476190476190477
+      },
+      "fatorial": {
+        "acuracia_fora": 0.7619047619047619,
+        "acuracia_estratificada": 0.7857142857142857
+      },
+      "fibonacci": {
+        "acuracia_fora": 0.5714285714285714,
+        "acuracia_estratificada": 0.6428571428571429
+      },
+      "media_ponderada": {
+        "acuracia_fora": 0.5476190476190477,
+        "acuracia_estratificada": 0.6428571428571429
+      },
+      "ordenar_lista": {
+        "acuracia_fora": 0.38095238095238093,
+        "acuracia_estratificada": 0.5952380952380952
+      },
+      "reverter_string": {
+        "acuracia_fora": 0.5,
+        "acuracia_estratificada": 0.6190476190476191
+      }
+    },
+    "f1_por_categoria": {
+      "comissao": {
+        "fora": 0.30526315789473685,
+        "estratificada": 0.5376344086021505
+      },
+      "computacao": {
+        "fora": 0.15584415584415584,
+        "estratificada": 0.5064935064935064
+      },
+      "controle": {
+        "fora": 0.5846153846153846,
+        "estratificada": 0.72
+      },
+      "dados": {
+        "fora": 0.43373493975903615,
+        "estratificada": 0.43902439024390244
+      },
+      "desempenho": {
+        "fora": 0.5906040268456376,
+        "estratificada": 0.6206896551724138
+      },
+      "excesso": {
+        "fora": 0.5370370370370371,
+        "estratificada": 0.5573770491803278
+      },
+      "inicializacao": {
+        "fora": 0.6990291262135923,
+        "estratificada": 0.7663551401869159
+      }
+    }
+  },
+  "curva_aprendizado": [
+    {
+      "n_treino": 26,
+      "f1_treino": 0.9942279942279942,
+      "f1_validacao": 0.2029175229466559,
+      "desvio_validacao": 0.03871655524031093
+    },
+    {
+      "n_treino": 53,
+      "f1_treino": 0.9909055346276443,
+      "f1_validacao": 0.30629627767639034,
+      "desvio_validacao": 0.041150710626826126
+    },
+    {
+      "n_treino": 80,
+      "f1_treino": 0.9938943637008153,
+      "f1_validacao": 0.346211815084072,
+      "desvio_validacao": 0.04469446188811597
+    },
+    {
+      "n_treino": 107,
+      "f1_treino": 0.9891477925595573,
+      "f1_validacao": 0.39694964399981414,
+      "desvio_validacao": 0.06640790843120986
+    },
+    {
+      "n_treino": 134,
+      "f1_treino": 0.9850351606005929,
+      "f1_validacao": 0.44982220834758185,
+      "desvio_validacao": 0.024990085771957844
+    },
+    {
+      "n_treino": 160,
+      "f1_treino": 0.9858904624591386,
+      "f1_validacao": 0.4597832774049916,
+      "desvio_validacao": 0.0117202259496556
+    },
+    {
+      "n_treino": 187,
+      "f1_treino": 0.9721787366881541,
+      "f1_validacao": 0.4808635645325644,
+      "desvio_validacao": 0.03059031315319329
+    },
+    {
+      "n_treino": 214,
+      "f1_treino": 0.9722964874113884,
+      "f1_validacao": 0.5038428375798654,
+      "desvio_validacao": 0.05265239343895547
+    },
+    {
+      "n_treino": 241,
+      "f1_treino": 0.9612231929945818,
+      "f1_validacao": 0.5494855246670527,
+      "desvio_validacao": 0.030155659980612114
+    },
+    {
+      "n_treino": 268,
+      "f1_treino": 0.9520410162826936,
+      "f1_validacao": 0.5604800355330133,
+      "desvio_validacao": 0.015608241429780349
+    }
+  ],
+  "ganho_ultimos_20pct": 0.05663719795314792,
+  "atributos_reextraidos_identicos": true,
+  "robustez_original_acuracia": 0.6190476190476191,
+  "robustez_original_f1": 0.6145188741352424,
+  "sem_num_caracteres_original_acuracia": 0.6547619047619048,
+  "sem_num_caracteres_original_f1": 0.6558258569128135,
+  "sem_num_caracteres_cv_f1": 0.537045900833365,
+  "robustez": {
+    "comentarios e linhas em branco": {
+      "acuracia": 0.6190476190476191,
+      "f1_macro": 0.6145188741352424,
+      "predicoes_inalteradas": 1.0,
+      "sem_num_caracteres_acuracia": 0.6547619047619048,
+      "sem_num_caracteres_inalteradas": 1.0,
+      "atributos_alterados": [],
+      "exemplo": {
+        "id": "busca_binaria_desempenho_v3",
+        "codigo": "# trecho enviado para inspecao\n\nesquerda = 0  # comentario do desenvolvedor\ndireita = len(lista) - 1\nwhile esquerda <= direita:  # comentario do desenvolvedor\n\n    lista_ordenada = sorted(lista)\n    meio = (esquerda + direita) // 2  # comentario do desenvolvedor\n    if lista[meio] == alvo:\n\n        return meio  # comentario do desenvolvedor\n    elif lista[meio] < alvo:\n        esquerda = meio + 1  # comentario do desenvolvedor\n\n    else:\n        direita = meio - 1  # comentario do desenvolvedor\nreturn -1\n",
+        "parametros": "lista,alvo"
+      }
+    },
+    "nomes curtos (v0, v1, ...)": {
+      "acuracia": 0.5952380952380952,
+      "f1_macro": 0.5963187778405169,
+      "predicoes_inalteradas": 0.9404761904761905,
+      "sem_num_caracteres_acuracia": 0.6547619047619048,
+      "sem_num_caracteres_inalteradas": 1.0,
+      "atributos_alterados": [
+        "num_caracteres"
+      ],
+      "exemplo": {
+        "id": "busca_binaria_desempenho_v3",
+        "codigo": "v2 = 0\nv3 = len(v0) - 1\nwhile v2 <= v3:\n    v4 = sorted(v0)\n    v5 = (v2 + v3) // 2\n    if v0[v5] == v1:\n        return v5\n    elif v0[v5] < v1:\n        v2 = v5 + 1\n    else:\n        v3 = v5 - 1\nreturn -1",
+        "parametros": "v0,v1"
+      }
+    },
+    "nomes longos": {
+      "acuracia": 0.5238095238095238,
+      "f1_macro": 0.5461951447245565,
+      "predicoes_inalteradas": 0.7261904761904762,
+      "sem_num_caracteres_acuracia": 0.6547619047619048,
+      "sem_num_caracteres_inalteradas": 1.0,
+      "atributos_alterados": [
+        "num_caracteres"
+      ],
+      "exemplo": {
+        "id": "busca_binaria_desempenho_v3",
+        "codigo": "variavel_de_trabalho_numero_2 = 0\nvariavel_de_trabalho_numero_3 = len(variavel_de_trabalho_numero_0) - 1\nwhile variavel_de_trabalho_numero_2 <= variavel_de_trabalho_numero_3:\n    variavel_de_trabalho_numero_4 = sorted(variavel_de_trabalho_numero_0)\n    variavel_de_trabalho_numero_5 = (variavel_de_trabalho_numero_2 + variavel_de_trabalho_numero_3) // 2\n    if variavel_de_trabalho_numero_0[variavel_de_trabalho_numero_5] == variavel_de_trabalho_numero_1:\n        return variavel_de_trabalho_numero_5\n    elif variavel_de_trabalho_numero_0[variavel_de_trabalho_numero_5] < variavel_de_trabalho_numero_1:\n        variavel_de_trabalho_numero_2 = variavel_de_trabalho_numero_5 + 1\n    else:\n        variavel_de_trabalho_numero_3 = variavel_de_trabalho_numero_5 - 1\nreturn -1",
+        "parametros": "variavel_de_trabalho_numero_0,variavel_de_trabalho_numero_1"
+      }
+    }
+  }
+}
