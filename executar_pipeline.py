@@ -1,22 +1,7 @@
 """
-executar_pipeline.py
-======================
-
-   1. Base de dados                  dados/construir_dataset.py
-   2. Pre-processamento e features   preprocessamento/preprocessamento.py
-   3. Primeira avaliacao 80/20       modelo/primeira_avaliacao.py
-   4. Relatorio da etapa (DOCX)      relatorio/gerar_relatorio_semanal.py
-  27/09 a 03/10 (aprofundamento da avaliacao e refinamento do modelo)
-   5. Comparacao de algoritmos       modelo/comparacao_algoritmos.py
-   6. Ajuste de parametros           modelo/ajuste_parametros.py
-   7. Relevancia das features        modelo/relevancia_features.py
-   8. Desempenho por categoria       modelo/analise_por_categoria.py
-   9. Testes de generalizacao        modelo/generalizacao.py
-  10. Relatorio da etapa (DOCX)      relatorio/gerar_relatorio_refinamento.py
-
-Uso:
-    python executar_pipeline.py
-Dependencias: pandas, numpy, scipy, scikit-learn, matplotlib, seaborn, python-docx.
+Roda o projeto inteiro, nas 7 etapas, em ordem. Se uma etapa falhar, o pipeline para.
+No fim ficam prontos os resultados em resultados/, o dashboard.html e o Relatorio_do_Projeto.docx.
+Para rodar: python executar_pipeline.py
 """
 
 import os
@@ -26,36 +11,30 @@ import time
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 ETAPAS = [
-    ("1/10 - Base de dados", "dados", "construir_dataset.py"),
-    ("2/10 - Pre-processamento e extracao de features (AST)", "preprocessamento", "preprocessamento.py"),
-    ("3/10 - Random Forest: primeira avaliacao (divisao 80/20)", "modelo", "primeira_avaliacao.py"),
-    ("4/10 - Relatorio tecnico 20/09 a 26/09 (DOCX)", "relatorio", "gerar_relatorio_semanal.py"),
-    ("5/10 - Comparacao com outros algoritmos de classificacao", "modelo", "comparacao_algoritmos.py"),
-    ("6/10 - Ajuste dos parametros do modelo (busca em grade)", "modelo", "ajuste_parametros.py"),
-    ("7/10 - Relevancia das features", "modelo", "relevancia_features.py"),
-    ("8/10 - Desempenho por categoria", "modelo", "analise_por_categoria.py"),
-    ("9/10 - Inicio dos testes de generalizacao", "modelo", "generalizacao.py"),
-    ("10/10 - Relatorio tecnico 27/09 a 03/10 (DOCX)", "relatorio", "gerar_relatorio_refinamento.py"),
+    ("base de dados", [("dados", "gerar_ampliacao.py"), ("dados", "construir_dataset.py")]),
+    ("pré-processamento e atributos", [("preprocessamento", "preprocessamento.py")]),
+    ("treino e avaliação", [("modelo", "treinar_avaliar.py")]),
+    ("comparação com outros 2 algoritmos", [("modelo", "comparacao_algoritmos.py")]),
+    ("relevância dos atributos e explicação", [("modelo", "relevancia_explicacao.py")]),
+    ("generalização com algoritmo nunca visto", [("modelo", "generalizacao.py")]),
+    ("dashboard e relatório", [(".", "dashboard.py"), ("relatorio", "gerar_relatorio.py")]),
 ]
 
 
-def main() -> None:
+def main():
     inicio_total = time.time()
-    ambiente = dict(os.environ, PYTHONIOENCODING="utf-8")
-    for titulo, subpasta, script in ETAPAS:
-        print("\n" + "=" * 70, flush=True)
-        print(titulo, flush=True)
-        print("=" * 70, flush=True)
+    ambiente = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONWARNINGS="ignore")
+    for numero, (titulo, scripts) in enumerate(ETAPAS, 1):
+        print(f"\nEtapa {numero} de {len(ETAPAS)}: {titulo}", flush=True)
         inicio = time.time()
-        resultado = subprocess.run([sys.executable, script], cwd=os.path.join(BASE_DIR, subpasta), env=ambiente)
-        if resultado.returncode != 0:
-            print(f"\nERRO: '{script}' terminou com codigo {resultado.returncode}. Pipeline interrompido.", flush=True)
-            sys.exit(resultado.returncode)
-        print(f"\n[OK] {script} concluido em {time.time() - inicio:.1f}s", flush=True)
-    print("\n" + "=" * 70, flush=True)
-    print(f"PIPELINE CONCLUIDO em {time.time() - inicio_total:.0f}s", flush=True)
-    print("Resultados: resultados/ | Relatorios: Relatorio_Implementacao.docx (20/09 a 26/09) e "
-          "Relatorio_Implementacao_27-09_a_03-10.docx (27/09 a 03/10)", flush=True)
+        for subpasta, script in scripts:
+            resultado = subprocess.run([sys.executable, script], cwd=os.path.join(BASE_DIR, subpasta), env=ambiente)
+            if resultado.returncode != 0:
+                print(f"\nErro: {script} terminou com código {resultado.returncode}. Pipeline interrompido.", flush=True)
+                sys.exit(resultado.returncode)
+        print(f"Etapa concluída em {time.time() - inicio:.1f} s".replace(".", ","), flush=True)
+    print(f"\nPipeline concluído em {time.time() - inicio_total:.0f} s", flush=True)
+    print("Resultados em resultados/, dashboard em dashboard.html, relatório em Relatorio_do_Projeto.docx", flush=True)
 
 
 if __name__ == "__main__":

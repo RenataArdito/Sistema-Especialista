@@ -1,0 +1,49 @@
+{
+  "configuracoes": {
+    "Padrão (primeira avaliação)": {
+      "parametros": {},
+      "justificativa": "configuração usada até aqui: 300 árvores, classes com o mesmo peso",
+      "f1_media": 0.6089570053052736,
+      "f1_desvio": 0.039072283482231546
+    },
+    "Mais árvores (500)": {
+      "parametros": {
+        "n_estimators": 500
+      },
+      "justificativa": "mais árvores votando deixam a decisão mais estável",
+      "f1_media": 0.6115782621473448,
+      "f1_desvio": 0.03943766079917492
+    },
+    "Árvores mais rasas (profundidade 10)": {
+      "parametros": {
+        "max_depth": 10
+      },
+      "justificativa": "limitar a profundidade reduz a memorização do treino",
+      "f1_media": 0.6004664464588875,
+      "f1_desvio": 0.04000942728774765
+    },
+    "Folhas com 2 ou mais exemplos": {
+      "parametros": {
+        "min_samples_leaf": 2
+      },
+      "justificativa": "folhas maiores suavizam regras baseadas em um único exemplo",
+      "f1_media": 0.6093799796285423,
+      "f1_desvio": 0.04269301960042242
+    },
+    "Menos atributos por divisão (log2)": {
+      "parametros": {
+        "max_features": "log2"
+      },
+      "justificativa": "sortear menos atributos deixa as árvores mais diferentes entre si",
+      "f1_media": 0.5964512081851595,
+      "f1_desvio": 0.05097130390284315
+    }
+  },
+  "escolhida": "Padrão (primeira avaliação)",
+  "melhor_configuracao": {
+    "n_estimators": 300,
+    "class_weight": "balanced"
+  },
+  "ganho_sobre_padrao": 0.0,
+  "ganho_minimo_exigido": 0.005
+}

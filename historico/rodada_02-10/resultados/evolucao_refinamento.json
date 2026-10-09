@@ -1,0 +1,270 @@
+{
+  "regra": {
+    "tolerancia": 0.01,
+    "tolerancia_validade": 0.02
+  },
+  "passos": [
+    {
+      "passo": "0. Ponto de partida (86 atributos, RF padrão)",
+      "n_atributos": 86,
+      "usa_ampliacao": false,
+      "config": {
+        "n_estimators": 300,
+        "class_weight": "balanced"
+      },
+      "taxonomia": null,
+      "f1_validacao": 0.5240888633367143,
+      "f1_validacao_desvio": 0.05309985480053814,
+      "f1_algoritmo_nunca_visto": 0.43694567136951074,
+      "robustez_nomes": 0.7619047619047619,
+      "teste_acuracia": 0.5952380952380952,
+      "teste_f1": 0.5955660096206314,
+      "adotado": true
+    },
+    {
+      "passo": "1. Sem num_caracteres",
+      "n_atributos": 85,
+      "usa_ampliacao": false,
+      "config": {
+        "n_estimators": 300,
+        "class_weight": "balanced"
+      },
+      "taxonomia": null,
+      "f1_validacao": 0.5380743348592447,
+      "f1_validacao_desvio": 0.052733516029748705,
+      "f1_algoritmo_nunca_visto": 0.45424031659158626,
+      "robustez_nomes": 1.0,
+      "teste_acuracia": 0.5833333333333334,
+      "teste_f1": 0.5890418066443147,
+      "adotado": true,
+      "comparado_com": "0. Ponto de partida (86 atributos, RF padrão)"
+    },
+    {
+      "passo": "2. Sem num_linhas (outro atributo de tamanho)",
+      "n_atributos": 84,
+      "usa_ampliacao": false,
+      "config": {
+        "n_estimators": 300,
+        "class_weight": "balanced"
+      },
+      "taxonomia": null,
+      "f1_validacao": 0.5151250029350779,
+      "f1_validacao_desvio": 0.04637746976717786,
+      "f1_algoritmo_nunca_visto": 0.4359695331123903,
+      "robustez_nomes": 1.0,
+      "teste_acuracia": 0.5595238095238095,
+      "teste_f1": 0.5707090954467265,
+      "adotado": false,
+      "comparado_com": "1. Sem num_caracteres"
+    },
+    {
+      "passo": "3. + 15 atributos específicos (comissão/computação/dados)",
+      "n_atributos": 100,
+      "usa_ampliacao": false,
+      "config": {
+        "n_estimators": 300,
+        "class_weight": "balanced"
+      },
+      "taxonomia": null,
+      "f1_validacao": 0.5340291743203499,
+      "f1_validacao_desvio": 0.039828793190870855,
+      "f1_algoritmo_nunca_visto": 0.45704888103951424,
+      "robustez_nomes": 1.0,
+      "teste_acuracia": 0.6071428571428571,
+      "teste_f1": 0.6072344492088266,
+      "adotado": false,
+      "comparado_com": "1. Sem num_caracteres"
+    },
+    {
+      "passo": "4. + base ampliada no treino (154 exemplos gerados)",
+      "n_atributos": 85,
+      "usa_ampliacao": true,
+      "config": {
+        "n_estimators": 300,
+        "class_weight": "balanced"
+      },
+      "taxonomia": null,
+      "f1_validacao": 0.6049219217615697,
+      "f1_validacao_desvio": 0.04127763443879372,
+      "f1_algoritmo_nunca_visto": 0.48955746641583253,
+      "robustez_nomes": 1.0,
+      "teste_acuracia": 0.6428571428571429,
+      "teste_f1": 0.636950918707404,
+      "adotado": true,
+      "comparado_com": "1. Sem num_caracteres"
+    },
+    {
+      "passo": "4b. Reteste: atributos específicos com a base ampliada",
+      "n_atributos": 100,
+      "usa_ampliacao": true,
+      "config": {
+        "n_estimators": 300,
+        "class_weight": "balanced"
+      },
+      "taxonomia": null,
+      "f1_validacao": 0.6089570053052736,
+      "f1_validacao_desvio": 0.039072283482231546,
+      "f1_algoritmo_nunca_visto": 0.4871370448092391,
+      "robustez_nomes": 1.0,
+      "teste_acuracia": 0.6785714285714286,
+      "teste_f1": 0.6712153390121969,
+      "adotado": true,
+      "comparado_com": "4. + base ampliada no treino (154 exemplos gerados)"
+    },
+    {
+      "passo": "5. Ajuste de parâmetros: nenhuma alternativa ganhou o mínimo, fica a padrão",
+      "n_atributos": 100,
+      "usa_ampliacao": true,
+      "config": {
+        "n_estimators": 300,
+        "class_weight": "balanced"
+      },
+      "taxonomia": null,
+      "f1_validacao": 0.6089570053052736,
+      "f1_validacao_desvio": 0.039072283482231546,
+      "f1_algoritmo_nunca_visto": 0.4871370448092391,
+      "robustez_nomes": 1.0,
+      "teste_acuracia": 0.6785714285714286,
+      "teste_f1": 0.6712153390121969,
+      "adotado": true,
+      "comparado_com": "4b. Reteste: atributos específicos com a base ampliada"
+    }
+  ],
+  "final": {
+    "passo": "5. Ajuste de parâmetros: nenhuma alternativa ganhou o mínimo, fica a padrão",
+    "n_atributos": 100,
+    "usa_ampliacao": true,
+    "config": {
+      "n_estimators": 300,
+      "class_weight": "balanced"
+    },
+    "taxonomia": null,
+    "f1_validacao": 0.6089570053052736,
+    "f1_validacao_desvio": 0.039072283482231546,
+    "f1_algoritmo_nunca_visto": 0.4871370448092391,
+    "robustez_nomes": 1.0,
+    "teste_acuracia": 0.6785714285714286,
+    "teste_f1": 0.6712153390121969,
+    "adotado": true,
+    "comparado_com": "4b. Reteste: atributos específicos com a base ampliada"
+  },
+  "inicial": {
+    "passo": "0. Ponto de partida (86 atributos, RF padrão)",
+    "n_atributos": 86,
+    "usa_ampliacao": false,
+    "config": {
+      "n_estimators": 300,
+      "class_weight": "balanced"
+    },
+    "taxonomia": null,
+    "f1_validacao": 0.5240888633367143,
+    "f1_validacao_desvio": 0.05309985480053814,
+    "f1_algoritmo_nunca_visto": 0.43694567136951074,
+    "robustez_nomes": 0.7619047619047619,
+    "teste_acuracia": 0.5952380952380952,
+    "teste_f1": 0.5955660096206314,
+    "adotado": true
+  },
+  "taxonomia_alternativa": {
+    "par": [
+      "comissao",
+      "computacao"
+    ],
+    "confusao_par": 0.41666666666666663,
+    "resultado": {
+      "passo": "Alternativa: unir comissao e computacao (6 categorias)",
+      "n_atributos": 100,
+      "usa_ampliacao": true,
+      "config": {
+        "n_estimators": 300,
+        "class_weight": "balanced"
+      },
+      "taxonomia": {
+        "comissao": "comissao+computacao",
+        "computacao": "comissao+computacao"
+      },
+      "f1_validacao": 0.6615740002987368,
+      "f1_validacao_desvio": 0.03967668765178195,
+      "f1_algoritmo_nunca_visto": 0.5723089203182499,
+      "robustez_nomes": 1.0,
+      "teste_acuracia": 0.7023809523809523,
+      "teste_f1": 0.6971218292616417,
+      "adotado": false
+    },
+    "matriz_confusao_treino": [
+      [
+        0.3958333333333333,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.125,
+        0.0625,
+        0.0625,
+        0.020833333333333332
+      ],
+      [
+        0.25,
+        0.5416666666666666,
+        0.10416666666666667,
+        0.08333333333333333,
+        0.020833333333333332,
+        0.0,
+        0.0
+      ],
+      [
+        0.10416666666666667,
+        0.0625,
+        0.7083333333333334,
+        0.020833333333333332,
+        0.020833333333333332,
+        0.0625,
+        0.020833333333333332
+      ],
+      [
+        0.14583333333333334,
+        0.2708333333333333,
+        0.08333333333333333,
+        0.4166666666666667,
+        0.041666666666666664,
+        0.020833333333333332,
+        0.020833333333333332
+      ],
+      [
+        0.020833333333333332,
+        0.041666666666666664,
+        0.08333333333333333,
+        0.041666666666666664,
+        0.6041666666666666,
+        0.14583333333333334,
+        0.0625
+      ],
+      [
+        0.041666666666666664,
+        0.020833333333333332,
+        0.125,
+        0.020833333333333332,
+        0.020833333333333332,
+        0.7708333333333334,
+        0.0
+      ],
+      [
+        0.020833333333333332,
+        0.1875,
+        0.0,
+        0.041666666666666664,
+        0.0,
+        0.020833333333333332,
+        0.7291666666666666
+      ]
+    ],
+    "classes": [
+      "comissao",
+      "computacao",
+      "controle",
+      "dados",
+      "desempenho",
+      "excesso",
+      "inicializacao"
+    ]
+  },
+  "n_ampliacao": 154
+}

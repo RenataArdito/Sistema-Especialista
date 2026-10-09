@@ -1,0 +1,258 @@
+{
+  "classes": [
+    "comissao",
+    "computacao",
+    "controle",
+    "dados",
+    "desempenho",
+    "excesso",
+    "inicializacao"
+  ],
+  "teste_acuracia": 0.6785714285714286,
+  "teste_f1": 0.6712153390121969,
+  "teste_por_categoria": {
+    "comissao": {
+      "precisao": 0.5454545454545454,
+      "recall": 0.5,
+      "f1": 0.5217391304347826,
+      "suporte": 12
+    },
+    "computacao": {
+      "precisao": 0.6153846153846154,
+      "recall": 0.6666666666666666,
+      "f1": 0.64,
+      "suporte": 12
+    },
+    "controle": {
+      "precisao": 0.6666666666666666,
+      "recall": 0.8333333333333334,
+      "f1": 0.7407407407407407,
+      "suporte": 12
+    },
+    "dados": {
+      "precisao": 0.6666666666666666,
+      "recall": 0.5,
+      "f1": 0.5714285714285714,
+      "suporte": 12
+    },
+    "desempenho": {
+      "precisao": 1.0,
+      "recall": 0.4166666666666667,
+      "f1": 0.5882352941176471,
+      "suporte": 12
+    },
+    "excesso": {
+      "precisao": 0.5714285714285714,
+      "recall": 1.0,
+      "f1": 0.7272727272727273,
+      "suporte": 12
+    },
+    "inicializacao": {
+      "precisao": 1.0,
+      "recall": 0.8333333333333334,
+      "f1": 0.9090909090909091,
+      "suporte": 12
+    }
+  },
+  "teste_matriz_confusao": [
+    [
+      6,
+      2,
+      0,
+      2,
+      0,
+      2,
+      0
+    ],
+    [
+      1,
+      8,
+      3,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      10,
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      3,
+      2,
+      1,
+      6,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      5,
+      6,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      0
+    ],
+    [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      10
+    ]
+  ],
+  "acerto_por_categoria_treino": {
+    "comissao": 0.3958333333333333,
+    "computacao": 0.5416666666666666,
+    "controle": 0.7083333333333334,
+    "dados": 0.4166666666666667,
+    "desempenho": 0.6041666666666666,
+    "excesso": 0.7708333333333334,
+    "inicializacao": 0.7291666666666666
+  },
+  "matriz_confusao_treino": [
+    [
+      0.3958333333333333,
+      0.16666666666666666,
+      0.16666666666666666,
+      0.125,
+      0.0625,
+      0.0625,
+      0.020833333333333332
+    ],
+    [
+      0.25,
+      0.5416666666666666,
+      0.10416666666666667,
+      0.08333333333333333,
+      0.020833333333333332,
+      0.0,
+      0.0
+    ],
+    [
+      0.10416666666666667,
+      0.0625,
+      0.7083333333333334,
+      0.020833333333333332,
+      0.020833333333333332,
+      0.0625,
+      0.020833333333333332
+    ],
+    [
+      0.14583333333333334,
+      0.2708333333333333,
+      0.08333333333333333,
+      0.4166666666666667,
+      0.041666666666666664,
+      0.020833333333333332,
+      0.020833333333333332
+    ],
+    [
+      0.020833333333333332,
+      0.041666666666666664,
+      0.08333333333333333,
+      0.041666666666666664,
+      0.6041666666666666,
+      0.14583333333333334,
+      0.0625
+    ],
+    [
+      0.041666666666666664,
+      0.020833333333333332,
+      0.125,
+      0.020833333333333332,
+      0.020833333333333332,
+      0.7708333333333334,
+      0.0
+    ],
+    [
+      0.020833333333333332,
+      0.1875,
+      0.0,
+      0.041666666666666664,
+      0.0,
+      0.020833333333333332,
+      0.7291666666666666
+    ]
+  ],
+  "pares_confundidos": [
+    {
+      "real": "dados",
+      "previsto": "computacao",
+      "fracao": 0.2708333333333333,
+      "frase": "27% dos exemplos de dados foram classificados como computação"
+    },
+    {
+      "real": "computacao",
+      "previsto": "comissao",
+      "fracao": 0.25,
+      "frase": "25% dos exemplos de computação foram classificados como comissão"
+    },
+    {
+      "real": "inicializacao",
+      "previsto": "computacao",
+      "fracao": 0.1875,
+      "frase": "19% dos exemplos de inicialização foram classificados como computação"
+    },
+    {
+      "real": "comissao",
+      "previsto": "computacao",
+      "fracao": 0.16666666666666666,
+      "frase": "17% dos exemplos de comissão foram classificados como computação"
+    },
+    {
+      "real": "comissao",
+      "previsto": "controle",
+      "fracao": 0.16666666666666666,
+      "frase": "17% dos exemplos de comissão foram classificados como controle"
+    },
+    {
+      "real": "dados",
+      "previsto": "comissao",
+      "fracao": 0.14583333333333334,
+      "frase": "15% dos exemplos de dados foram classificados como comissão"
+    },
+    {
+      "real": "desempenho",
+      "previsto": "excesso",
+      "fracao": 0.14583333333333334,
+      "frase": "15% dos exemplos de desempenho foram classificados como excesso"
+    },
+    {
+      "real": "comissao",
+      "previsto": "dados",
+      "fracao": 0.125,
+      "frase": "12% dos exemplos de comissão foram classificados como dados"
+    },
+    {
+      "real": "excesso",
+      "previsto": "controle",
+      "fracao": 0.125,
+      "frase": "12% dos exemplos de excesso foram classificados como controle"
+    },
+    {
+      "real": "computacao",
+      "previsto": "controle",
+      "fracao": 0.10416666666666667,
+      "frase": "10% dos exemplos de computação foram classificados como controle"
+    }
+  ]
+}

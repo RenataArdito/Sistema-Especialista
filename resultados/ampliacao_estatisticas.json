@@ -1,0 +1,118 @@
+{
+  "por_categoria_selecionados": 22,
+  "total": 154,
+  "categorias": {
+    "inicializacao": {
+      "gerados": 54,
+      "repetidos": 29,
+      "comportamento_invalido": 1,
+      "aceitos": 24,
+      "por_algoritmo": {
+        "busca_binaria": 4,
+        "calcular_media": 1,
+        "contar_vogais": 6,
+        "fatorial": 1,
+        "fibonacci": 2,
+        "media_ponderada": 9,
+        "reverter_string": 1
+      }
+    },
+    "computacao": {
+      "gerados": 55,
+      "repetidos": 13,
+      "comportamento_invalido": 14,
+      "aceitos": 28,
+      "por_algoritmo": {
+        "bubble_sort": 8,
+        "busca_binaria": 3,
+        "calcular_media": 2,
+        "fatorial": 3,
+        "fibonacci": 1,
+        "media_ponderada": 8,
+        "ordenar_lista": 2,
+        "reverter_string": 1
+      }
+    },
+    "controle": {
+      "gerados": 43,
+      "repetidos": 9,
+      "comportamento_invalido": 0,
+      "aceitos": 34,
+      "por_algoritmo": {
+        "bubble_sort": 8,
+        "busca_binaria": 13,
+        "busca_linear": 4,
+        "calcular_media": 1,
+        "contar_vogais": 3,
+        "ordenar_lista": 5
+      }
+    },
+    "dados": {
+      "gerados": 36,
+      "repetidos": 7,
+      "comportamento_invalido": 7,
+      "aceitos": 22,
+      "por_algoritmo": {
+        "bubble_sort": 2,
+        "busca_binaria": 2,
+        "busca_linear": 2,
+        "calcular_media": 2,
+        "contar_vogais": 2,
+        "media_ponderada": 4,
+        "ordenar_lista": 6,
+        "reverter_string": 2
+      }
+    },
+    "desempenho": {
+      "gerados": 31,
+      "repetidos": 2,
+      "comportamento_invalido": 6,
+      "aceitos": 23,
+      "por_algoritmo": {
+        "bubble_sort": 1,
+        "busca_linear": 3,
+        "calcular_media": 3,
+        "contar_vogais": 4,
+        "media_ponderada": 3,
+        "ordenar_lista": 6,
+        "reverter_string": 3
+      }
+    },
+    "excesso": {
+      "gerados": 130,
+      "repetidos": 10,
+      "comportamento_invalido": 0,
+      "aceitos": 120,
+      "por_algoritmo": {
+        "bubble_sort": 23,
+        "busca_binaria": 21,
+        "busca_linear": 5,
+        "calcular_media": 8,
+        "contar_vogais": 14,
+        "fatorial": 8,
+        "fibonacci": 7,
+        "media_ponderada": 17,
+        "ordenar_lista": 9,
+        "reverter_string": 8
+      }
+    },
+    "comissao": {
+      "gerados": 82,
+      "repetidos": 2,
+      "comportamento_invalido": 26,
+      "aceitos": 54,
+      "por_algoritmo": {
+        "bubble_sort": 5,
+        "busca_binaria": 9,
+        "busca_linear": 7,
+        "calcular_media": 6,
+        "contar_vogais": 6,
+        "fatorial": 2,
+        "fibonacci": 2,
+        "media_ponderada": 9,
+        "ordenar_lista": 4,
+        "reverter_string": 4
+      }
+    }
+  }
+}

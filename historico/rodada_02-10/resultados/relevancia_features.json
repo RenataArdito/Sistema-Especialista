@@ -1,0 +1,1810 @@
+{
+  "configuracao": {
+    "n_estimators": 300,
+    "class_weight": "balanced"
+  },
+  "repeticoes_permutacao": 10,
+  "spearman_mdi_permutacao": 0.6029826786853378,
+  "atributos": [
+    {
+      "atributo": "uso_antes_definicao",
+      "grupo": "inicializacao de variaveis",
+      "mdi": 0.0463390026826536,
+      "permutacao": 0.05896329281633975,
+      "permutacao_desvio": 0.010890671114803034,
+      "rank_mdi": 3,
+      "rank_permutacao": 1,
+      "por_categoria": {
+        "comissao": 0.028846690976721934,
+        "computacao": 0.026235440185366155,
+        "controle": 0.024880824183220192,
+        "dados": 0.01916219722754922,
+        "desempenho": 0.013947392992284636,
+        "excesso": 0.01921067374318148,
+        "inicializacao": 0.2804598304060547
+      }
+    },
+    {
+      "atributo": "num_linhas",
+      "grupo": "tamanho do trecho",
+      "mdi": 0.04920359685728458,
+      "permutacao": 0.048010802109467565,
+      "permutacao_desvio": 0.028109100844344745,
+      "rank_mdi": 2,
+      "rank_permutacao": 2,
+      "por_categoria": {
+        "comissao": -0.03541970404074321,
+        "computacao": 0.12470801434995808,
+        "controle": 0.03617041693593047,
+        "dados": 0.013594385140542087,
+        "desempenho": 0.02288019067276034,
+        "excesso": 0.16779364479913678,
+        "inicializacao": 0.0063486669086884415
+      }
+    },
+    {
+      "atributo": "custosas_em_lacos",
+      "grupo": "custo computacional",
+      "mdi": 0.02243668679573376,
+      "permutacao": 0.042250887881249574,
+      "permutacao_desvio": 0.021555492303967232,
+      "rank_mdi": 11,
+      "rank_permutacao": 3,
+      "por_categoria": {
+        "comissao": -0.0001017316017316073,
+        "computacao": 0.024970189129456862,
+        "controle": 0.01503743315508023,
+        "dados": 0.01005451608561044,
+        "desempenho": 0.207546931053123,
+        "excesso": 0.0356597018392684,
+        "inicializacao": 0.0025891755079398117
+      }
+    },
+    {
+      "atributo": "num_caracteres",
+      "grupo": "tamanho do trecho",
+      "mdi": 0.0987007489058716,
+      "permutacao": 0.030496754829231792,
+      "permutacao_desvio": 0.026098871202827716,
+      "rank_mdi": 1,
+      "rank_permutacao": 4,
+      "por_categoria": {
+        "comissao": 0.019062551237070024,
+        "computacao": 0.06425308088062161,
+        "controle": 0.04422770821108417,
+        "dados": -0.0032877711998993532,
+        "desempenho": 0.013333775615509363,
+        "excesso": 0.0643920630453138,
+        "inicializacao": 0.011495876014923018
+      }
+    },
+    {
+      "atributo": "num_chamadas_funcao",
+      "grupo": "custo computacional",
+      "mdi": 0.030654252914363352,
+      "permutacao": 0.02484369907623376,
+      "permutacao_desvio": 0.0137074740942397,
+      "rank_mdi": 7,
+      "rank_permutacao": 5,
+      "por_categoria": {
+        "comissao": -0.01222095968374067,
+        "computacao": 0.07340789643643326,
+        "controle": 0.007141152113019124,
+        "dados": 0.02824504696183252,
+        "desempenho": 0.03927060297803332,
+        "excesso": 0.04521272879167615,
+        "inicializacao": -0.007150574063617532
+      }
+    },
+    {
+      "atributo": "atrib_none",
+      "grupo": "inicializacao de variaveis",
+      "mdi": 0.02092873950739592,
+      "permutacao": 0.023652555759572653,
+      "permutacao_desvio": 0.004924968724903808,
+      "rank_mdi": 15,
+      "rank_permutacao": 6,
+      "por_categoria": {
+        "comissao": 0.003069597069597069,
+        "computacao": 0.01085522904579305,
+        "controle": 0.013277893932692682,
+        "dados": 0.008233708739025736,
+        "desempenho": 0.009502506265664165,
+        "excesso": 0.010624207577767945,
+        "inicializacao": 0.110004747686468
+      }
+    },
+    {
+      "atributo": "chamadas_em_lacos",
+      "grupo": "custo computacional",
+      "mdi": 0.022042508015497727,
+      "permutacao": 0.015220370113412823,
+      "permutacao_desvio": 0.01570046950569257,
+      "rank_mdi": 12,
+      "rank_permutacao": 7,
+      "por_categoria": {
+        "comissao": -0.003333858607852419,
+        "computacao": -0.0012573939553613776,
+        "controle": 0.009551809462429992,
+        "dados": 0.0006557512812190413,
+        "desempenho": 0.05605204186937933,
+        "excesso": 0.05244508106272812,
+        "inicializacao": -0.007570840318652945
+      }
+    },
+    {
+      "atributo": "razao_atribuicoes_por_linha",
+      "grupo": "inicializacao de variaveis",
+      "mdi": 0.039398448896178745,
+      "permutacao": 0.014071730475593718,
+      "permutacao_desvio": 0.03623170749307918,
+      "rank_mdi": 5,
+      "rank_permutacao": 8,
+      "por_categoria": {
+        "comissao": -0.02004258181805631,
+        "computacao": 0.043644411907919775,
+        "controle": 0.051872770063576344,
+        "dados": -0.028504282678330335,
+        "desempenho": 0.0001135190918472537,
+        "excesso": 0.06254248929306136,
+        "inicializacao": -0.011124212530862137
+      }
+    },
+    {
+      "atributo": "num_literais_numericos",
+      "grupo": "literais e constantes",
+      "mdi": 0.04284612562944675,
+      "permutacao": 0.013770382890509658,
+      "permutacao_desvio": 0.021707847437015086,
+      "rank_mdi": 4,
+      "rank_permutacao": 9,
+      "por_categoria": {
+        "comissao": 0.019470075009568887,
+        "computacao": 0.018026639839717206,
+        "controle": 0.011827128854454189,
+        "dados": 0.048950598110404274,
+        "desempenho": 0.0006871345029239674,
+        "excesso": -0.011554855518242244,
+        "inicializacao": 0.008985959434741255
+      }
+    },
+    {
+      "atributo": "profundidade_maxima",
+      "grupo": "lacos e fluxo de execucao",
+      "mdi": 0.020546157705731486,
+      "permutacao": 0.011788053630289666,
+      "permutacao_desvio": 0.00847024399730817,
+      "rank_mdi": 16,
+      "rank_permutacao": 10,
+      "por_categoria": {
+        "comissao": -0.004460794048087082,
+        "computacao": 0.019235583844521793,
+        "controle": 0.02362699510148695,
+        "dados": 0.007732072372670019,
+        "desempenho": 0.006770602978033317,
+        "excesso": 0.017162451583504216,
+        "inicializacao": 0.012449463579898365
+      }
+    },
+    {
+      "atributo": "atrib_str",
+      "grupo": "inicializacao de variaveis",
+      "mdi": 0.009002409222516649,
+      "permutacao": 0.011665309267626472,
+      "permutacao_desvio": 0.0049579537573358505,
+      "rank_mdi": 37,
+      "rank_permutacao": 11,
+      "por_categoria": {
+        "comissao": 0.019104229104229098,
+        "computacao": 0.05396778149386845,
+        "controle": 0.0006926406926406914,
+        "dados": 0.00011424438022903486,
+        "desempenho": 0.004662022703818373,
+        "excesso": 0.001333333333333333,
+        "inicializacao": 0.0017829131652661201
+      }
+    },
+    {
+      "atributo": "indice_constante",
+      "grupo": "acesso a dados",
+      "mdi": 0.008253410629684106,
+      "permutacao": 0.01157383776370371,
+      "permutacao_desvio": 0.00921202563247569,
+      "rank_mdi": 40,
+      "rank_permutacao": 12,
+      "por_categoria": {
+        "comissao": -0.0016117216117216085,
+        "computacao": 0.00229260106788711,
+        "controle": 0.0021751437417072083,
+        "dados": 0.056580887621673716,
+        "desempenho": 0.007679738562091495,
+        "excesso": 0.01630622009569378,
+        "inicializacao": -0.0024060051314055884
+      }
+    },
+    {
+      "atributo": "atrib_numero_const",
+      "grupo": "inicializacao de variaveis",
+      "mdi": 0.019340074081668185,
+      "permutacao": 0.009989451289949339,
+      "permutacao_desvio": 0.005346612531919286,
+      "rank_mdi": 17,
+      "rank_permutacao": 13,
+      "por_categoria": {
+        "comissao": 0.009860028471550885,
+        "computacao": 0.040650480071371176,
+        "controle": -0.012655750047054404,
+        "dados": 0.0001350693547489845,
+        "desempenho": 0.0009803921568627457,
+        "excesso": -0.00014035087719298234,
+        "inicializacao": 0.031096289899358975
+      }
+    },
+    {
+      "atributo": "lacos_vazios",
+      "grupo": "codigo redundante",
+      "mdi": 0.007616129945036574,
+      "permutacao": 0.009794659662417273,
+      "permutacao_desvio": 0.00808284807072259,
+      "rank_mdi": 43,
+      "rank_permutacao": 14,
+      "por_categoria": {
+        "comissao": 0.00043956043956044026,
+        "computacao": -0.0007131960335621657,
+        "controle": 0.00631578947368421,
+        "dados": 0.0016962463509778084,
+        "desempenho": 0.01738562091503267,
+        "excesso": 0.04343859649122806,
+        "inicializacao": 0.0
+      }
+    },
+    {
+      "atributo": "razao_subscript_por_linha",
+      "grupo": "acesso a dados",
+      "mdi": 0.031205289979814744,
+      "permutacao": 0.009419645404617438,
+      "permutacao_desvio": 0.02148996171649745,
+      "rank_mdi": 6,
+      "rank_permutacao": 15,
+      "por_categoria": {
+        "comissao": -0.03541757829373929,
+        "computacao": 0.004436717463100556,
+        "controle": -0.00653092847984488,
+        "dados": 0.07005764306437343,
+        "desempenho": -0.009063295493636048,
+        "excesso": 0.047940007346118516,
+        "inicializacao": -0.0054850477740503315
+      }
+    },
+    {
+      "atributo": "chama_len",
+      "grupo": "acesso a dados",
+      "mdi": 0.014109268051600177,
+      "permutacao": 0.009365646098736514,
+      "permutacao_desvio": 0.006761840284313712,
+      "rank_mdi": 20,
+      "rank_permutacao": 16,
+      "por_categoria": {
+        "comissao": 0.009770562770562768,
+        "computacao": 0.02625879932723384,
+        "controle": 0.0176470588235294,
+        "dados": 0.009128674529132186,
+        "desempenho": -0.004137426900584789,
+        "excesso": 0.007524265208475737,
+        "inicializacao": -0.0006324110671936767
+      }
+    },
+    {
+      "atributo": "num_while",
+      "grupo": "lacos e fluxo de execucao",
+      "mdi": 0.012403050666118163,
+      "permutacao": 0.00926044732238606,
+      "permutacao_desvio": 0.01616577723538312,
+      "rank_mdi": 27,
+      "rank_permutacao": 17,
+      "por_categoria": {
+        "comissao": -0.0014059636016157725,
+        "computacao": 0.003322655291991678,
+        "controle": 0.06326730851744986,
+        "dados": 0.009205171826722506,
+        "desempenho": 0.0004576184049868327,
+        "excesso": 0.015588972431077685,
+        "inicializacao": -0.025612631613910385
+      }
+    },
+    {
+      "atributo": "num_atribuicoes",
+      "grupo": "inicializacao de variaveis",
+      "mdi": 0.024617442591153955,
+      "permutacao": 0.00920172301209933,
+      "permutacao_desvio": 0.026154819864383685,
+      "rank_mdi": 9,
+      "rank_permutacao": 18,
+      "por_categoria": {
+        "comissao": 0.003533379932760734,
+        "computacao": 0.027616769808316455,
+        "controle": 0.03152135686810608,
+        "dados": -0.0009998686197367108,
+        "desempenho": 0.0016004471964224253,
+        "excesso": 0.01247029959615771,
+        "inicializacao": -0.011330323697331359
+      }
+    },
+    {
+      "atributo": "reinit_em_laco",
+      "grupo": "inicializacao de variaveis",
+      "mdi": 0.013958332125209128,
+      "permutacao": 0.009185088816748519,
+      "permutacao_desvio": 0.006675017714523627,
+      "rank_mdi": 21,
+      "rank_permutacao": 19,
+      "por_categoria": {
+        "comissao": -0.0013809523809523827,
+        "computacao": 0.013228985507246377,
+        "controle": 0.0022549019607843125,
+        "dados": 0.005725400457665899,
+        "desempenho": 0.0005013759889920877,
+        "excesso": 0.0019999999999999996,
+        "inicializacao": 0.04196591018350341
+      }
+    },
+    {
+      "atributo": "num_literais_string",
+      "grupo": "literais e constantes",
+      "mdi": 0.009887505242309564,
+      "permutacao": 0.008216325934661439,
+      "permutacao_desvio": 0.004704829057782927,
+      "rank_mdi": 31,
+      "rank_permutacao": 20,
+      "por_categoria": {
+        "comissao": 0.016210730446024557,
+        "computacao": 0.05333978094115395,
+        "controle": 0.0,
+        "dados": -0.00456029401567159,
+        "desempenho": 0.002205882352941175,
+        "excesso": 0.0,
+        "inicializacao": -0.00968181818181815
+      }
+    },
+    {
+      "atributo": "num_subscript",
+      "grupo": "acesso a dados",
+      "mdi": 0.021961339272401917,
+      "permutacao": 0.008079057480653542,
+      "permutacao_desvio": 0.01594693241310416,
+      "rank_mdi": 13,
+      "rank_permutacao": 21,
+      "por_categoria": {
+        "comissao": -0.03197435386437944,
+        "computacao": 0.0032489492435245626,
+        "controle": -0.001616608365834367,
+        "dados": 0.06426449846748675,
+        "desempenho": -0.0018261093911248727,
+        "excesso": 0.03440794344226837,
+        "inicializacao": -0.009950917167366216
+      }
+    },
+    {
+      "atributo": "cmp_eq",
+      "grupo": "condicoes de controle",
+      "mdi": 0.009032977793101723,
+      "permutacao": 0.00736502141782607,
+      "permutacao_desvio": 0.008572902962203463,
+      "rank_mdi": 36,
+      "rank_permutacao": 22,
+      "por_categoria": {
+        "comissao": 0.0024895104895104833,
+        "computacao": 0.013109311740890686,
+        "controle": 0.009783281733746143,
+        "dados": 0.00029644268774703386,
+        "desempenho": 0.01410216718266254,
+        "excesso": 0.011774436090225562,
+        "inicializacao": 0.0
+      }
+    },
+    {
+      "atributo": "num_op_relacionais",
+      "grupo": "condicoes de controle",
+      "mdi": 0.019183318084829933,
+      "permutacao": 0.007124279616739675,
+      "permutacao_desvio": 0.007937146823552323,
+      "rank_mdi": 18,
+      "rank_permutacao": 23,
+      "por_categoria": {
+        "comissao": 0.0035416352615841077,
+        "computacao": 0.013678673406281431,
+        "controle": -0.007602997748575901,
+        "dados": 0.010980014108025947,
+        "desempenho": -0.01440798073615411,
+        "excesso": 0.032795042710239905,
+        "inicializacao": 0.010885570315776272
+      }
+    },
+    {
+      "atributo": "num_op_logicos",
+      "grupo": "condicoes de controle",
+      "mdi": 0.011604142901639917,
+      "permutacao": 0.006283829866138573,
+      "permutacao_desvio": 0.0071988350942209485,
+      "rank_mdi": 28,
+      "rank_permutacao": 24,
+      "por_categoria": {
+        "comissao": 0.013964878258995913,
+        "computacao": 0.004185954557848481,
+        "controle": 0.01558025751039615,
+        "dados": -0.0012003790768092839,
+        "desempenho": 0.0022058823529411756,
+        "excesso": 0.007919799498746865,
+        "inicializacao": 0.0013304159608507437
+      }
+    },
+    {
+      "atributo": "num_continue",
+      "grupo": "lacos e fluxo de execucao",
+      "mdi": 0.012580474107830076,
+      "permutacao": 0.006205460643235417,
+      "permutacao_desvio": 0.005579333698148906,
+      "rank_mdi": 25,
+      "rank_permutacao": 25,
+      "por_categoria": {
+        "comissao": 0.0026733266733266693,
+        "computacao": 0.001506941266209001,
+        "controle": 0.025348182127021824,
+        "dados": 0.004842105263157896,
+        "desempenho": -0.00023391812865497077,
+        "excesso": 0.0093015873015873,
+        "inicializacao": 0.0
+      }
+    },
+    {
+      "atributo": "cmp_ge",
+      "grupo": "condicoes de controle",
+      "mdi": 0.003738895613630377,
+      "permutacao": 0.005409909671036893,
+      "permutacao_desvio": 0.006090596203696305,
+      "rank_mdi": 60,
+      "rank_permutacao": 26,
+      "por_categoria": {
+        "comissao": 0.0048937728937729005,
+        "computacao": -0.0012842105263157898,
+        "controle": 0.030331443582217565,
+        "dados": -0.0008630931743059889,
+        "desempenho": 0.0,
+        "excesso": 0.00600865800865801,
+        "inicializacao": -0.001217203086768304
+      }
+    },
+    {
+      "atributo": "num_op_aritmeticos",
+      "grupo": "operacoes aritmeticas",
+      "mdi": 0.03000652245744781,
+      "permutacao": 0.004569362795158992,
+      "permutacao_desvio": 0.010742627760547888,
+      "rank_mdi": 8,
+      "rank_permutacao": 27,
+      "por_categoria": {
+        "comissao": -0.0027738674481170068,
+        "computacao": 0.019052730246239373,
+        "controle": -0.013303502983607973,
+        "dados": 0.015921779645699418,
+        "desempenho": 0.011224630202958368,
+        "excesso": 0.03114528746107693,
+        "inicializacao": -0.0292815175581362
+      }
+    },
+    {
+      "atributo": "num_return",
+      "grupo": "lacos e fluxo de execucao",
+      "mdi": 0.008108455891237735,
+      "permutacao": 0.004330714509377281,
+      "permutacao_desvio": 0.010371985251421571,
+      "rank_mdi": 42,
+      "rank_permutacao": 28,
+      "por_categoria": {
+        "comissao": -0.002402930402930403,
+        "computacao": -0.003920948616600791,
+        "controle": 0.005472147003174057,
+        "dados": -0.0013309294316159305,
+        "desempenho": 0.010257997936016516,
+        "excesso": 0.0036262196994462426,
+        "inicializacao": 0.018613445378151267
+      }
+    },
+    {
+      "atributo": "num_lacos_total",
+      "grupo": "lacos e fluxo de execucao",
+      "mdi": 0.009503896658237873,
+      "permutacao": 0.004322568258979605,
+      "permutacao_desvio": 0.0072960735011060535,
+      "rank_mdi": 33,
+      "rank_permutacao": 29,
+      "por_categoria": {
+        "comissao": -0.012087285263755848,
+        "computacao": 0.004534448160535118,
+        "controle": 0.011582907804270026,
+        "dados": -0.0005829073186725631,
+        "desempenho": 0.017699518403852775,
+        "excesso": 0.006795506552943624,
+        "inicializacao": 0.0023157894736842133
+      }
+    },
+    {
+      "atributo": "num_ifexp",
+      "grupo": "lacos e fluxo de execucao",
+      "mdi": 0.008131410324371525,
+      "permutacao": 0.0035995414124214593,
+      "permutacao_desvio": 0.008152566904022319,
+      "rank_mdi": 41,
+      "rank_permutacao": 30,
+      "por_categoria": {
+        "comissao": -0.012003996003996003,
+        "computacao": -0.0010537503178235375,
+        "controle": 0.0,
+        "dados": 0.015435822758477208,
+        "desempenho": 0.004678362573099424,
+        "excesso": 0.00887719298245614,
+        "inicializacao": 0.009263157894736853
+      }
+    },
+    {
+      "atributo": "chama_range",
+      "grupo": "acesso a dados",
+      "mdi": 0.008841009293707191,
+      "permutacao": 0.003427708712476931,
+      "permutacao_desvio": 0.005598249976536537,
+      "rank_mdi": 38,
+      "rank_permutacao": 31,
+      "por_categoria": {
+        "comissao": -0.013135212613473479,
+        "computacao": 0.03276268542035132,
+        "controle": 0.0010526315789473697,
+        "dados": -0.0015810276679841897,
+        "desempenho": 0.005882352941176468,
+        "excesso": 0.0032030075187969922,
+        "inicializacao": -0.004190476190476185
+      }
+    },
+    {
+      "atributo": "num_break",
+      "grupo": "lacos e fluxo de execucao",
+      "mdi": 0.007377365443365653,
+      "permutacao": 0.0033929608514286337,
+      "permutacao_desvio": 0.009794971908828382,
+      "rank_mdi": 44,
+      "rank_permutacao": 32,
+      "por_categoria": {
+        "comissao": -0.0016371698476961647,
+        "computacao": 3.67071524966245e-05,
+        "controle": 0.019606193077050527,
+        "dados": 0.0011683985986045418,
+        "desempenho": 0.0007352941176470585,
+        "excesso": 0.010165413533834586,
+        "inicializacao": -0.006324110671936767
+      }
+    },
+    {
+      "atributo": "while_sem_atualizacao",
+      "grupo": "condicoes de controle",
+      "mdi": 0.007301949362277452,
+      "permutacao": 0.0032131780276079707,
+      "permutacao_desvio": 0.006146381467945769,
+      "rank_mdi": 45,
+      "rank_permutacao": 33,
+      "por_categoria": {
+        "comissao": 0.003463203463203457,
+        "computacao": 0.00011578947368420912,
+        "controle": 0.015620852293486573,
+        "dados": 0.0,
+        "desempenho": 0.0,
+        "excesso": 0.002210526315789474,
+        "inicializacao": 0.001081874647092038
+      }
+    },
+    {
+      "atributo": "operandos_identicos",
+      "grupo": "codigo redundante",
+      "mdi": 0.002991417046539983,
+      "permutacao": 0.0030518284506784975,
+      "permutacao_desvio": 0.006103656901356994,
+      "rank_mdi": 69,
+      "rank_permutacao": 34,
+      "por_categoria": {
+        "comissao": 0.0,
+        "computacao": 0.00040000000000000034,
+        "controle": 0.01568627450980391,
+        "dados": 0.0,
+        "desempenho": 0.00584795321637428,
+        "excesso": -0.0005714285714285716,
+        "inicializacao": 0.0
+      }
+    },
+    {
+      "atributo": "chama_list",
+      "grupo": "custo computacional",
+      "mdi": 0.0038985363081491735,
+      "permutacao": 0.002960636303616535,
+      "permutacao_desvio": 0.005067825026146297,
+      "rank_mdi": 59,
+      "rank_permutacao": 35,
+      "por_categoria": {
+        "comissao": 0.0,
+        "computacao": 0.0,
+        "controle": 0.0,
+        "dados": 0.003815269398793417,
+        "desempenho": 0.015505675954592364,
+        "excesso": 0.0014035087719298245,
+        "inicializacao": 0.0
+      }
+    },
+    {
+      "atributo": "cmp_ne",
+      "grupo": "condicoes de controle",
+      "mdi": 0.004354659107191844,
+      "permutacao": 0.0028546732194021244,
+      "permutacao_desvio": 0.005754334283899012,
+      "rank_mdi": 56,
+      "rank_permutacao": 36,
+      "por_categoria": {
+        "comissao": 0.0040308123249299666,
+        "computacao": 0.0,
+        "controle": 0.010154798761609901,
+        "dados": 0.0,
+        "desempenho": 0.0,
+        "excesso": 0.0,
+        "inicializacao": 0.005797101449275366
+      }
+    },
+    {
+      "atributo": "num_atribuicoes_aumentadas",
+      "grupo": "operacoes aritmeticas",
+      "mdi": 0.012479595955215689,
+      "permutacao": 0.002828749158312851,
+      "permutacao_desvio": 0.007846028716720967,
+      "rank_mdi": 26,
+      "rank_permutacao": 37,
+      "por_categoria": {
+        "comissao": -0.006206726351227631,
+        "computacao": 0.004232375150910626,
+        "controle": 0.008070769809900239,
+        "dados": 0.0025276713833720156,
+        "desempenho": 0.005430856553147576,
+        "excesso": 0.001887901572112101,
+        "inicializacao": 0.0038583959899749646
+      }
+    },
+    {
+      "atributo": "len_mais_constante",
+      "grupo": "acesso a dados",
+      "mdi": 0.003130092246952,
+      "permutacao": 0.0026921090605301124,
+      "permutacao_desvio": 0.006198493450027926,
+      "rank_mdi": 67,
+      "rank_permutacao": 38,
+      "por_categoria": {
+        "comissao": 0.0,
+        "computacao": -0.0020465293668954997,
+        "controle": 0.0,
+        "dados": 0.015628134895869446,
+        "desempenho": 0.0052631578947368515,
+        "excesso": 0.0,
+        "inicializacao": 0.0
+      }
+    },
+    {
+      "atributo": "guardas_retorno_antecipado",
+      "grupo": "lacos e fluxo de execucao",
+      "mdi": 0.0016392334108733286,
+      "permutacao": 0.0026847102477354423,
+      "permutacao_desvio": 0.0053694204954708846,
+      "rank_mdi": 77,
+      "rank_permutacao": 39,
+      "por_categoria": {
+        "comissao": 0.0,
+        "computacao": 0.0,
+        "controle": 0.014117647058823518,
+        "dados": 0.0,
+        "desempenho": 0.0,
+        "excesso": 0.004675324675324677,
+        "inicializacao": 0.0
+      }
+    },
+    {
+      "atributo": "lacos_var_nao_usada",
+      "grupo": "codigo redundante",
+      "mdi": 0.00853263112346119,
+      "permutacao": 0.0025806687382404015,
+      "permutacao_desvio": 0.005248010643944273,
+      "rank_mdi": 39,
+      "rank_permutacao": 40,
+      "por_categoria": {
+        "comissao": -0.006402582924322049,
+        "computacao": -0.004557934920406317,
+        "controle": 0.009644306845545233,
+        "dados": -0.004824713881114473,
+        "desempenho": 0.025123667010663913,
+        "excesso": 0.001444916639424647,
+        "inicializacao": -0.0023629776021080384
+      }
+    },
+    {
+      "atributo": "num_for",
+      "grupo": "lacos e fluxo de execucao",
+      "mdi": 0.012726347369126251,
+      "permutacao": 0.0025714241713818533,
+      "permutacao_desvio": 0.005232469268391437,
+      "rank_mdi": 23,
+      "rank_permutacao": 41,
+      "por_categoria": {
+        "comissao": 0.00611749035278447,
+        "computacao": 0.01103173150266972,
+        "controle": 0.013028793016409107,
+        "dados": -0.0010361360271173184,
+        "desempenho": 0.0013137254901960803,
+        "excesso": 0.004586713820123425,
+        "inicializacao": -0.01704234895539242
+      }
+    },
+    {
+      "atributo": "num_defs_aninhadas",
+      "grupo": "custo computacional",
+      "mdi": 0.002322894624406159,
+      "permutacao": 0.0025358021996677313,
+      "permutacao_desvio": 0.005071604399335463,
+      "rank_mdi": 73,
+      "rank_permutacao": 42,
+      "por_categoria": {
+        "comissao": 0.0,
+        "computacao": 0.0,
+        "controle": 0.0,
+        "dados": 0.0,
+        "desempenho": 0.01359477124183007,
+        "excesso": 0.004155844155844158,
+        "inicializacao": 0.0
+      }
+    },
+    {
+      "atributo": "num_variaveis",
+      "grupo": "inicializacao de variaveis",
+      "mdi": 0.02170118519593035,
+      "permutacao": 0.0024633004074555574,
+      "permutacao_desvio": 0.01060337894632571,
+      "rank_mdi": 14,
+      "rank_permutacao": 43,
+      "por_categoria": {
+        "comissao": -0.010444328902129414,
+        "computacao": 0.029640474277222155,
+        "controle": -0.0053624703469904765,
+        "dados": -0.008330144213035592,
+        "desempenho": 0.010384908349304639,
+        "excesso": 0.014338454832734007,
+        "inicializacao": -0.012983791144916459
+      }
+    },
+    {
+      "atributo": "cmp_le",
+      "grupo": "condicoes de controle",
+      "mdi": 0.0031577744067935415,
+      "permutacao": 0.0021941759287873942,
+      "permutacao_desvio": 0.0020676648250894875,
+      "rank_mdi": 66,
+      "rank_permutacao": 44,
+      "por_categoria": {
+        "comissao": 0.0008471528471528487,
+        "computacao": 0.004666666666666667,
+        "controle": 0.004482114376851218,
+        "dados": 0.0038190492895029153,
+        "desempenho": 0.0024896800825593424,
+        "excesso": -0.00011209842788790112,
+        "inicializacao": -0.0008333333333333326
+      }
+    },
+    {
+      "atributo": "profundidade_lacos",
+      "grupo": "lacos e fluxo de execucao",
+      "mdi": 0.009991561601602132,
+      "permutacao": 0.0019849697915790185,
+      "permutacao_desvio": 0.00805800191227089,
+      "rank_mdi": 30,
+      "rank_permutacao": 45,
+      "por_categoria": {
+        "comissao": -0.011267438443909032,
+        "computacao": 0.003463463005339438,
+        "controle": -0.003103887168902646,
+        "dados": -0.0041121512608926795,
+        "desempenho": 0.016225490196078433,
+        "excesso": 0.014800400210011194,
+        "inicializacao": -0.0021110879966715233
+      }
+    },
+    {
+      "atributo": "op_add",
+      "grupo": "operacoes aritmeticas",
+      "mdi": 0.02416217645999098,
+      "permutacao": 0.0017978226074816684,
+      "permutacao_desvio": 0.007614952885397245,
+      "rank_mdi": 10,
+      "rank_permutacao": 46,
+      "por_categoria": {
+        "comissao": -0.008116471248050199,
+        "computacao": 0.01014815014233509,
+        "controle": -0.003601039625336296,
+        "dados": 0.014142994236734976,
+        "desempenho": 0.008500171998624014,
+        "excesso": 0.011709273182957392,
+        "inicializacao": -0.020198320434893325
+      }
+    },
+    {
+      "atributo": "num_op_not",
+      "grupo": "condicoes de controle",
+      "mdi": 0.0034600735262242063,
+      "permutacao": 0.001567408454263042,
+      "permutacao_desvio": 0.011254590320962736,
+      "rank_mdi": 64,
+      "rank_permutacao": 47,
+      "por_categoria": {
+        "comissao": 0.0,
+        "computacao": -0.002807017543859649,
+        "controle": 0.025153201184780122,
+        "dados": -0.01195752886828402,
+        "desempenho": 0.0007352941176470585,
+        "excesso": 0.0005194805194805197,
+        "inicializacao": -0.0006715702299226065
+      }
+    },
+    {
+      "atributo": "op_sub",
+      "grupo": "operacoes aritmeticas",
+      "mdi": 0.009228787644894768,
+      "permutacao": 0.001400684586135434,
+      "permutacao_desvio": 0.013786177791863356,
+      "rank_mdi": 35,
+      "rank_permutacao": 48,
+      "por_categoria": {
+        "comissao": -0.005133533133533134,
+        "computacao": -0.0017433289105115795,
+        "controle": -0.01346700277781177,
+        "dados": 0.01827460284439689,
+        "desempenho": 0.010815617475060203,
+        "excesso": 0.006509455456823879,
+        "inicializacao": -0.0054510188514765
+      }
+    },
+    {
+      "atributo": "chama_sorted",
+      "grupo": "custo computacional",
+      "mdi": 0.0033143518969148502,
+      "permutacao": 0.0005456354150371823,
+      "permutacao_desvio": 0.0012002636737955266,
+      "rank_mdi": 65,
+      "rank_permutacao": 49,
+      "por_categoria": {
+        "comissao": 0.0008724608724608729,
+        "computacao": 0.001376811594202899,
+        "controle": 0.0,
+        "dados": 0.0,
+        "desempenho": 0.0008333333333333326,
+        "excesso": 0.0007368421052631579,
+        "inicializacao": 0.0
+      }
+    },
+    {
+      "atributo": "num_elif_else",
+      "grupo": "lacos e fluxo de execucao",
+      "mdi": 0.004155242925056652,
+      "permutacao": 0.000542173895903475,
+      "permutacao_desvio": 0.0027957385032288708,
+      "rank_mdi": 58,
+      "rank_permutacao": 50,
+      "por_categoria": {
+        "comissao": 0.00043956043956044026,
+        "computacao": 0.004666666666666667,
+        "controle": 0.0014050366558106524,
+        "dados": -0.0013133896509855592,
+        "desempenho": 0.0,
+        "excesso": 0.0017593984962406006,
+        "inicializacao": -0.0031620553359683833
+      }
+    },
+    {
+      "atributo": "chama_zip",
+      "grupo": "acesso a dados",
+      "mdi": 0.0036181499115028365,
+      "permutacao": 0.0005044631370227993,
+      "permutacao_desvio": 0.0006728047431461389,
+      "rank_mdi": 61,
+      "rank_permutacao": 51,
+      "por_categoria": {
+        "comissao": 0.002573079094818226,
+        "computacao": 0.003248156623442665,
+        "controle": 0.0,
+        "dados": -0.0003952569169960474,
+        "desempenho": 0.0,
+        "excesso": -0.0018947368421052622,
+        "inicializacao": 0.0
+      }
+    },
+    {
+      "atributo": "atrib_colecao_vazia",
+      "grupo": "inicializacao de variaveis",
+      "mdi": 0.002444013275390481,
+      "permutacao": 0.00044425004963819073,
+      "permutacao_desvio": 0.0008885000992763815,
+      "rank_mdi": 71,
+      "rank_permutacao": 52,
+      "por_categoria": {
+        "comissao": 0.0008791208791208805,
+        "computacao": 0.0,
+        "controle": 0.0,
+        "dados": -0.0043854696028609065,
+        "desempenho": 0.007352941176470585,
+        "excesso": -0.0007368421052631579,
+        "inicializacao": 0.0
+      }
+    },
+    {
+      "atributo": "fatias_em_lacos",
+      "grupo": "custo computacional",
+      "mdi": 0.006759837881230486,
+      "permutacao": 0.0003902398210514968,
+      "permutacao_desvio": 0.0010115059003254067,
+      "rank_mdi": 47,
+      "rank_permutacao": 53,
+      "por_categoria": {
+        "comissao": -0.0005000000000000004,
+        "computacao": 0.0,
+        "controle": 0.0,
+        "dados": -0.002409356725146198,
+        "desempenho": 0.0020055039559683527,
+        "excesso": 0.004267942583732058,
+        "inicializacao": -0.0006324110671936767
+      }
+    },
+    {
+      "atributo": "indice_offset",
+      "grupo": "acesso a dados",
+      "mdi": 0.006685925879399859,
+      "permutacao": 0.0003496473263525159,
+      "permutacao_desvio": 0.005554024423533353,
+      "rank_mdi": 48,
+      "rank_permutacao": 54,
+      "por_categoria": {
+        "comissao": -0.0029517149517149497,
+        "computacao": 0.0065855072463768165,
+        "controle": 0.010544891640866867,
+        "dados": -0.0028133740147470135,
+        "desempenho": -0.0016666666666666653,
+        "excesso": 0.0075834447779527855,
+        "inicializacao": -0.01483455674760022
+      }
+    },
+    {
+      "atributo": "num_fatias",
+      "grupo": "acesso a dados",
+      "mdi": 0.006412316967563807,
+      "permutacao": 0.0003340431797155419,
+      "permutacao_desvio": 0.0005935127180533062,
+      "rank_mdi": 49,
+      "rank_permutacao": 55,
+      "por_categoria": {
+        "comissao": -0.0005000000000000004,
+        "computacao": 0.0,
+        "controle": 0.0006926406926406914,
+        "dados": 0.0010718954248366019,
+        "desempenho": 0.0011197110423116642,
+        "excesso": -0.0005714285714285716,
+        "inicializacao": 0.00052548366964843
+      }
+    },
+    {
+      "atributo": "if_constante",
+      "grupo": "condicoes de controle",
+      "mdi": 0.003462713939459754,
+      "permutacao": 0.0003169752749584664,
+      "permutacao_desvio": 0.0006339505499169328,
+      "rank_mdi": 63,
+      "rank_permutacao": 56,
+      "por_categoria": {
+        "comissao": 0.0,
+        "computacao": 0.0,
+        "controle": 0.0,
+        "dados": 0.0,
+        "desempenho": 0.0016993464052287588,
+        "excesso": 0.0005194805194805197,
+        "inicializacao": 0.0
+      }
+    },
+    {
+      "atributo": "pertence_mesma_colecao",
+      "grupo": "custo computacional",
+      "mdi": 0.0035119651527698316,
+      "permutacao": 7.377751738653071e-06,
+      "permutacao_desvio": 1.475550347730614e-05,
+      "rank_mdi": 62,
+      "rank_permutacao": 57,
+      "por_categoria": {
+        "comissao": 0.0,
+        "computacao": 0.0,
+        "controle": 0.0,
+        "dados": -0.00046783625730994154,
+        "desempenho": 0.0,
+        "excesso": 0.0005194805194805197,
+        "inicializacao": 0.0
+      }
+    },
+    {
+      "atributo": "chama_sum",
+      "grupo": "custo computacional",
+      "mdi": 0.0021522032977948913,
+      "permutacao": 7.377751738653071e-06,
+      "permutacao_desvio": 1.475550347730614e-05,
+      "rank_mdi": 75,
+      "rank_permutacao": 57,
+      "por_categoria": {
+        "comissao": 0.0,
+        "computacao": 0.0,
+        "controle": 0.0,
+        "dados": -0.00046783625730994154,
+        "desempenho": 0.0,
+        "excesso": 0.0005194805194805197,
+        "inicializacao": 0.0
+      }
+    },
+    {
+      "atributo": "chama_min",
+      "grupo": "custo computacional",
+      "mdi": 0.0,
+      "permutacao": 0.0,
+      "permutacao_desvio": 0.0,
+      "rank_mdi": 84,
+      "rank_permutacao": 65,
+      "por_categoria": {
+        "comissao": 0.0,
+        "computacao": 0.0,
+        "controle": 0.0,
+        "dados": 0.0,
+        "desempenho": 0.0,
+        "excesso": 0.0,
+        "inicializacao": 0.0
+      }
+    },
+    {
+      "atributo": "num_comparacoes_none",
+      "grupo": "literais e constantes",
+      "mdi": 0.0022569029056792155,
+      "permutacao": 0.0,
+      "permutacao_desvio": 0.0,
+      "rank_mdi": 74,
+      "rank_permutacao": 65,
+      "por_categoria": {
+        "comissao": 0.0,
+        "computacao": 0.0,
+        "controle": 0.0,
+        "dados": 0.0,
+        "desempenho": 0.0,
+        "excesso": 0.0,
+        "inicializacao": 0.0
+      }
+    },
+    {
+      "atributo": "num_chamadas_recursivas",
+      "grupo": "custo computacional",
+      "mdi": 0.002730199885321811,
+      "permutacao": 0.0,
+      "permutacao_desvio": 0.0,
+      "rank_mdi": 70,
+      "rank_permutacao": 65,
+      "por_categoria": {
+        "comissao": 0.0,
+        "computacao": 0.0,
+        "controle": 0.0,
+        "dados": 0.0,
+        "desempenho": 0.0,
+        "excesso": 0.0,
+        "inicializacao": 0.0
+      }
+    },
+    {
+      "atributo": "expr_sem_efeito",
+      "grupo": "codigo redundante",
+      "mdi": 0.0005875886292438878,
+      "permutacao": 0.0,
+      "permutacao_desvio": 0.0,
+      "rank_mdi": 82,
+      "rank_permutacao": 65,
+      "por_categoria": {
+        "comissao": 0.0,
+        "computacao": 0.0,
+        "controle": 0.0,
+        "dados": 0.0,
+        "desempenho": 0.0,
+        "excesso": 0.0,
+        "inicializacao": 0.0
+      }
+    },
+    {
+      "atributo": "op_mod",
+      "grupo": "operacoes aritmeticas",
+      "mdi": 0.0011133219952674572,
+      "permutacao": 0.0,
+      "permutacao_desvio": 0.0,
+      "rank_mdi": 80,
+      "rank_permutacao": 65,
+      "por_categoria": {
+        "comissao": 0.0,
+        "computacao": 0.0,
+        "controle": 0.0,
+        "dados": 0.0,
+        "desempenho": 0.0,
+        "excesso": 0.0,
+        "inicializacao": 0.0
+      }
+    },
+    {
+      "atributo": "op_pow",
+      "grupo": "operacoes aritmeticas",
+      "mdi": 0.002377407274496381,
+      "permutacao": 0.0,
+      "permutacao_desvio": 0.0,
+      "rank_mdi": 72,
+      "rank_permutacao": 65,
+      "por_categoria": {
+        "comissao": 0.0,
+        "computacao": 0.0,
+        "controle": 0.0,
+        "dados": 0.0,
+        "desempenho": 0.0,
+        "excesso": 0.0,
+        "inicializacao": 0.0
+      }
+    },
+    {
+      "atributo": "cmp_notin",
+      "grupo": "condicoes de controle",
+      "mdi": 0.001733686981589723,
+      "permutacao": 0.0,
+      "permutacao_desvio": 0.0,
+      "rank_mdi": 76,
+      "rank_permutacao": 65,
+      "por_categoria": {
+        "comissao": 0.0,
+        "computacao": 0.0,
+        "controle": 0.0,
+        "dados": 0.0,
+        "desempenho": 0.0,
+        "excesso": 0.0,
+        "inicializacao": 0.0
+      }
+    },
+    {
+      "atributo": "aug_outros",
+      "grupo": "operacoes aritmeticas",
+      "mdi": 0.0008767087547427046,
+      "permutacao": 0.0,
+      "permutacao_desvio": 0.0,
+      "rank_mdi": 81,
+      "rank_permutacao": 65,
+      "por_categoria": {
+        "comissao": 0.0,
+        "computacao": 0.0,
+        "controle": 0.0,
+        "dados": 0.0,
+        "desempenho": 0.0,
+        "excesso": 0.0,
+        "inicializacao": 0.0
+      }
+    },
+    {
+      "atributo": "aug_sub",
+      "grupo": "operacoes aritmeticas",
+      "mdi": 0.001225910645656714,
+      "permutacao": 0.0,
+      "permutacao_desvio": 0.0,
+      "rank_mdi": 79,
+      "rank_permutacao": 65,
+      "por_categoria": {
+        "comissao": 0.0,
+        "computacao": 0.0,
+        "controle": 0.0,
+        "dados": 0.0,
+        "desempenho": 0.0,
+        "excesso": 0.0,
+        "inicializacao": 0.0
+      }
+    },
+    {
+      "atributo": "chama_set",
+      "grupo": "custo computacional",
+      "mdi": 0.0,
+      "permutacao": 0.0,
+      "permutacao_desvio": 0.0,
+      "rank_mdi": 84,
+      "rank_permutacao": 65,
+      "por_categoria": {
+        "comissao": 0.0,
+        "computacao": 0.0,
+        "controle": 0.0,
+        "dados": 0.0,
+        "desempenho": 0.0,
+        "excesso": 0.0,
+        "inicializacao": 0.0
+      }
+    },
+    {
+      "atributo": "chama_enumerate",
+      "grupo": "acesso a dados",
+      "mdi": 0.0,
+      "permutacao": 0.0,
+      "permutacao_desvio": 0.0,
+      "rank_mdi": 84,
+      "rank_permutacao": 65,
+      "por_categoria": {
+        "comissao": 0.0,
+        "computacao": 0.0,
+        "controle": 0.0,
+        "dados": 0.0,
+        "desempenho": 0.0,
+        "excesso": 0.0,
+        "inicializacao": 0.0
+      }
+    },
+    {
+      "atributo": "num_compreensoes",
+      "grupo": "custo computacional",
+      "mdi": 0.0014218009165181376,
+      "permutacao": 0.0,
+      "permutacao_desvio": 0.0,
+      "rank_mdi": 78,
+      "rank_permutacao": 65,
+      "por_categoria": {
+        "comissao": 0.0,
+        "computacao": 0.0,
+        "controle": 0.0,
+        "dados": 0.0,
+        "desempenho": 0.0,
+        "excesso": 0.0,
+        "inicializacao": 0.0
+      }
+    },
+    {
+      "atributo": "chama_reversed",
+      "grupo": "custo computacional",
+      "mdi": 0.0,
+      "permutacao": 0.0,
+      "permutacao_desvio": 0.0,
+      "rank_mdi": 84,
+      "rank_permutacao": 65,
+      "por_categoria": {
+        "comissao": 0.0,
+        "computacao": 0.0,
+        "controle": 0.0,
+        "dados": 0.0,
+        "desempenho": 0.0,
+        "excesso": 0.0,
+        "inicializacao": 0.0
+      }
+    },
+    {
+      "atributo": "cmp_gt",
+      "grupo": "condicoes de controle",
+      "mdi": 0.010061274552326777,
+      "permutacao": -6.759484613839666e-05,
+      "permutacao_desvio": 0.009648682384137464,
+      "rank_mdi": 29,
+      "rank_permutacao": 72,
+      "por_categoria": {
+        "comissao": 0.003423243423243427,
+        "computacao": -0.0023419179684625938,
+        "controle": 0.0022184427199906987,
+        "dados": 0.00792984359682435,
+        "desempenho": -0.0009313725490196068,
+        "excesso": -0.007939849624060153,
+        "inicializacao": -0.002831553521484864
+      }
+    },
+    {
+      "atributo": "op_floordiv",
+      "grupo": "operacoes aritmeticas",
+      "mdi": 0.004210448445025525,
+      "permutacao": -0.00035937351603948736,
+      "permutacao_desvio": 0.0013340854839961047,
+      "rank_mdi": 57,
+      "rank_permutacao": 73,
+      "por_categoria": {
+        "comissao": -0.0023879551820728297,
+        "computacao": -0.0037201079622132247,
+        "controle": 0.001568627450980391,
+        "dados": -0.0013309294316159305,
+        "desempenho": 0.0,
+        "excesso": 0.0010389610389610394,
+        "inicializacao": 0.0023157894736842133
+      }
+    },
+    {
+      "atributo": "num_pass",
+      "grupo": "lacos e fluxo de execucao",
+      "mdi": 0.005103292018867347,
+      "permutacao": -0.00046050130773321206,
+      "permutacao_desvio": 0.0010530540117672934,
+      "rank_mdi": 54,
+      "rank_permutacao": 74,
+      "por_categoria": {
+        "comissao": 0.00043956043956044026,
+        "computacao": 4.912280701754425e-05,
+        "controle": -0.0019740259740259744,
+        "dados": -0.001124531082802721,
+        "desempenho": 0.0,
+        "excesso": -0.006701754385964913,
+        "inicializacao": 0.0060881190420832305
+      }
+    },
+    {
+      "atributo": "op_neutra",
+      "grupo": "codigo redundante",
+      "mdi": 0.009787535733893777,
+      "permutacao": -0.0005365035176776778,
+      "permutacao_desvio": 0.008422406187052665,
+      "rank_mdi": 32,
+      "rank_permutacao": 75,
+      "por_categoria": {
+        "comissao": -0.00038095238095238183,
+        "computacao": -0.0007017543859649122,
+        "controle": -0.01486580086580086,
+        "dados": 0.0026090868196131357,
+        "desempenho": -0.00065359477124183,
+        "excesso": 0.010869902027796762,
+        "inicializacao": -0.0006324110671936767
+      }
+    },
+    {
+      "atributo": "chama_max",
+      "grupo": "custo computacional",
+      "mdi": 0.003061061251046997,
+      "permutacao": -0.0006284717788477168,
+      "permutacao_desvio": 0.0019342127174106756,
+      "rank_mdi": 68,
+      "rank_permutacao": 76,
+      "por_categoria": {
+        "comissao": -0.005960705960705959,
+        "computacao": -0.00033333333333333327,
+        "controle": -0.0012631578947368415,
+        "dados": 0.0017543859649122805,
+        "desempenho": 0.0014035087719298245,
+        "excesso": 0.0,
+        "inicializacao": 0.0
+      }
+    },
+    {
+      "atributo": "chama_str",
+      "grupo": "custo computacional",
+      "mdi": 0.005419702737097174,
+      "permutacao": -0.0006404451172541448,
+      "permutacao_desvio": 0.0012808902345082895,
+      "rank_mdi": 52,
+      "rank_permutacao": 77,
+      "por_categoria": {
+        "comissao": -0.004908424908424905,
+        "computacao": -0.001093911248710011,
+        "controle": 0.0,
+        "dados": -0.0008234519104084326,
+        "desempenho": 0.0007352941176470585,
+        "excesso": 0.006666666666666665,
+        "inicializacao": -0.005059288537549413
+      }
+    },
+    {
+      "atributo": "num_if",
+      "grupo": "lacos e fluxo de execucao",
+      "mdi": 0.01666896166285536,
+      "permutacao": -0.0012630259545956713,
+      "permutacao_desvio": 0.0221302306625028,
+      "rank_mdi": 19,
+      "rank_permutacao": 78,
+      "por_categoria": {
+        "comissao": -0.015794254249362608,
+        "computacao": -0.003940027325839685,
+        "controle": 0.007882338955969315,
+        "dados": -0.006714706630173051,
+        "desempenho": -0.012250601995184043,
+        "excesso": 0.030047846889952146,
+        "inicializacao": -0.008071777327531808
+      }
+    },
+    {
+      "atributo": "cmp_in",
+      "grupo": "condicoes de controle",
+      "mdi": 0.006842668799579458,
+      "permutacao": -0.001388832449655848,
+      "permutacao_desvio": 0.005956505102802481,
+      "rank_mdi": 46,
+      "rank_permutacao": 79,
+      "por_categoria": {
+        "comissao": -0.001984681984681984,
+        "computacao": -0.010495726495726495,
+        "controle": 0.0011063353571093538,
+        "dados": 0.0038097219332917263,
+        "desempenho": 0.0035259717922256615,
+        "excesso": 0.002070175438596491,
+        "inicializacao": -0.0077536231884057895
+      }
+    },
+    {
+      "atributo": "aug_mult",
+      "grupo": "operacoes aritmeticas",
+      "mdi": 0.005883331364278765,
+      "permutacao": -0.002673851286365936,
+      "permutacao_desvio": 0.007845782152474504,
+      "rank_mdi": 51,
+      "rank_permutacao": 80,
+      "por_categoria": {
+        "comissao": -0.004153180153180157,
+        "computacao": -0.003272428332947921,
+        "controle": 0.0,
+        "dados": -0.011305503548066472,
+        "desempenho": 0.0007352941176470585,
+        "excesso": 0.0007368421052631579,
+        "inicializacao": -0.0014579831932773082
+      }
+    },
+    {
+      "atributo": "op_div",
+      "grupo": "operacoes aritmeticas",
+      "mdi": 0.005271260825431747,
+      "permutacao": -0.003082173709604814,
+      "permutacao_desvio": 0.010642074362500838,
+      "rank_mdi": 53,
+      "rank_permutacao": 81,
+      "por_categoria": {
+        "comissao": -0.02597220323536113,
+        "computacao": -0.006364102564102555,
+        "controle": 0.0,
+        "dados": -0.0003952569169960474,
+        "desempenho": 0.0007352941176470585,
+        "excesso": 0.0,
+        "inicializacao": 0.01042105263157896
+      }
+    },
+    {
+      "atributo": "cmp_lt",
+      "grupo": "condicoes de controle",
+      "mdi": 0.00611793130826603,
+      "permutacao": -0.0033422975202680298,
+      "permutacao_desvio": 0.015146320634255481,
+      "rank_mdi": 50,
+      "rank_permutacao": 82,
+      "por_categoria": {
+        "comissao": -0.016903096903096895,
+        "computacao": -0.0024084807073096195,
+        "controle": 0.00048021238867920063,
+        "dados": -0.004775225671712409,
+        "desempenho": 0.0,
+        "excesso": 0.005187058555479609,
+        "inicializacao": -0.0049765503039160275
+      }
+    },
+    {
+      "atributo": "atribuicoes_mortas",
+      "grupo": "codigo redundante",
+      "mdi": 0.012703563668019417,
+      "permutacao": -0.003392455303479665,
+      "permutacao_desvio": 0.005514937822326579,
+      "rank_mdi": 24,
+      "rank_permutacao": 83,
+      "por_categoria": {
+        "comissao": -0.006541458541458538,
+        "computacao": 0.004931095855580986,
+        "controle": 0.004180638762682104,
+        "dados": -0.010775589645693296,
+        "desempenho": -0.0008840729274165791,
+        "excesso": -0.012202502303188801,
+        "inicializacao": -0.0024552983248635396
+      }
+    },
+    {
+      "atributo": "aug_add",
+      "grupo": "operacoes aritmeticas",
+      "mdi": 0.01296137175303629,
+      "permutacao": -0.0035691254752635597,
+      "permutacao_desvio": 0.01084135352705768,
+      "rank_mdi": 22,
+      "rank_permutacao": 84,
+      "por_categoria": {
+        "comissao": -0.0070827448676418926,
+        "computacao": -0.028826067792604337,
+        "controle": -0.0008658008658008653,
+        "dados": 0.0029487405551478748,
+        "desempenho": -0.0009941520467836185,
+        "excesso": 0.010315789473684212,
+        "inicializacao": -0.000479642782846423
+      }
+    },
+    {
+      "atributo": "op_mult",
+      "grupo": "operacoes aritmeticas",
+      "mdi": 0.00934547291067538,
+      "permutacao": -0.0042052981550645295,
+      "permutacao_desvio": 0.00566615771390454,
+      "rank_mdi": 34,
+      "rank_permutacao": 85,
+      "por_categoria": {
+        "comissao": -0.015357566410197986,
+        "computacao": -0.015854071075123703,
+        "controle": 0.003137254901960782,
+        "dados": -0.0032022744608556962,
+        "desempenho": 0.0013200894392844866,
+        "excesso": 0.0005194805194805197,
+        "inicializacao": 0.0
+      }
+    },
+    {
+      "atributo": "len_com_offset",
+      "grupo": "acesso a dados",
+      "mdi": 0.005083970177301013,
+      "permutacao": -0.004719808371839966,
+      "permutacao_desvio": 0.012329209704509445,
+      "rank_mdi": 55,
+      "rank_permutacao": 86,
+      "por_categoria": {
+        "comissao": -0.01718681318681318,
+        "computacao": -0.005808462332301344,
+        "controle": -0.015634813609238164,
+        "dados": 0.010884404687608342,
+        "desempenho": 0.0033419332645338875,
+        "excesso": -0.007263157894736841,
+        "inicializacao": -0.0013717495319326
+      }
+    }
+  ],
+  "sem_efeito": [
+    "num_if",
+    "num_chamadas_recursivas",
+    "num_comparacoes_none",
+    "num_pass",
+    "cmp_lt",
+    "cmp_gt",
+    "cmp_in",
+    "cmp_notin",
+    "op_mult",
+    "op_div",
+    "op_floordiv",
+    "op_mod",
+    "op_pow",
+    "aug_add",
+    "aug_sub",
+    "aug_mult",
+    "aug_outros",
+    "len_com_offset",
+    "chama_enumerate",
+    "num_compreensoes",
+    "chama_min",
+    "chama_max",
+    "chama_set",
+    "chama_reversed",
+    "chama_str",
+    "atribuicoes_mortas",
+    "expr_sem_efeito",
+    "op_neutra"
+  ],
+  "constantes_no_treino": [
+    "chama_enumerate",
+    "chama_min",
+    "chama_set",
+    "chama_reversed"
+  ],
+  "pares_correlacionados": [
+    {
+      "a": "num_lacos_total",
+      "b": "profundidade_lacos",
+      "r": 0.9620896764078216
+    },
+    {
+      "a": "num_chamadas_recursivas",
+      "b": "num_defs_aninhadas",
+      "r": 0.9431030580583447
+    },
+    {
+      "a": "num_fatias",
+      "b": "fatias_em_lacos",
+      "r": 0.9280070242251754
+    },
+    {
+      "a": "num_subscript",
+      "b": "razao_subscript_por_linha",
+      "r": 0.9264342071442115
+    },
+    {
+      "a": "num_linhas",
+      "b": "num_caracteres",
+      "r": 0.91434173254291
+    },
+    {
+      "a": "num_atribuicoes_aumentadas",
+      "b": "aug_add",
+      "r": 0.9120095100472705
+    }
+  ],
+  "grupos": {
+    "tamanho do trecho": {
+      "permutacao": 0.08317370760215695,
+      "n_atributos": 2,
+      "f1_sem_grupo": 0.5151250029350779,
+      "queda_sem_grupo": 0.008963860401636436,
+      "f1_so_grupo": 0.24900065345113936
+    },
+    "lacos e fluxo de execucao": {
+      "permutacao": 0.05232066869047044,
+      "n_atributos": 13,
+      "f1_sem_grupo": 0.5011299181517245,
+      "queda_sem_grupo": 0.022958945184989865,
+      "f1_so_grupo": 0.30480377945058873
+    },
+    "condicoes de controle": {
+      "permutacao": 0.01846392464027919,
+      "n_atributos": 13,
+      "f1_sem_grupo": 0.528699444534989,
+      "queda_sem_grupo": -0.004610581198274621,
+      "f1_so_grupo": 0.16843172680068103
+    },
+    "inicializacao de variaveis": {
+      "permutacao": 0.12626055637875533,
+      "n_atributos": 9,
+      "f1_sem_grupo": 0.4840596708840721,
+      "queda_sem_grupo": 0.04002919245264225,
+      "f1_so_grupo": 0.3659339646212188
+    },
+    "operacoes aritmeticas": {
+      "permutacao": 0.022925752967829532,
+      "n_atributos": 13,
+      "f1_sem_grupo": 0.5366919727093811,
+      "queda_sem_grupo": -0.012603109372666732,
+      "f1_so_grupo": 0.14492933215629292
+    },
+    "acesso a dados": {
+      "permutacao": 0.04784955003496051,
+      "n_atributos": 11,
+      "f1_sem_grupo": 0.5217784779467183,
+      "queda_sem_grupo": 0.0023103853899960614,
+      "f1_so_grupo": 0.25603823167261786
+    },
+    "custo computacional": {
+      "permutacao": 0.09309916236143954,
+      "n_atributos": 16,
+      "f1_sem_grupo": 0.46261509548655755,
+      "queda_sem_grupo": 0.06147376785015679,
+      "f1_so_grupo": 0.24998002773201275
+    },
+    "codigo redundante": {
+      "permutacao": 0.013171856746090917,
+      "n_atributos": 6,
+      "f1_sem_grupo": 0.5279606171046002,
+      "queda_sem_grupo": -0.003871753767885844,
+      "f1_so_grupo": 0.15246518877434628
+    },
+    "literais e constantes": {
+      "permutacao": 0.019269781173579036,
+      "n_atributos": 3,
+      "f1_sem_grupo": 0.5242981125226187,
+      "queda_sem_grupo": -0.00020924918590436992,
+      "f1_so_grupo": 0.15304384919327996
+    }
+  },
+  "f1_cv_todos": 0.5240888633367143,
+  "curva_selecao": [
+    {
+      "k": 3,
+      "f1_media": 0.3451592848867382,
+      "f1_desvio": 0.034529801028309284
+    },
+    {
+      "k": 5,
+      "f1_media": 0.33793762216178236,
+      "f1_desvio": 0.042101836091353796
+    },
+    {
+      "k": 10,
+      "f1_media": 0.43874674201729696,
+      "f1_desvio": 0.05856820820795175
+    },
+    {
+      "k": 15,
+      "f1_media": 0.47384432022085615,
+      "f1_desvio": 0.062497739246684864
+    },
+    {
+      "k": 20,
+      "f1_media": 0.4972537992627282,
+      "f1_desvio": 0.05385951184471773
+    },
+    {
+      "k": 30,
+      "f1_media": 0.5182280854254522,
+      "f1_desvio": 0.059809165004118814
+    },
+    {
+      "k": 45,
+      "f1_media": 0.5241621953201413,
+      "f1_desvio": 0.05685695319442084
+    },
+    {
+      "k": 60,
+      "f1_media": 0.5437694099579563,
+      "f1_desvio": 0.054671272666230716
+    },
+    {
+      "k": 86,
+      "f1_media": 0.5240888633367143,
+      "f1_desvio": 0.05309985480053814
+    }
+  ],
+  "melhor_k": {
+    "k": 60,
+    "f1_media": 0.5437694099579563,
+    "f1_desvio": 0.054671272666230716
+  },
+  "tolerancia_selecao": 0.01,
+  "k_parcimonioso": 60,
+  "atributos_k_parcimonioso": [
+    "num_linhas",
+    "num_caracteres",
+    "num_for",
+    "num_while",
+    "num_lacos_total",
+    "num_elif_else",
+    "num_return",
+    "num_break",
+    "num_continue",
+    "num_atribuicoes",
+    "num_atribuicoes_aumentadas",
+    "num_subscript",
+    "num_chamadas_funcao",
+    "num_op_aritmeticos",
+    "num_op_relacionais",
+    "num_op_logicos",
+    "num_literais_numericos",
+    "num_literais_string",
+    "num_comparacoes_none",
+    "profundidade_maxima",
+    "uso_antes_definicao",
+    "razao_atribuicoes_por_linha",
+    "razao_subscript_por_linha",
+    "num_ifexp",
+    "profundidade_lacos",
+    "guardas_retorno_antecipado",
+    "while_sem_atualizacao",
+    "if_constante",
+    "cmp_le",
+    "cmp_ge",
+    "cmp_eq",
+    "cmp_ne",
+    "num_op_not",
+    "reinit_em_laco",
+    "atrib_none",
+    "atrib_str",
+    "atrib_colecao_vazia",
+    "atrib_numero_const",
+    "num_variaveis",
+    "op_add",
+    "op_sub",
+    "num_fatias",
+    "indice_constante",
+    "indice_offset",
+    "len_mais_constante",
+    "chama_len",
+    "chama_range",
+    "chama_zip",
+    "chamadas_em_lacos",
+    "custosas_em_lacos",
+    "fatias_em_lacos",
+    "pertence_mesma_colecao",
+    "num_defs_aninhadas",
+    "chama_sum",
+    "chama_sorted",
+    "chama_list",
+    "chama_min",
+    "operandos_identicos",
+    "lacos_vazios",
+    "lacos_var_nao_usada"
+  ],
+  "teste_f1_todos": 0.5955660096206314,
+  "teste_f1_k_parcimonioso": 0.6089000605129637
+}
