@@ -1,0 +1,25 @@
+{
+  "protocolo": "validacao cruzada 5 x 3 no treino; teste lido uma vez",
+  "n_atributos": 30,
+  "usa_ampliacao": true,
+  "algoritmos": {
+    "Random Forest": {
+      "f1_media": 0.5838545979603322,
+      "f1_desvio": 0.03686370559343747,
+      "teste_acuracia": 0.6309523809523809,
+      "teste_f1": 0.6195434899702582
+    },
+    "Regressão Logística": {
+      "f1_media": 0.5478378511039256,
+      "f1_desvio": 0.04021034473232966,
+      "teste_acuracia": 0.5238095238095238,
+      "teste_f1": 0.5268894602596174
+    },
+    "Árvore de Decisão": {
+      "f1_media": 0.537751636480752,
+      "f1_desvio": 0.030082376586388692,
+      "teste_acuracia": 0.5952380952380952,
+      "teste_f1": 0.5812095111998731
+    }
+  }
+}

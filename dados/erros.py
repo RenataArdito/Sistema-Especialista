@@ -1,6 +1,4 @@
-# ============================================================
-# VERSOES CORRETAS DE REFERENCIA (nao entram no dataset de treino)
-# ============================================================
+# Versões corretas de referência (não entram na base de treino)
 
 def calcular_media_correto(numeros):
     soma = 0
@@ -90,23 +88,21 @@ def contar_vogais_correto(s):
     return contador
 
 
-# ============================================================
-# CATEGORIA 1: INICIALIZACAO
-# Ocorre quando se tenta acessar uma variavel que nao foi
+# Categoria 1: inicialização
+# Ocorre quando se tenta acessar uma variável que não foi
 # inicializada (Tabela 2 do artigo).
-# ============================================================
 
 # --- calcular_media ---
 
 def calcular_media_inicializacao_v1(numeros):
-    # DEFEITO (inicializacao): omite "soma = 0" antes do laco
+    # omite "soma = 0" antes do laço
     for num in numeros:
         soma += num
     return soma / len(numeros) if numeros else 0
 
 
 def calcular_media_inicializacao_v2(numeros):
-    # DEFEITO (inicializacao): inicializa com tipo incompativel (None)
+    # inicializa com tipo incompatível (None)
     soma = None
     for num in numeros:
         soma += num
@@ -114,7 +110,7 @@ def calcular_media_inicializacao_v2(numeros):
 
 
 def calcular_media_inicializacao_v3(numeros):
-    # DEFEITO (inicializacao): inicializa com tipo incompativel (string)
+    # inicializa com tipo incompatível (string)
     soma = ''
     for num in numeros:
         soma += num
@@ -122,7 +118,7 @@ def calcular_media_inicializacao_v3(numeros):
 
 
 def calcular_media_inicializacao_v4(numeros):
-    # DEFEITO (inicializacao): reinicializa o acumulador a cada iteracao
+    # reinicializa o acumulador a cada iteração
     for num in numeros:
         soma = 0
         soma += num
@@ -130,7 +126,7 @@ def calcular_media_inicializacao_v4(numeros):
 
 
 def calcular_media_inicializacao_v5(numeros):
-    # DEFEITO (inicializacao): inicializa variavel com nome diferente da usada no laco
+    # inicializa variável com nome diferente da usada no laço
     total = 0
     for num in numeros:
         soma += num
@@ -138,7 +134,7 @@ def calcular_media_inicializacao_v5(numeros):
 
 
 def calcular_media_inicializacao_v6(numeros):
-    # DEFEITO (inicializacao): inicializa o acumulador depois de usa-lo
+    # inicializa o acumulador depois de usá-lo
     for num in numeros:
         soma += num
     soma = 0
@@ -148,7 +144,7 @@ def calcular_media_inicializacao_v6(numeros):
 # --- ordenar_lista ---
 
 def ordenar_lista_inicializacao_v1(lista):
-    # DEFEITO (inicializacao): omite "auxiliar = []" antes do laco
+    # omite "auxiliar = []" antes do laço
     for i in range(len(lista)):
         for j in range(i + 1, len(lista)):
             if lista[i] > lista[j]:
@@ -158,7 +154,7 @@ def ordenar_lista_inicializacao_v1(lista):
 
 
 def ordenar_lista_inicializacao_v2(lista):
-    # DEFEITO (inicializacao): contador de trocas inicializado com None
+    # contador de trocas inicializado com None
     trocas = None
     for i in range(len(lista)):
         for j in range(i + 1, len(lista)):
@@ -169,7 +165,7 @@ def ordenar_lista_inicializacao_v2(lista):
 
 
 def ordenar_lista_inicializacao_v3(lista):
-    # DEFEITO (inicializacao): contador de trocas inicializado como string
+    # contador de trocas inicializado como string
     trocas = ''
     for i in range(len(lista)):
         for j in range(i + 1, len(lista)):
@@ -180,7 +176,7 @@ def ordenar_lista_inicializacao_v3(lista):
 
 
 def ordenar_lista_inicializacao_v4(lista):
-    # DEFEITO (inicializacao): contador de trocas reinicializado a cada iteracao externa
+    # contador de trocas reinicializado a cada iteração externa
     for i in range(len(lista)):
         trocas = 0
         for j in range(i + 1, len(lista)):
@@ -191,7 +187,7 @@ def ordenar_lista_inicializacao_v4(lista):
 
 
 def ordenar_lista_inicializacao_v5(lista):
-    # DEFEITO (inicializacao): inicializa nome errado (n_trocas em vez de trocas)
+    # inicializa nome errado (n_trocas em vez de trocas)
     n_trocas = 0
     for i in range(len(lista)):
         for j in range(i + 1, len(lista)):
@@ -202,7 +198,7 @@ def ordenar_lista_inicializacao_v5(lista):
 
 
 def ordenar_lista_inicializacao_v6(lista):
-    # DEFEITO (inicializacao): contador inicializado apos o laco que o usa
+    # contador inicializado após o laço que o usa
     for i in range(len(lista)):
         for j in range(i + 1, len(lista)):
             if lista[i] > lista[j]:
@@ -215,7 +211,7 @@ def ordenar_lista_inicializacao_v6(lista):
 # --- busca_linear ---
 
 def busca_linear_inicializacao_v1(lista, alvo):
-    # DEFEITO (inicializacao): omite "i = 0" antes do laco while
+    # omite "i = 0" antes do laço while
     while i < len(lista):
         if lista[i] == alvo:
             return i
@@ -224,7 +220,7 @@ def busca_linear_inicializacao_v1(lista, alvo):
 
 
 def busca_linear_inicializacao_v2(lista, alvo):
-    # DEFEITO (inicializacao): indice inicializado com None
+    # índice inicializado com None
     i = None
     while i < len(lista):
         if lista[i] == alvo:
@@ -234,7 +230,7 @@ def busca_linear_inicializacao_v2(lista, alvo):
 
 
 def busca_linear_inicializacao_v3(lista, alvo):
-    # DEFEITO (inicializacao): contador de comparacoes inicializado como string
+    # contador de comparações inicializado como string
     comparacoes = ''
     for i in range(len(lista)):
         comparacoes += 1
@@ -244,7 +240,7 @@ def busca_linear_inicializacao_v3(lista, alvo):
 
 
 def busca_linear_inicializacao_v4(lista, alvo):
-    # DEFEITO (inicializacao): posicao encontrada reinicializada a cada iteracao
+    # posição encontrada reinicializada a cada iteração
     for i in range(len(lista)):
         posicao_encontrada = None
         if lista[i] == alvo:
@@ -253,7 +249,7 @@ def busca_linear_inicializacao_v4(lista, alvo):
 
 
 def busca_linear_inicializacao_v5(lista, alvo):
-    # DEFEITO (inicializacao): inicializa variavel com nome diferente da usada no laco
+    # inicializa variável com nome diferente da usada no laço
     indice = 0
     while i < len(lista):
         if lista[i] == alvo:
@@ -263,7 +259,7 @@ def busca_linear_inicializacao_v5(lista, alvo):
 
 
 def busca_linear_inicializacao_v6(lista, alvo):
-    # DEFEITO (inicializacao): indice inicializado apos o laco que o usa
+    # índice inicializado após o laço que o usa
     while i < len(lista):
         if lista[i] == alvo:
             return i
@@ -275,14 +271,14 @@ def busca_linear_inicializacao_v6(lista, alvo):
 # --- fatorial ---
 
 def fatorial_inicializacao_v1(n):
-    # DEFEITO (inicializacao): omite "resultado = 1" antes do laco
+    # omite "resultado = 1" antes do laço
     for i in range(1, n + 1):
         resultado *= i
     return resultado
 
 
 def fatorial_inicializacao_v2(n):
-    # DEFEITO (inicializacao): inicializa resultado com None
+    # inicializa resultado com None
     resultado = None
     for i in range(1, n + 1):
         resultado *= i
@@ -290,7 +286,7 @@ def fatorial_inicializacao_v2(n):
 
 
 def fatorial_inicializacao_v3(n):
-    # DEFEITO (inicializacao): inicializa resultado como string
+    # inicializa resultado como string
     resultado = ''
     for i in range(1, n + 1):
         resultado *= i
@@ -298,7 +294,7 @@ def fatorial_inicializacao_v3(n):
 
 
 def fatorial_inicializacao_v4(n):
-    # DEFEITO (inicializacao): resultado reinicializado a cada iteracao
+    # resultado reinicializado a cada iteração
     for i in range(1, n + 1):
         resultado = 1
         resultado *= i
@@ -306,7 +302,7 @@ def fatorial_inicializacao_v4(n):
 
 
 def fatorial_inicializacao_v5(n):
-    # DEFEITO (inicializacao): inicializa variavel com nome diferente da usada no laco
+    # inicializa variável com nome diferente da usada no laço
     valor = 1
     for i in range(1, n + 1):
         resultado *= i
@@ -314,7 +310,7 @@ def fatorial_inicializacao_v5(n):
 
 
 def fatorial_inicializacao_v6(n):
-    # DEFEITO (inicializacao): resultado inicializado depois do laco que o usa
+    # resultado inicializado depois do laço que o usa
     for i in range(1, n + 1):
         resultado *= i
     resultado = 1
@@ -324,14 +320,14 @@ def fatorial_inicializacao_v6(n):
 # --- reverter_string ---
 
 def reverter_string_inicializacao_v1(s):
-    # DEFEITO (inicializacao): omite "reversa = ''" antes do laco
+    # omite "reversa = ''" antes do laço
     for char in s:
         reversa = char + reversa
     return reversa
 
 
 def reverter_string_inicializacao_v2(s):
-    # DEFEITO (inicializacao): inicializa reversa com None
+    # inicializa reversa com None
     reversa = None
     for char in s:
         reversa = char + reversa
@@ -339,7 +335,7 @@ def reverter_string_inicializacao_v2(s):
 
 
 def reverter_string_inicializacao_v3(s):
-    # DEFEITO (inicializacao): inicializa reversa como lista em vez de string
+    # inicializa reversa como lista em vez de string
     reversa = []
     for char in s:
         reversa = char + reversa
@@ -347,7 +343,7 @@ def reverter_string_inicializacao_v3(s):
 
 
 def reverter_string_inicializacao_v4(s):
-    # DEFEITO (inicializacao): reversa reinicializada a cada iteracao
+    # reversa reinicializada a cada iteração
     for char in s:
         reversa = ''
         reversa = char + reversa
@@ -355,7 +351,7 @@ def reverter_string_inicializacao_v4(s):
 
 
 def reverter_string_inicializacao_v5(s):
-    # DEFEITO (inicializacao): inicializa variavel com nome diferente da usada no laco
+    # inicializa variável com nome diferente da usada no laço
     resultado = ''
     for char in s:
         reversa = char + reversa
@@ -363,7 +359,7 @@ def reverter_string_inicializacao_v5(s):
 
 
 def reverter_string_inicializacao_v6(s):
-    # DEFEITO (inicializacao): reversa inicializada depois do laco que a usa
+    # reversa inicializada depois do laço que a usa
     for char in s:
         reversa = char + reversa
     reversa = ''
@@ -373,7 +369,7 @@ def reverter_string_inicializacao_v6(s):
 # --- media_ponderada ---
 
 def media_ponderada_inicializacao_v1(valores, pesos):
-    # DEFEITO (inicializacao): omite inicializacao de soma_valores e soma_pesos
+    # omite inicialização de soma_valores e soma_pesos
     for v, p in zip(valores, pesos):
         soma_valores += v * p
         soma_pesos += p
@@ -381,7 +377,7 @@ def media_ponderada_inicializacao_v1(valores, pesos):
 
 
 def media_ponderada_inicializacao_v2(valores, pesos):
-    # DEFEITO (inicializacao): soma_valores inicializada com None
+    # soma_valores inicializada com None
     soma_valores = None
     soma_pesos = 0
     for v, p in zip(valores, pesos):
@@ -391,7 +387,7 @@ def media_ponderada_inicializacao_v2(valores, pesos):
 
 
 def media_ponderada_inicializacao_v3(valores, pesos):
-    # DEFEITO (inicializacao): soma_pesos inicializada como string
+    # soma_pesos inicializada como string
     soma_valores = 0
     soma_pesos = ''
     for v, p in zip(valores, pesos):
@@ -401,7 +397,7 @@ def media_ponderada_inicializacao_v3(valores, pesos):
 
 
 def media_ponderada_inicializacao_v4(valores, pesos):
-    # DEFEITO (inicializacao): acumuladores reinicializados a cada iteracao
+    # acumuladores reinicializados a cada iteração
     for v, p in zip(valores, pesos):
         soma_valores = 0
         soma_pesos = 0
@@ -411,7 +407,7 @@ def media_ponderada_inicializacao_v4(valores, pesos):
 
 
 def media_ponderada_inicializacao_v5(valores, pesos):
-    # DEFEITO (inicializacao): inicializa nome errado (soma_v em vez de soma_valores)
+    # inicializa nome errado (soma_v em vez de soma_valores)
     soma_v = 0
     soma_pesos = 0
     for v, p in zip(valores, pesos):
@@ -421,7 +417,7 @@ def media_ponderada_inicializacao_v5(valores, pesos):
 
 
 def media_ponderada_inicializacao_v6(valores, pesos):
-    # DEFEITO (inicializacao): soma_pesos inicializada apos o laco que a usa
+    # soma_pesos inicializada após o laço que a usa
     soma_valores = 0
     for v, p in zip(valores, pesos):
         soma_valores += v * p
@@ -433,7 +429,7 @@ def media_ponderada_inicializacao_v6(valores, pesos):
 # --- bubble_sort ---
 
 def bubble_sort_inicializacao_v1(lista):
-    # DEFEITO (inicializacao): omite "trocado = False" antes do laco interno
+    # omite "trocado = False" antes do laço interno
     n = len(lista)
     for i in range(n):
         for j in range(0, n - i - 1):
@@ -446,7 +442,7 @@ def bubble_sort_inicializacao_v1(lista):
 
 
 def bubble_sort_inicializacao_v2(lista):
-    # DEFEITO (inicializacao): "trocado" inicializado com None
+    # "trocado" inicializado com None
     n = len(lista)
     for i in range(n):
         trocado = None
@@ -459,7 +455,7 @@ def bubble_sort_inicializacao_v2(lista):
 
 
 def bubble_sort_inicializacao_v3(lista):
-    # DEFEITO (inicializacao): "n" inicializado como string em vez de len(lista)
+    # "n" inicializado como string em vez de len(lista)
     n = str(len(lista))
     for i in range(n):
         trocado = False
@@ -473,7 +469,7 @@ def bubble_sort_inicializacao_v3(lista):
 
 
 def bubble_sort_inicializacao_v4(lista):
-    # DEFEITO (inicializacao): "trocado" e reinicializado a cada comparacao interna
+    # "trocado" é reinicializado a cada comparação interna
     n = len(lista)
     for i in range(n):
         for j in range(0, n - i - 1):
@@ -487,7 +483,7 @@ def bubble_sort_inicializacao_v4(lista):
 
 
 def bubble_sort_inicializacao_v5(lista):
-    # DEFEITO (inicializacao): inicializa nome errado (houve_troca em vez de trocado)
+    # inicializa nome errado (houve_troca em vez de trocado)
     n = len(lista)
     for i in range(n):
         houve_troca = False
@@ -501,7 +497,7 @@ def bubble_sort_inicializacao_v5(lista):
 
 
 def bubble_sort_inicializacao_v6(lista):
-    # DEFEITO (inicializacao): "trocado" inicializado apos o laco que o usa
+    # "trocado" inicializado após o laço que o usa
     n = len(lista)
     for i in range(n):
         for j in range(0, n - i - 1):
@@ -517,7 +513,7 @@ def bubble_sort_inicializacao_v6(lista):
 # --- busca_binaria ---
 
 def busca_binaria_inicializacao_v1(lista, alvo):
-    # DEFEITO (inicializacao): omite "esquerda = 0" e "direita = len(lista) - 1"
+    # omite "esquerda = 0" e "direita = len(lista) - 1"
     while esquerda <= direita:
         meio = (esquerda + direita) // 2
         if lista[meio] == alvo:
@@ -530,7 +526,7 @@ def busca_binaria_inicializacao_v1(lista, alvo):
 
 
 def busca_binaria_inicializacao_v2(lista, alvo):
-    # DEFEITO (inicializacao): "esquerda" inicializada com None
+    # "esquerda" inicializada com None
     esquerda = None
     direita = len(lista) - 1
     while esquerda <= direita:
@@ -545,7 +541,7 @@ def busca_binaria_inicializacao_v2(lista, alvo):
 
 
 def busca_binaria_inicializacao_v3(lista, alvo):
-    # DEFEITO (inicializacao): "direita" inicializada como string
+    # "direita" inicializada como string
     esquerda = 0
     direita = str(len(lista) - 1)
     while esquerda <= direita:
@@ -560,7 +556,7 @@ def busca_binaria_inicializacao_v3(lista, alvo):
 
 
 def busca_binaria_inicializacao_v4(lista, alvo):
-    # DEFEITO (inicializacao): "direita" reinicializada a cada iteracao do laco
+    # "direita" reinicializada a cada iteração do laço
     esquerda = 0
     while esquerda <= direita:
         direita = len(lista) - 1
@@ -575,7 +571,7 @@ def busca_binaria_inicializacao_v4(lista, alvo):
 
 
 def busca_binaria_inicializacao_v5(lista, alvo):
-    # DEFEITO (inicializacao): inicializa nome errado (ultimo em vez de direita)
+    # inicializa nome errado (último em vez de direita)
     esquerda = 0
     ultimo = len(lista) - 1
     while esquerda <= direita:
@@ -590,7 +586,7 @@ def busca_binaria_inicializacao_v5(lista, alvo):
 
 
 def busca_binaria_inicializacao_v6(lista, alvo):
-    # DEFEITO (inicializacao): "esquerda" inicializada apos o laco que a usa
+    # "esquerda" inicializada após o laço que a usa
     direita = len(lista) - 1
     while esquerda <= direita:
         meio = (esquerda + direita) // 2
@@ -607,14 +603,14 @@ def busca_binaria_inicializacao_v6(lista, alvo):
 # --- fibonacci ---
 
 def fibonacci_inicializacao_v1(n):
-    # DEFEITO (inicializacao): omite "a, b = 0, 1" antes do laco
+    # omite "a, b = 0, 1" antes do laço
     for _ in range(n):
         a, b = b, a + b
     return a
 
 
 def fibonacci_inicializacao_v2(n):
-    # DEFEITO (inicializacao): "a" e "b" inicializados com None
+    # "a" e "b" inicializados com None
     a, b = None, None
     for _ in range(n):
         a, b = b, a + b
@@ -622,7 +618,7 @@ def fibonacci_inicializacao_v2(n):
 
 
 def fibonacci_inicializacao_v3(n):
-    # DEFEITO (inicializacao): "a" e "b" inicializados como strings
+    # "a" e "b" inicializados como strings
     a, b = '', ''
     for _ in range(n):
         a, b = b, a + b
@@ -630,7 +626,7 @@ def fibonacci_inicializacao_v3(n):
 
 
 def fibonacci_inicializacao_v4(n):
-    # DEFEITO (inicializacao): "a" e "b" reinicializados a cada iteracao
+    # "a" e "b" reinicializados a cada iteração
     for _ in range(n):
         a, b = 0, 1
         a, b = b, a + b
@@ -638,7 +634,7 @@ def fibonacci_inicializacao_v4(n):
 
 
 def fibonacci_inicializacao_v5(n):
-    # DEFEITO (inicializacao): inicializa nomes errados (x, y em vez de a, b)
+    # inicializa nomes errados (x, y em vez de a, b)
     x, y = 0, 1
     for _ in range(n):
         a, b = b, a + b
@@ -646,7 +642,7 @@ def fibonacci_inicializacao_v5(n):
 
 
 def fibonacci_inicializacao_v6(n):
-    # DEFEITO (inicializacao): "a" e "b" inicializados apos o laco que os usa
+    # "a" e "b" inicializados após o laço que os usa
     for _ in range(n):
         a, b = b, a + b
     a, b = 0, 1
@@ -656,7 +652,7 @@ def fibonacci_inicializacao_v6(n):
 # --- contar_vogais ---
 
 def contar_vogais_inicializacao_v1(s):
-    # DEFEITO (inicializacao): omite "contador = 0" antes do laco
+    # omite "contador = 0" antes do laço
     vogais = 'aeiouAEIOU'
     for char in s:
         if char in vogais:
@@ -665,7 +661,7 @@ def contar_vogais_inicializacao_v1(s):
 
 
 def contar_vogais_inicializacao_v2(s):
-    # DEFEITO (inicializacao): contador inicializado com None
+    # contador inicializado com None
     vogais = 'aeiouAEIOU'
     contador = None
     for char in s:
@@ -675,7 +671,7 @@ def contar_vogais_inicializacao_v2(s):
 
 
 def contar_vogais_inicializacao_v3(s):
-    # DEFEITO (inicializacao): contador inicializado como string
+    # contador inicializado como string
     vogais = 'aeiouAEIOU'
     contador = ''
     for char in s:
@@ -685,7 +681,7 @@ def contar_vogais_inicializacao_v3(s):
 
 
 def contar_vogais_inicializacao_v4(s):
-    # DEFEITO (inicializacao): contador reinicializado a cada iteracao
+    # contador reinicializado a cada iteração
     vogais = 'aeiouAEIOU'
     for char in s:
         contador = 0
@@ -695,7 +691,7 @@ def contar_vogais_inicializacao_v4(s):
 
 
 def contar_vogais_inicializacao_v5(s):
-    # DEFEITO (inicializacao): inicializa nome errado (total em vez de contador)
+    # inicializa nome errado (total em vez de contador)
     vogais = 'aeiouAEIOU'
     total = 0
     for char in s:
@@ -705,7 +701,7 @@ def contar_vogais_inicializacao_v5(s):
 
 
 def contar_vogais_inicializacao_v6(s):
-    # DEFEITO (inicializacao): contador inicializado apos o laco que o usa
+    # contador inicializado após o laço que o usa
     vogais = 'aeiouAEIOU'
     for char in s:
         if char in vogais:
@@ -714,18 +710,16 @@ def contar_vogais_inicializacao_v6(s):
     return contador
 
 
-# ============================================================
-# CATEGORIA 2: COMPUTACAO
-# Similar a comissao; ocorre quando um valor e definido
-# erroneamente para uma variavel (Tabela 2 do artigo).
-# Inicializacao e estrutura de controle permanecem corretas;
-# apenas o OPERADOR que produz o valor esta trocado.
-# ============================================================
+# Categoria 2: computação
+# Similar a comissão; ocorre quando um valor é definido
+# erroneamente para uma variável (Tabela 2 do artigo).
+# Inicialização e estrutura de controle permanecem corretas;
+# apenas o OPERADOR que produz o valor está trocado.
 
 # --- calcular_media ---
 
 def calcular_media_computacao_v1(numeros):
-    # DEFEITO (computacao): "+=" trocado por "-=" na acumulacao
+    # "+=" trocado por "-=" na acumulação
     soma = 0
     for num in numeros:
         soma -= num
@@ -733,7 +727,7 @@ def calcular_media_computacao_v1(numeros):
 
 
 def calcular_media_computacao_v2(numeros):
-    # DEFEITO (computacao): divisao real trocada por divisao inteira
+    # divisão real trocada por divisão inteira
     soma = 0
     for num in numeros:
         soma += num
@@ -741,7 +735,7 @@ def calcular_media_computacao_v2(numeros):
 
 
 def calcular_media_computacao_v3(numeros):
-    # DEFEITO (computacao): valor acumulado multiplicado indevidamente
+    # valor acumulado multiplicado indevidamente
     soma = 0
     for num in numeros:
         soma += num * 2
@@ -749,7 +743,7 @@ def calcular_media_computacao_v3(numeros):
 
 
 def calcular_media_computacao_v4(numeros):
-    # DEFEITO (computacao): denominador calculado com termo extra
+    # denominador calculado com termo extra
     soma = 0
     for num in numeros:
         soma += num
@@ -757,7 +751,7 @@ def calcular_media_computacao_v4(numeros):
 
 
 def calcular_media_computacao_v5(numeros):
-    # DEFEITO (computacao): acumulador sobrescrito em vez de somado
+    # acumulador sobrescrito em vez de somado
     soma = 0
     for num in numeros:
         soma = num
@@ -765,7 +759,7 @@ def calcular_media_computacao_v5(numeros):
 
 
 def calcular_media_computacao_v6(numeros):
-    # DEFEITO (computacao): acumula o quadrado do valor em vez do valor
+    # acumula o quadrado do valor em vez do valor
     soma = 0
     for num in numeros:
         soma += num ** 2
@@ -775,7 +769,7 @@ def calcular_media_computacao_v6(numeros):
 # --- ordenar_lista ---
 
 def ordenar_lista_computacao_v1(lista):
-    # DEFEITO (computacao): comparador invertido (> trocado por <)
+    # comparador invertido (> trocado por <)
     for i in range(len(lista)):
         for j in range(i + 1, len(lista)):
             if lista[i] < lista[j]:
@@ -784,7 +778,7 @@ def ordenar_lista_computacao_v1(lista):
 
 
 def ordenar_lista_computacao_v2(lista):
-    # DEFEITO (computacao): comparador trocado por "!="
+    # comparador trocado por "!="
     for i in range(len(lista)):
         for j in range(i + 1, len(lista)):
             if lista[i] != lista[j]:
@@ -793,7 +787,7 @@ def ordenar_lista_computacao_v2(lista):
 
 
 def ordenar_lista_computacao_v3(lista):
-    # DEFEITO (computacao): troca parcial, so atualiza uma posicao
+    # troca parcial, só atualiza uma posição
     for i in range(len(lista)):
         for j in range(i + 1, len(lista)):
             if lista[i] > lista[j]:
@@ -802,7 +796,7 @@ def ordenar_lista_computacao_v3(lista):
 
 
 def ordenar_lista_computacao_v4(lista):
-    # DEFEITO (computacao): comparador trocado por ">="
+    # comparador trocado por ">="
     for i in range(len(lista)):
         for j in range(i + 1, len(lista)):
             if lista[i] >= lista[j]:
@@ -811,7 +805,7 @@ def ordenar_lista_computacao_v4(lista):
 
 
 def ordenar_lista_computacao_v5(lista):
-    # DEFEITO (computacao): compara com elemento adjacente errado (j-1 em vez de j)
+    # compara com elemento adjacente errado (j-1 em vez de j)
     for i in range(len(lista)):
         for j in range(i + 1, len(lista)):
             if lista[i] > lista[j - 1]:
@@ -820,7 +814,7 @@ def ordenar_lista_computacao_v5(lista):
 
 
 def ordenar_lista_computacao_v6(lista):
-    # DEFEITO (computacao): indices da troca calculados errados (troca com i+1 em vez de j)
+    # índices da troca calculados errados (troca com i+1 em vez de j)
     for i in range(len(lista)):
         for j in range(i + 1, len(lista)):
             if lista[i] > lista[j]:
@@ -831,7 +825,7 @@ def ordenar_lista_computacao_v6(lista):
 # --- busca_linear ---
 
 def busca_linear_computacao_v1(lista, alvo):
-    # DEFEITO (computacao): "==" trocado por "!=" na comparacao
+    # "==" trocado por "!=" na comparação
     for i in range(len(lista)):
         if lista[i] != alvo:
             continue
@@ -840,7 +834,7 @@ def busca_linear_computacao_v1(lista, alvo):
 
 
 def busca_linear_computacao_v2(lista, alvo):
-    # DEFEITO (computacao): compara com o indice em vez do valor
+    # compara com o índice em vez do valor
     for i in range(len(lista)):
         if i == alvo:
             return i
@@ -848,7 +842,7 @@ def busca_linear_computacao_v2(lista, alvo):
 
 
 def busca_linear_computacao_v3(lista, alvo):
-    # DEFEITO (computacao): retorna o valor em vez do indice
+    # retorna o valor em vez do índice
     for i in range(len(lista)):
         if lista[i] == alvo:
             return lista[i]
@@ -856,7 +850,7 @@ def busca_linear_computacao_v3(lista, alvo):
 
 
 def busca_linear_computacao_v4(lista, alvo):
-    # DEFEITO (computacao): comparacao usa "in" sobre a lista inteira, nao o elemento
+    # comparação usa "in" sobre a lista inteira, não o elemento
     for i in range(len(lista)):
         if alvo in lista:
             return i
@@ -864,7 +858,7 @@ def busca_linear_computacao_v4(lista, alvo):
 
 
 def busca_linear_computacao_v5(lista, alvo):
-    # DEFEITO (computacao): comparacao trocada por "maior que"
+    # comparação trocada por "maior que"
     for i in range(len(lista)):
         if lista[i] > alvo:
             return i
@@ -872,7 +866,7 @@ def busca_linear_computacao_v5(lista, alvo):
 
 
 def busca_linear_computacao_v6(lista, alvo):
-    # DEFEITO (computacao): retorna i - 1 em vez de i (deslocamento no valor calculado)
+    # retorna i - 1 em vez de i (deslocamento no valor calculado)
     for i in range(len(lista)):
         if lista[i] == alvo:
             return i - 1
@@ -882,7 +876,7 @@ def busca_linear_computacao_v6(lista, alvo):
 # --- fatorial ---
 
 def fatorial_computacao_v1(n):
-    # DEFEITO (computacao): "*=" trocado por "+="
+    # "*=" trocado por "+="
     resultado = 1
     for i in range(1, n + 1):
         resultado += i
@@ -890,7 +884,7 @@ def fatorial_computacao_v1(n):
 
 
 def fatorial_computacao_v2(n):
-    # DEFEITO (computacao): multiplica por i * 2 em vez de i
+    # multiplica por i * 2 em vez de i
     resultado = 1
     for i in range(1, n + 1):
         resultado *= i * 2
@@ -898,7 +892,7 @@ def fatorial_computacao_v2(n):
 
 
 def fatorial_computacao_v3(n):
-    # DEFEITO (computacao): resultado sobrescrito em vez de multiplicado
+    # resultado sobrescrito em vez de multiplicado
     resultado = 1
     for i in range(1, n + 1):
         resultado = i
@@ -906,7 +900,7 @@ def fatorial_computacao_v3(n):
 
 
 def fatorial_computacao_v4(n):
-    # DEFEITO (computacao): "*=" trocado por "**="
+    # "*=" trocado por "**="
     resultado = 1
     for i in range(1, n + 1):
         resultado **= i
@@ -914,7 +908,7 @@ def fatorial_computacao_v4(n):
 
 
 def fatorial_computacao_v5(n):
-    # DEFEITO (computacao): multiplica por (i - 1) em vez de i
+    # multiplica por (i - 1) em vez de i
     resultado = 1
     for i in range(1, n + 1):
         resultado *= (i - 1)
@@ -922,7 +916,7 @@ def fatorial_computacao_v5(n):
 
 
 def fatorial_computacao_v6(n):
-    # DEFEITO (computacao): "*=" trocado por "//="
+    # "*=" trocado por "//="
     resultado = 1
     for i in range(1, n + 1):
         resultado //= i
@@ -932,7 +926,7 @@ def fatorial_computacao_v6(n):
 # --- reverter_string ---
 
 def reverter_string_computacao_v1(s):
-    # DEFEITO (computacao): concatenacao na ordem errada (nao inverte)
+    # concatenação na ordem errada (não inverte)
     reversa = ''
     for char in s:
         reversa += char
@@ -940,7 +934,7 @@ def reverter_string_computacao_v1(s):
 
 
 def reverter_string_computacao_v2(s):
-    # DEFEITO (computacao): reversa sobrescrita em vez de concatenada
+    # reversa sobrescrita em vez de concatenada
     reversa = ''
     for char in s:
         reversa = char
@@ -948,7 +942,7 @@ def reverter_string_computacao_v2(s):
 
 
 def reverter_string_computacao_v3(s):
-    # DEFEITO (computacao): concatena o caractere em maiusculo indevidamente
+    # concatena o caractere em maiúsculo indevidamente
     reversa = ''
     for char in s:
         reversa = char.upper() + reversa
@@ -956,7 +950,7 @@ def reverter_string_computacao_v3(s):
 
 
 def reverter_string_computacao_v4(s):
-    # DEFEITO (computacao): concatena caractere duas vezes
+    # concatena caractere duas vezes
     reversa = ''
     for char in s:
         reversa = char + char + reversa
@@ -964,7 +958,7 @@ def reverter_string_computacao_v4(s):
 
 
 def reverter_string_computacao_v5(s):
-    # DEFEITO (computacao): usa espaco como separador na concatenacao
+    # usa espaço como separador na concatenação
     reversa = ''
     for char in s:
         reversa = char + ' ' + reversa
@@ -972,7 +966,7 @@ def reverter_string_computacao_v5(s):
 
 
 def reverter_string_computacao_v6(s):
-    # DEFEITO (computacao): concatenacao alterna a ordem de forma incorreta
+    # concatenação alterna a ordem de forma incorreta
     reversa = ''
     for char in s:
         reversa = reversa + char
@@ -982,7 +976,7 @@ def reverter_string_computacao_v6(s):
 # --- media_ponderada ---
 
 def media_ponderada_computacao_v1(valores, pesos):
-    # DEFEITO (computacao): "*" trocado por "+" no produto valor-peso
+    # "*" trocado por "+" no produto valor-peso
     soma_valores = 0
     soma_pesos = 0
     for v, p in zip(valores, pesos):
@@ -992,7 +986,7 @@ def media_ponderada_computacao_v1(valores, pesos):
 
 
 def media_ponderada_computacao_v2(valores, pesos):
-    # DEFEITO (computacao): soma_pesos acumula o valor em vez do peso
+    # soma_pesos acumula o valor em vez do peso
     soma_valores = 0
     soma_pesos = 0
     for v, p in zip(valores, pesos):
@@ -1002,7 +996,7 @@ def media_ponderada_computacao_v2(valores, pesos):
 
 
 def media_ponderada_computacao_v3(valores, pesos):
-    # DEFEITO (computacao): divisao real trocada por divisao inteira
+    # divisão real trocada por divisão inteira
     soma_valores = 0
     soma_pesos = 0
     for v, p in zip(valores, pesos):
@@ -1012,7 +1006,7 @@ def media_ponderada_computacao_v3(valores, pesos):
 
 
 def media_ponderada_computacao_v4(valores, pesos):
-    # DEFEITO (computacao): peso elevado ao quadrado no produto
+    # peso elevado ao quadrado no produto
     soma_valores = 0
     soma_pesos = 0
     for v, p in zip(valores, pesos):
@@ -1022,7 +1016,7 @@ def media_ponderada_computacao_v4(valores, pesos):
 
 
 def media_ponderada_computacao_v5(valores, pesos):
-    # DEFEITO (computacao): soma_valores sobrescrita em vez de acumulada
+    # soma_valores sobrescrita em vez de acumulada
     soma_valores = 0
     soma_pesos = 0
     for v, p in zip(valores, pesos):
@@ -1032,7 +1026,7 @@ def media_ponderada_computacao_v5(valores, pesos):
 
 
 def media_ponderada_computacao_v6(valores, pesos):
-    # DEFEITO (computacao): denominador soma "soma_valores" em vez de "soma_pesos"
+    # denominador soma "soma_valores" em vez de "soma_pesos"
     soma_valores = 0
     soma_pesos = 0
     for v, p in zip(valores, pesos):
@@ -1044,7 +1038,7 @@ def media_ponderada_computacao_v6(valores, pesos):
 # --- bubble_sort ---
 
 def bubble_sort_computacao_v1(lista):
-    # DEFEITO (computacao): comparador invertido (> trocado por <)
+    # comparador invertido (> trocado por <)
     n = len(lista)
     for i in range(n):
         trocado = False
@@ -1058,7 +1052,7 @@ def bubble_sort_computacao_v1(lista):
 
 
 def bubble_sort_computacao_v2(lista):
-    # DEFEITO (computacao): compara com "j+2" em vez de "j+1"
+    # compara com "j+2" em vez de "j+1"
     n = len(lista)
     for i in range(n):
         trocado = False
@@ -1072,7 +1066,7 @@ def bubble_sort_computacao_v2(lista):
 
 
 def bubble_sort_computacao_v3(lista):
-    # DEFEITO (computacao): comparador trocado por ">="
+    # comparador trocado por ">="
     n = len(lista)
     for i in range(n):
         trocado = False
@@ -1086,7 +1080,7 @@ def bubble_sort_computacao_v3(lista):
 
 
 def bubble_sort_computacao_v4(lista):
-    # DEFEITO (computacao): troca so copia um valor, nao efetua swap completo
+    # troca só copia um valor, não efetua swap completo
     n = len(lista)
     for i in range(n):
         trocado = False
@@ -1100,7 +1094,7 @@ def bubble_sort_computacao_v4(lista):
 
 
 def bubble_sort_computacao_v5(lista):
-    # DEFEITO (computacao): limite do laco interno calculado com operador errado
+    # limite do laço interno calculado com operador errado
     n = len(lista)
     for i in range(n):
         trocado = False
@@ -1114,7 +1108,7 @@ def bubble_sort_computacao_v5(lista):
 
 
 def bubble_sort_computacao_v6(lista):
-    # DEFEITO (computacao): comparacao usa lista[j] duas vezes em vez de lista[j+1]
+    # comparação usa lista[j] duas vezes em vez de lista[j+1]
     n = len(lista)
     for i in range(n):
         trocado = False
@@ -1130,7 +1124,7 @@ def bubble_sort_computacao_v6(lista):
 # --- busca_binaria ---
 
 def busca_binaria_computacao_v1(lista, alvo):
-    # DEFEITO (computacao): calculo do meio sem parenteses (precedencia errada)
+    # cálculo do meio sem parênteses (precedência errada)
     esquerda = 0
     direita = len(lista) - 1
     while esquerda <= direita:
@@ -1145,7 +1139,7 @@ def busca_binaria_computacao_v1(lista, alvo):
 
 
 def busca_binaria_computacao_v2(lista, alvo):
-    # DEFEITO (computacao): atualizacoes de esquerda/direita trocadas entre si
+    # atualizações de esquerda/direita trocadas entre si
     esquerda = 0
     direita = len(lista) - 1
     while esquerda <= direita:
@@ -1160,7 +1154,7 @@ def busca_binaria_computacao_v2(lista, alvo):
 
 
 def busca_binaria_computacao_v3(lista, alvo):
-    # DEFEITO (computacao): comparacao de direcao invertida (< trocado por >)
+    # comparação de direção invertida (< trocado por >)
     esquerda = 0
     direita = len(lista) - 1
     while esquerda <= direita:
@@ -1175,7 +1169,7 @@ def busca_binaria_computacao_v3(lista, alvo):
 
 
 def busca_binaria_computacao_v4(lista, alvo):
-    # DEFEITO (computacao): retorna "esquerda" em vez de "meio" ao encontrar
+    # retorna "esquerda" em vez de "meio" ao encontrar
     esquerda = 0
     direita = len(lista) - 1
     while esquerda <= direita:
@@ -1190,7 +1184,7 @@ def busca_binaria_computacao_v4(lista, alvo):
 
 
 def busca_binaria_computacao_v5(lista, alvo):
-    # DEFEITO (computacao): atualizacao de "esquerda" nao soma 1 ao meio
+    # atualização de "esquerda" não soma 1 ao meio
     esquerda = 0
     direita = len(lista) - 1
     while esquerda <= direita:
@@ -1205,7 +1199,7 @@ def busca_binaria_computacao_v5(lista, alvo):
 
 
 def busca_binaria_computacao_v6(lista, alvo):
-    # DEFEITO (computacao): calculo do meio usa media aritmetica com peso errado
+    # cálculo do meio usa média aritmética com peso errado
     esquerda = 0
     direita = len(lista) - 1
     while esquerda <= direita:
@@ -1222,7 +1216,7 @@ def busca_binaria_computacao_v6(lista, alvo):
 # --- fibonacci ---
 
 def fibonacci_computacao_v1(n):
-    # DEFEITO (computacao): soma trocada por multiplicacao
+    # soma trocada por multiplicação
     a, b = 0, 1
     for _ in range(n):
         a, b = b, a * b
@@ -1230,7 +1224,7 @@ def fibonacci_computacao_v1(n):
 
 
 def fibonacci_computacao_v2(n):
-    # DEFEITO (computacao): "a" e "b" nao sao trocados, so "b" e atualizado
+    # "a" e "b" não são trocados, só "b" é atualizado
     a, b = 0, 1
     for _ in range(n):
         b = a + b
@@ -1238,7 +1232,7 @@ def fibonacci_computacao_v2(n):
 
 
 def fibonacci_computacao_v3(n):
-    # DEFEITO (computacao): soma usa apenas "b" duas vezes
+    # soma usa apenas "b" duas vezes
     a, b = 0, 1
     for _ in range(n):
         a, b = b, b + b
@@ -1246,7 +1240,7 @@ def fibonacci_computacao_v3(n):
 
 
 def fibonacci_computacao_v4(n):
-    # DEFEITO (computacao): subtracao no lugar da soma
+    # subtração no lugar da soma
     a, b = 0, 1
     for _ in range(n):
         a, b = b, a - b
@@ -1254,7 +1248,7 @@ def fibonacci_computacao_v4(n):
 
 
 def fibonacci_computacao_v5(n):
-    # DEFEITO (computacao): retorna "b" em vez de "a"
+    # retorna "b" em vez de "a"
     a, b = 0, 1
     for _ in range(n):
         a, b = b, a + b
@@ -1262,7 +1256,7 @@ def fibonacci_computacao_v5(n):
 
 
 def fibonacci_computacao_v6(n):
-    # DEFEITO (computacao): termo seguinte soma o dobro de "a"
+    # termo seguinte soma o dobro de "a"
     a, b = 0, 1
     for _ in range(n):
         a, b = b, (a * 2) + b
@@ -1272,7 +1266,7 @@ def fibonacci_computacao_v6(n):
 # --- contar_vogais ---
 
 def contar_vogais_computacao_v1(s):
-    # DEFEITO (computacao): "+=" trocado por "-="
+    # "+=" trocado por "-="
     vogais = 'aeiouAEIOU'
     contador = 0
     for char in s:
@@ -1282,7 +1276,7 @@ def contar_vogais_computacao_v1(s):
 
 
 def contar_vogais_computacao_v2(s):
-    # DEFEITO (computacao): incrementa em 2 em vez de 1
+    # incrementa em 2 em vez de 1
     vogais = 'aeiouAEIOU'
     contador = 0
     for char in s:
@@ -1292,7 +1286,7 @@ def contar_vogais_computacao_v2(s):
 
 
 def contar_vogais_computacao_v3(s):
-    # DEFEITO (computacao): contador sobrescrito em vez de incrementado
+    # contador sobrescrito em vez de incrementado
     vogais = 'aeiouAEIOU'
     contador = 0
     for char in s:
@@ -1302,7 +1296,7 @@ def contar_vogais_computacao_v3(s):
 
 
 def contar_vogais_computacao_v4(s):
-    # DEFEITO (computacao): compara com string vazia de vogais (comparacao sempre falsa via fatia errada)
+    # compara com string vazia de vogais (comparação sempre falsa via fatia errada)
     vogais = 'aeiouAEIOU'
     contador = 0
     for char in s:
@@ -1312,7 +1306,7 @@ def contar_vogais_computacao_v4(s):
 
 
 def contar_vogais_computacao_v5(s):
-    # DEFEITO (computacao): condicao usa "not in" em vez de "in"
+    # condição usa "not in" em vez de "in"
     vogais = 'aeiouAEIOU'
     contador = 0
     for char in s:
@@ -1322,7 +1316,7 @@ def contar_vogais_computacao_v5(s):
 
 
 def contar_vogais_computacao_v6(s):
-    # DEFEITO (computacao): incrementa contador para toda letra, nao so vogal (usa .isalpha)
+    # incrementa contador para toda letra, não só vogal (usa .isalpha)
     vogais = 'aeiouAEIOU'
     contador = 0
     for char in s:
@@ -1331,18 +1325,16 @@ def contar_vogais_computacao_v6(s):
     return contador
 
 
-# ============================================================
-# CATEGORIA 3: DESEMPENHO
-# Algumas rotinas executam comandos ou lacos (loops)
-# desnecessarios (Tabela 2 do artigo). O resultado final
-# costuma permanecer correto; o defeito esta no CUSTO
-# computacional desnecessario introduzido.
-# ============================================================
+# Categoria 3: desempenho
+# Algumas rotinas executam comandos ou laços (loops)
+# desnecessários (Tabela 2 do artigo). O resultado final
+# costuma permanecer correto; o defeito está no CUSTO
+# computacional desnecessário introduzido.
 
 # --- calcular_media ---
 
 def calcular_media_desempenho_v1(numeros):
-    # DEFEITO (desempenho): recalcula a soma parcial a cada iteracao (O(n^2))
+    # recalcula a soma parcial a cada iteração (O(n^2))
     soma = 0
     for num in numeros:
         soma = sum(numeros[:numeros.index(num) + 1])
@@ -1350,7 +1342,7 @@ def calcular_media_desempenho_v1(numeros):
 
 
 def calcular_media_desempenho_v2(numeros):
-    # DEFEITO (desempenho): laco aninhado desnecessario
+    # laço aninhado desnecessário
     soma = 0
     for num in numeros:
         for _ in numeros:
@@ -1360,7 +1352,7 @@ def calcular_media_desempenho_v2(numeros):
 
 
 def calcular_media_desempenho_v3(numeros):
-    # DEFEITO (desempenho): recalcula sum(numeros) inteiro a cada iteracao
+    # recalcula sum(numeros) inteiro a cada iteração
     soma = 0
     for num in numeros:
         soma = sum(numeros)
@@ -1368,7 +1360,7 @@ def calcular_media_desempenho_v3(numeros):
 
 
 def calcular_media_desempenho_v4(numeros):
-    # DEFEITO (desempenho): verifica pertencimento na lista inteira a cada iteracao
+    # verifica pertencimento na lista inteira a cada iteração
     soma = 0
     for num in numeros:
         if num in numeros:
@@ -1377,7 +1369,7 @@ def calcular_media_desempenho_v4(numeros):
 
 
 def calcular_media_desempenho_v5(numeros):
-    # DEFEITO (desempenho): cria copia da lista a cada iteracao sem necessidade
+    # cria cópia da lista a cada iteração sem necessidade
     soma = 0
     for num in numeros:
         copia = list(numeros)
@@ -1386,7 +1378,7 @@ def calcular_media_desempenho_v5(numeros):
 
 
 def calcular_media_desempenho_v6(numeros):
-    # DEFEITO (desempenho): ordena a lista a cada iteracao antes de somar
+    # ordena a lista a cada iteração antes de somar
     soma = 0
     for num in numeros:
         numeros_ordenados = sorted(numeros)
@@ -1397,7 +1389,7 @@ def calcular_media_desempenho_v6(numeros):
 # --- ordenar_lista ---
 
 def ordenar_lista_desempenho_v1(lista):
-    # DEFEITO (desempenho): laco interno percorre a lista inteira, nao apenas i+1 em diante
+    # laço interno percorre a lista inteira, não apenas i+1 em diante
     for i in range(len(lista)):
         for j in range(len(lista)):
             if lista[i] > lista[j]:
@@ -1406,7 +1398,7 @@ def ordenar_lista_desempenho_v1(lista):
 
 
 def ordenar_lista_desempenho_v2(lista):
-    # DEFEITO (desempenho): recalcula len(lista) a cada iteracao do laco interno
+    # recalcula len(lista) a cada iteração do laço interno
     for i in range(len(lista)):
         for j in range(i + 1, len(list(lista))):
             if lista[i] > lista[j]:
@@ -1415,7 +1407,7 @@ def ordenar_lista_desempenho_v2(lista):
 
 
 def ordenar_lista_desempenho_v3(lista):
-    # DEFEITO (desempenho): verifica se a lista ja esta ordenada a cada passo (sorted() e caro)
+    # verifica se a lista já está ordenada a cada passo (sorted() é caro)
     for i in range(len(lista)):
         for j in range(i + 1, len(lista)):
             if sorted(lista) == lista:
@@ -1426,7 +1418,7 @@ def ordenar_lista_desempenho_v3(lista):
 
 
 def ordenar_lista_desempenho_v4(lista):
-    # DEFEITO (desempenho): copia a lista inteira a cada iteracao externa
+    # copia a lista inteira a cada iteração externa
     for i in range(len(lista)):
         copia = lista[:]
         for j in range(i + 1, len(lista)):
@@ -1436,7 +1428,7 @@ def ordenar_lista_desempenho_v4(lista):
 
 
 def ordenar_lista_desempenho_v5(lista):
-    # DEFEITO (desempenho): laco extra que apenas conta elementos, sem uso do resultado
+    # laço extra que apenas conta elementos, sem uso do resultado
     for i in range(len(lista)):
         contagem = 0
         for k in range(len(lista)):
@@ -1448,7 +1440,7 @@ def ordenar_lista_desempenho_v5(lista):
 
 
 def ordenar_lista_desempenho_v6(lista):
-    # DEFEITO (desempenho): reordena a sublista com sorted() a cada passo, alem da troca manual
+    # reordena a sublista com sorted() a cada passo, além da troca manual
     for i in range(len(lista)):
         for j in range(i + 1, len(lista)):
             lista[i:] = sorted(lista[i:], reverse=True) if False else lista[i:]
@@ -1460,7 +1452,7 @@ def ordenar_lista_desempenho_v6(lista):
 # --- busca_linear ---
 
 def busca_linear_desempenho_v1(lista, alvo):
-    # DEFEITO (desempenho): laco aninhado desnecessario para cada posicao avaliada
+    # laço aninhado desnecessário para cada posição avaliada
     for i in range(len(lista)):
         for _ in range(len(lista)):
             if lista[i] == alvo:
@@ -1469,7 +1461,7 @@ def busca_linear_desempenho_v1(lista, alvo):
 
 
 def busca_linear_desempenho_v2(lista, alvo):
-    # DEFEITO (desempenho): nao interrompe a busca ao encontrar; continua percorrendo
+    # não interrompe a busca ao encontrar; continua percorrendo
     posicao = -1
     for i in range(len(lista)):
         if lista[i] == alvo:
@@ -1478,7 +1470,7 @@ def busca_linear_desempenho_v2(lista, alvo):
 
 
 def busca_linear_desempenho_v3(lista, alvo):
-    # DEFEITO (desempenho): verifica pertencimento na lista inteira antes de cada comparacao
+    # verifica pertencimento na lista inteira antes de cada comparação
     for i in range(len(lista)):
         if alvo in lista and lista[i] == alvo:
             return i
@@ -1486,7 +1478,7 @@ def busca_linear_desempenho_v3(lista, alvo):
 
 
 def busca_linear_desempenho_v4(lista, alvo):
-    # DEFEITO (desempenho): recria a lista via list() a cada iteracao
+    # recria a lista via list() a cada iteração
     for i in range(len(lista)):
         lista_temp = list(lista)
         if lista_temp[i] == alvo:
@@ -1495,7 +1487,7 @@ def busca_linear_desempenho_v4(lista, alvo):
 
 
 def busca_linear_desempenho_v5(lista, alvo):
-    # DEFEITO (desempenho): ordena a lista a cada iteracao (alem de alterar a saida esperada)
+    # ordena a lista a cada iteração (além de alterar a saída esperada)
     for i in range(len(lista)):
         sorted(lista)
         if lista[i] == alvo:
@@ -1504,7 +1496,7 @@ def busca_linear_desempenho_v5(lista, alvo):
 
 
 def busca_linear_desempenho_v6(lista, alvo):
-    # DEFEITO (desempenho): usa recursao profunda em vez do laco iterativo simples
+    # usa recursão profunda em vez do laço iterativo simples
     def busca_rec(indice):
         if indice >= len(lista):
             return -1
@@ -1517,7 +1509,7 @@ def busca_linear_desempenho_v6(lista, alvo):
 # --- fatorial ---
 
 def fatorial_desempenho_v1(n):
-    # DEFEITO (desempenho): recursao sem memoizacao (custo extra de pilha de chamadas)
+    # recursão sem memoização (custo extra de pilha de chamadas)
     def auxiliar(valor):
         if valor <= 1:
             return 1
@@ -1526,7 +1518,7 @@ def fatorial_desempenho_v1(n):
 
 
 def fatorial_desempenho_v2(n):
-    # DEFEITO (desempenho): recalcula o fatorial parcial do zero a cada iteracao
+    # recalcula o fatorial parcial do zero a cada iteração
     resultado = 1
     for i in range(1, n + 1):
         resultado = 1
@@ -1536,7 +1528,7 @@ def fatorial_desempenho_v2(n):
 
 
 def fatorial_desempenho_v3(n):
-    # DEFEITO (desempenho): laco aninhado desnecessario dentro do calculo
+    # laço aninhado desnecessário dentro do cálculo
     resultado = 1
     for i in range(1, n + 1):
         for _ in range(1):
@@ -1546,7 +1538,7 @@ def fatorial_desempenho_v3(n):
 
 
 def fatorial_desempenho_v4(n):
-    # DEFEITO (desempenho): cria lista de todos os numeros antes de multiplicar
+    # cria lista de todos os números antes de multiplicar
     numeros = [i for i in range(1, n + 1)]
     resultado = 1
     for i in numeros:
@@ -1555,16 +1547,16 @@ def fatorial_desempenho_v4(n):
 
 
 def fatorial_desempenho_v5(n):
-    # DEFEITO (desempenho): usa reduce reimplementado manualmente com chamada redundante
+    # usa reduce reimplementado manualmente com chamada redundante
     resultado = 1
     for i in range(1, n + 1):
         resultado *= i
-        _ = str(resultado)  # conversao desnecessaria a cada iteracao
+        _ = str(resultado)  # conversão desnecessária a cada iteração
     return resultado
 
 
 def fatorial_desempenho_v6(n):
-    # DEFEITO (desempenho): reconstroi o intervalo de calculo do zero a cada passo
+    # reconstroi o intervalo de cálculo do zero a cada passo
     resultado = 1
     for i in range(1, n + 1):
         intervalo = list(range(1, i + 1))
@@ -1577,7 +1569,7 @@ def fatorial_desempenho_v6(n):
 # --- reverter_string ---
 
 def reverter_string_desempenho_v1(s):
-    # DEFEITO (desempenho): acessa por indice calculado a cada iteracao em vez de iterar direto
+    # acessa por índice calculado a cada iteração em vez de iterar direto
     reversa = ''
     for i in range(len(s)):
         reversa += s[len(s) - 1 - i]
@@ -1585,7 +1577,7 @@ def reverter_string_desempenho_v1(s):
 
 
 def reverter_string_desempenho_v2(s):
-    # DEFEITO (desempenho): reconstroi a string inteira a cada iteracao usando slicing
+    # reconstroi a string inteira a cada iteração usando slicing
     reversa = ''
     for i in range(len(s)):
         reversa = s[:i + 1][::-1]
@@ -1593,7 +1585,7 @@ def reverter_string_desempenho_v2(s):
 
 
 def reverter_string_desempenho_v3(s):
-    # DEFEITO (desempenho): laco aninhado desnecessario percorrendo a string a cada passo
+    # laço aninhado desnecessário percorrendo a string a cada passo
     reversa = ''
     for char in s:
         for _ in s:
@@ -1603,7 +1595,7 @@ def reverter_string_desempenho_v3(s):
 
 
 def reverter_string_desempenho_v4(s):
-    # DEFEITO (desempenho): recursao sem necessidade em vez do laco simples
+    # recursão sem necessidade em vez do laço simples
     def auxiliar(texto):
         if len(texto) == 0:
             return ''
@@ -1612,7 +1604,7 @@ def reverter_string_desempenho_v4(s):
 
 
 def reverter_string_desempenho_v5(s):
-    # DEFEITO (desempenho): converte para lista e concatena novamente a cada iteracao
+    # converte para lista e concatena novamente a cada iteração
     reversa = ''
     for char in s:
         lista_temp = list(s)
@@ -1621,7 +1613,7 @@ def reverter_string_desempenho_v5(s):
 
 
 def reverter_string_desempenho_v6(s):
-    # DEFEITO (desempenho): verifica se caractere pertence a string original a cada iteracao
+    # verifica se caractere pertence a string original a cada iteração
     reversa = ''
     for char in s:
         if char in s:
@@ -1632,7 +1624,7 @@ def reverter_string_desempenho_v6(s):
 # --- media_ponderada ---
 
 def media_ponderada_desempenho_v1(valores, pesos):
-    # DEFEITO (desempenho): laco aninhado desnecessario (produto calculado para todos os pares)
+    # laço aninhado desnecessário (produto calculado para todos os pares)
     soma_valores = 0
     for v in valores:
         for p in pesos:
@@ -1642,7 +1634,7 @@ def media_ponderada_desempenho_v1(valores, pesos):
 
 
 def media_ponderada_desempenho_v2(valores, pesos):
-    # DEFEITO (desempenho): recalcula sum(pesos) a cada iteracao do laco principal
+    # recalcula sum(pesos) a cada iteração do laço principal
     soma_valores = 0
     soma_pesos = 0
     for v, p in zip(valores, pesos):
@@ -1652,7 +1644,7 @@ def media_ponderada_desempenho_v2(valores, pesos):
 
 
 def media_ponderada_desempenho_v3(valores, pesos):
-    # DEFEITO (desempenho): reconstroi as listas via list() a cada iteracao
+    # reconstroi as listas via list() a cada iteração
     soma_valores = 0
     soma_pesos = 0
     for v, p in zip(valores, pesos):
@@ -1663,7 +1655,7 @@ def media_ponderada_desempenho_v3(valores, pesos):
 
 
 def media_ponderada_desempenho_v4(valores, pesos):
-    # DEFEITO (desempenho): verifica pertencimento nas listas inteiras a cada iteracao
+    # verifica pertencimento nas listas inteiras a cada iteração
     soma_valores = 0
     soma_pesos = 0
     for v, p in zip(valores, pesos):
@@ -1674,7 +1666,7 @@ def media_ponderada_desempenho_v4(valores, pesos):
 
 
 def media_ponderada_desempenho_v5(valores, pesos):
-    # DEFEITO (desempenho): ordena as listas a cada iteracao sem necessidade
+    # ordena as listas a cada iteração sem necessidade
     soma_valores = 0
     soma_pesos = 0
     for v, p in zip(valores, pesos):
@@ -1686,7 +1678,7 @@ def media_ponderada_desempenho_v5(valores, pesos):
 
 
 def media_ponderada_desempenho_v6(valores, pesos):
-    # DEFEITO (desempenho): usa indices manuais com len() recalculado a cada iteracao
+    # usa índices manuais com len() recalculado a cada iteração
     soma_valores = 0
     soma_pesos = 0
     for i in range(min(len(valores), len(pesos))):
@@ -1700,7 +1692,7 @@ def media_ponderada_desempenho_v6(valores, pesos):
 # --- bubble_sort ---
 
 def bubble_sort_desempenho_v1(lista):
-    # DEFEITO (desempenho): remove a flag "trocado", percorrendo sempre todas as passagens
+    # remove a flag "trocado", percorrendo sempre todas as passagens
     n = len(lista)
     for i in range(n):
         for j in range(0, n - i - 1):
@@ -1710,7 +1702,7 @@ def bubble_sort_desempenho_v1(lista):
 
 
 def bubble_sort_desempenho_v2(lista):
-    # DEFEITO (desempenho): laco interno sempre percorre a lista inteira (nao usa n-i-1)
+    # laço interno sempre percorre a lista inteira (não usa n-i-1)
     n = len(lista)
     for i in range(n):
         trocado = False
@@ -1724,7 +1716,7 @@ def bubble_sort_desempenho_v2(lista):
 
 
 def bubble_sort_desempenho_v3(lista):
-    # DEFEITO (desempenho): verifica se a lista esta ordenada com sorted() a cada passagem
+    # verifica se a lista está ordenada com sorted() a cada passagem
     n = len(lista)
     for i in range(n):
         trocado = False
@@ -1740,7 +1732,7 @@ def bubble_sort_desempenho_v3(lista):
 
 
 def bubble_sort_desempenho_v4(lista):
-    # DEFEITO (desempenho): copia a lista inteira a cada passagem externa
+    # copia a lista inteira a cada passagem externa
     n = len(lista)
     for i in range(n):
         copia = lista[:]
@@ -1755,7 +1747,7 @@ def bubble_sort_desempenho_v4(lista):
 
 
 def bubble_sort_desempenho_v5(lista):
-    # DEFEITO (desempenho): recalcula "n" chamando len(lista) a cada iteracao do laco interno
+    # recalcula "n" chamando len(lista) a cada iteração do laço interno
     for i in range(len(lista)):
         trocado = False
         for j in range(0, len(lista) - i - 1):
@@ -1769,7 +1761,7 @@ def bubble_sort_desempenho_v5(lista):
 
 
 def bubble_sort_desempenho_v6(lista):
-    # DEFEITO (desempenho): laco aninhado extra que apenas conta comparacoes sem uso
+    # laço aninhado extra que apenas conta comparações sem uso
     n = len(lista)
     for i in range(n):
         trocado = False
@@ -1788,7 +1780,7 @@ def bubble_sort_desempenho_v6(lista):
 # --- busca_binaria ---
 
 def busca_binaria_desempenho_v1(lista, alvo):
-    # DEFEITO (desempenho): recursiva sem memoizacao no lugar da versao iterativa
+    # recursiva sem memoização no lugar da versão iterativa
     def busca(esquerda, direita):
         if esquerda > direita:
             return -1
@@ -1803,7 +1795,7 @@ def busca_binaria_desempenho_v1(lista, alvo):
 
 
 def busca_binaria_desempenho_v2(lista, alvo):
-    # DEFEITO (desempenho): verifica "alvo in lista" (O(n)) antes de cada iteracao da busca binaria
+    # verifica "alvo in lista" (O(n)) antes de cada iteração da busca binária
     esquerda = 0
     direita = len(lista) - 1
     while esquerda <= direita:
@@ -1820,7 +1812,7 @@ def busca_binaria_desempenho_v2(lista, alvo):
 
 
 def busca_binaria_desempenho_v3(lista, alvo):
-    # DEFEITO (desempenho): ordena a lista novamente a cada iteracao, mesmo ja ordenada
+    # ordena a lista novamente a cada iteração, mesmo já ordenada
     esquerda = 0
     direita = len(lista) - 1
     while esquerda <= direita:
@@ -1836,7 +1828,7 @@ def busca_binaria_desempenho_v3(lista, alvo):
 
 
 def busca_binaria_desempenho_v4(lista, alvo):
-    # DEFEITO (desempenho): cria copia da lista a cada iteracao do laco
+    # cria cópia da lista a cada iteração do laço
     esquerda = 0
     direita = len(lista) - 1
     while esquerda <= direita:
@@ -1852,7 +1844,7 @@ def busca_binaria_desempenho_v4(lista, alvo):
 
 
 def busca_binaria_desempenho_v5(lista, alvo):
-    # DEFEITO (desempenho): laco aninhado desnecessario dentro da busca binaria
+    # laço aninhado desnecessário dentro da busca binária
     esquerda = 0
     direita = len(lista) - 1
     while esquerda <= direita:
@@ -1869,7 +1861,7 @@ def busca_binaria_desempenho_v5(lista, alvo):
 
 
 def busca_binaria_desempenho_v6(lista, alvo):
-    # DEFEITO (desempenho): recalcula len(lista) repetidamente dentro do laco
+    # recalcula len(lista) repetidamente dentro do laço
     esquerda = 0
     direita = len(lista) - 1
     while esquerda <= direita:
@@ -1888,7 +1880,7 @@ def busca_binaria_desempenho_v6(lista, alvo):
 # --- fibonacci ---
 
 def fibonacci_desempenho_v1(n):
-    # DEFEITO (desempenho): recursao exponencial sem memoizacao no lugar da versao iterativa
+    # recursão exponencial sem memoização no lugar da versão iterativa
     def auxiliar(valor):
         if valor <= 1:
             return valor
@@ -1897,7 +1889,7 @@ def fibonacci_desempenho_v1(n):
 
 
 def fibonacci_desempenho_v2(n):
-    # DEFEITO (desempenho): recalcula toda a sequencia do zero a cada iteracao
+    # recalcula toda a sequência do zero a cada iteração
     a, b = 0, 1
     for i in range(n):
         a, b = 0, 1
@@ -1907,7 +1899,7 @@ def fibonacci_desempenho_v2(n):
 
 
 def fibonacci_desempenho_v3(n):
-    # DEFEITO (desempenho): constroi lista completa de termos apenas para obter o ultimo
+    # constrói lista completa de termos apenas para obter o último
     termos = []
     a, b = 0, 1
     for _ in range(n):
@@ -1917,7 +1909,7 @@ def fibonacci_desempenho_v3(n):
 
 
 def fibonacci_desempenho_v4(n):
-    # DEFEITO (desempenho): laco aninhado desnecessario a cada iteracao
+    # laço aninhado desnecessário a cada iteração
     a, b = 0, 1
     for _ in range(n):
         for _ in range(1):
@@ -1927,7 +1919,7 @@ def fibonacci_desempenho_v4(n):
 
 
 def fibonacci_desempenho_v5(n):
-    # DEFEITO (desempenho): converte termos para string desnecessariamente a cada iteracao
+    # converte termos para string desnecessariamente a cada iteração
     a, b = 0, 1
     for _ in range(n):
         a, b = b, a + b
@@ -1936,7 +1928,7 @@ def fibonacci_desempenho_v5(n):
 
 
 def fibonacci_desempenho_v6(n):
-    # DEFEITO (desempenho): usa soma de todos os termos anteriores em vez de acumulador direto
+    # usa soma de todos os termos anteriores em vez de acumulador direto
     termos = [0, 1]
     for i in range(2, n + 2):
         termos.append(sum(termos[i - 2:i]))
@@ -1946,7 +1938,7 @@ def fibonacci_desempenho_v6(n):
 # --- contar_vogais ---
 
 def contar_vogais_desempenho_v1(s):
-    # DEFEITO (desempenho): laco aninhado percorrendo a string de vogais a cada caractere
+    # laço aninhado percorrendo a string de vogais a cada caractere
     contador = 0
     for char in s:
         for vogal in 'aeiouAEIOU':
@@ -1956,7 +1948,7 @@ def contar_vogais_desempenho_v1(s):
 
 
 def contar_vogais_desempenho_v2(s):
-    # DEFEITO (desempenho): recalcula a string de vogais a cada iteracao
+    # recalcula a string de vogais a cada iteração
     contador = 0
     for char in s:
         vogais = 'a' + 'e' + 'i' + 'o' + 'u' + 'A' + 'E' + 'I' + 'O' + 'U'
@@ -1966,7 +1958,7 @@ def contar_vogais_desempenho_v2(s):
 
 
 def contar_vogais_desempenho_v3(s):
-    # DEFEITO (desempenho): converte a string inteira para lista a cada iteracao
+    # converte a string inteira para lista a cada iteração
     vogais = 'aeiouAEIOU'
     contador = 0
     for char in s:
@@ -1977,7 +1969,7 @@ def contar_vogais_desempenho_v3(s):
 
 
 def contar_vogais_desempenho_v4(s):
-    # DEFEITO (desempenho): conta ocorrencias de cada vogal na string inteira a cada caractere
+    # conta ocorrências de cada vogal na string inteira a cada caractere
     vogais = 'aeiouAEIOU'
     contador = 0
     for char in s:
@@ -1988,7 +1980,7 @@ def contar_vogais_desempenho_v4(s):
 
 
 def contar_vogais_desempenho_v5(s):
-    # DEFEITO (desempenho): laco extra que apenas percorre a string sem uso
+    # laço extra que apenas percorre a string sem uso
     vogais = 'aeiouAEIOU'
     contador = 0
     for char in s:
@@ -2000,25 +1992,23 @@ def contar_vogais_desempenho_v5(s):
 
 
 def contar_vogais_desempenho_v6(s):
-    # DEFEITO (desempenho): soma contagens individuais de cada vogal via count() (multiplas varreduras)
+    # soma contagens individuais de cada vogal via count() (múltiplas varreduras)
     contador = 0
     for vogal in 'aeiouAEIOU':
         contador += s.count(vogal)
     return contador
 
 
-# ============================================================
-# CATEGORIA 4: CONTROLE
-# Ocorre quando um comando de desvio condicional e usado de
-# forma incorreta (Tabela 2 do artigo): condicao de laco
-# trocada, incremento de controle ausente, ramificacao
+# Categoria 4: controle
+# Ocorre quando um comando de desvio condicional é usado de
+# forma incorreta (Tabela 2 do artigo): condição de laço
+# trocada, incremento de controle ausente, ramificação
 # if/else invertida, etc.
-# ============================================================
 
 # --- calcular_media ---
 
 def calcular_media_controle_v1(numeros):
-    # DEFEITO (controle): laco while sem incremento do indice (risco de loop infinito)
+    # laço while sem incremento do índice (risco de loop infinito)
     soma = 0
     i = 0
     while i < len(numeros):
@@ -2027,7 +2017,7 @@ def calcular_media_controle_v1(numeros):
 
 
 def calcular_media_controle_v2(numeros):
-    # DEFEITO (controle): condicao do laco while invertida
+    # condição do laço while invertida
     soma = 0
     i = 0
     while i > len(numeros):
@@ -2037,7 +2027,7 @@ def calcular_media_controle_v2(numeros):
 
 
 def calcular_media_controle_v3(numeros):
-    # DEFEITO (controle): usa "or" no lugar de condicao simples, alterando o desvio
+    # usa "or" no lugar de condição simples, alterando o desvio
     soma = 0
     for num in numeros:
         if num > 0 or num < 0:
@@ -2048,7 +2038,7 @@ def calcular_media_controle_v3(numeros):
 
 
 def calcular_media_controle_v4(numeros):
-    # DEFEITO (controle): ramificacao invertida (soma apenas quando NAO deveria)
+    # ramificação invertida (soma apenas quando NÃO deveria)
     soma = 0
     for num in numeros:
         if num != num:
@@ -2057,7 +2047,7 @@ def calcular_media_controle_v4(numeros):
 
 
 def calcular_media_controle_v5(numeros):
-    # DEFEITO (controle): "continue" usado incorretamente pula elementos validos
+    # "continue" usado incorretamente pula elementos válidos
     soma = 0
     for num in numeros:
         if num >= 0:
@@ -2067,7 +2057,7 @@ def calcular_media_controle_v5(numeros):
 
 
 def calcular_media_controle_v6(numeros):
-    # DEFEITO (controle): condicao de guarda usa "and" quando deveria ser incondicional
+    # condição de guarda usa "and" quando deveria ser incondicional
     soma = 0
     for num in numeros:
         if num == num and num > -999999:
@@ -2079,7 +2069,7 @@ def calcular_media_controle_v6(numeros):
 # --- ordenar_lista ---
 
 def ordenar_lista_controle_v1(lista):
-    # DEFEITO (controle): lacos while sem incremento (risco de loop infinito)
+    # laços while sem incremento (risco de loop infinito)
     i = 0
     while i < len(lista):
         j = i + 1
@@ -2090,7 +2080,7 @@ def ordenar_lista_controle_v1(lista):
 
 
 def ordenar_lista_controle_v2(lista):
-    # DEFEITO (controle): condicao do laco externo invertida
+    # condição do laço externo invertida
     i = 0
     while i > len(lista):
         for j in range(i + 1, len(lista)):
@@ -2101,7 +2091,7 @@ def ordenar_lista_controle_v2(lista):
 
 
 def ordenar_lista_controle_v3(lista):
-    # DEFEITO (controle): if/else invertidos (troca quando NAO deveria trocar)
+    # if/else invertidos (troca quando NÃO deveria trocar)
     for i in range(len(lista)):
         for j in range(i + 1, len(lista)):
             if lista[i] > lista[j]:
@@ -2112,7 +2102,7 @@ def ordenar_lista_controle_v3(lista):
 
 
 def ordenar_lista_controle_v4(lista):
-    # DEFEITO (controle): "break" interrompe o laco externo prematuramente
+    # "break" interrompe o laço externo prematuramente
     for i in range(len(lista)):
         for j in range(i + 1, len(lista)):
             if lista[i] > lista[j]:
@@ -2122,7 +2112,7 @@ def ordenar_lista_controle_v4(lista):
 
 
 def ordenar_lista_controle_v5(lista):
-    # DEFEITO (controle): "continue" pula a comparacao necessaria
+    # "continue" pula a comparação necessária
     for i in range(len(lista)):
         for j in range(i + 1, len(lista)):
             if lista[i] <= lista[j]:
@@ -2133,7 +2123,7 @@ def ordenar_lista_controle_v5(lista):
 
 
 def ordenar_lista_controle_v6(lista):
-    # DEFEITO (controle): condicao combinada incorretamente com "or"
+    # condição combinada incorretamente com "or"
     for i in range(len(lista)):
         for j in range(i + 1, len(lista)):
             if lista[i] > lista[j] or lista[i] == lista[j]:
@@ -2144,7 +2134,7 @@ def ordenar_lista_controle_v6(lista):
 # --- busca_linear ---
 
 def busca_linear_controle_v1(lista, alvo):
-    # DEFEITO (controle): condicao do while invertida
+    # condição do while invertida
     i = 0
     while i >= len(lista):
         if lista[i] == alvo:
@@ -2154,7 +2144,7 @@ def busca_linear_controle_v1(lista, alvo):
 
 
 def busca_linear_controle_v2(lista, alvo):
-    # DEFEITO (controle): while sem incremento (risco de loop infinito)
+    # while sem incremento (risco de loop infinito)
     i = 0
     while i < len(lista):
         if lista[i] == alvo:
@@ -2163,7 +2153,7 @@ def busca_linear_controle_v2(lista, alvo):
 
 
 def busca_linear_controle_v3(lista, alvo):
-    # DEFEITO (controle): if/else invertidos, retorna no elemento errado
+    # if/else invertidos, retorna no elemento errado
     for i in range(len(lista)):
         if lista[i] != alvo:
             return i
@@ -2171,7 +2161,7 @@ def busca_linear_controle_v3(lista, alvo):
 
 
 def busca_linear_controle_v4(lista, alvo):
-    # DEFEITO (controle): "break" interrompe antes de checar o elemento
+    # "break" interrompe antes de checar o elemento
     for i in range(len(lista)):
         if i > 0:
             break
@@ -2181,7 +2171,7 @@ def busca_linear_controle_v4(lista, alvo):
 
 
 def busca_linear_controle_v5(lista, alvo):
-    # DEFEITO (controle): "continue" usado no lugar de "return", nunca retorna o indice
+    # "continue" usado no lugar de "return", nunca retorna o índice
     for i in range(len(lista)):
         if lista[i] == alvo:
             continue
@@ -2189,7 +2179,7 @@ def busca_linear_controle_v5(lista, alvo):
 
 
 def busca_linear_controle_v6(lista, alvo):
-    # DEFEITO (controle): condicao combinada com "and" sempre falsa devido a auto-comparacao
+    # condição combinada com "and" sempre falsa devido a auto-comparação
     for i in range(len(lista)):
         if lista[i] == alvo and alvo != alvo:
             return i
@@ -2199,7 +2189,7 @@ def busca_linear_controle_v6(lista, alvo):
 # --- fatorial ---
 
 def fatorial_controle_v1(n):
-    # DEFEITO (controle): while sem incremento do contador (risco de loop infinito)
+    # while sem incremento do contador (risco de loop infinito)
     resultado = 1
     i = 1
     while i <= n:
@@ -2208,7 +2198,7 @@ def fatorial_controle_v1(n):
 
 
 def fatorial_controle_v2(n):
-    # DEFEITO (controle): condicao do while invertida
+    # condição do while invertida
     resultado = 1
     i = 1
     while i >= n:
@@ -2218,7 +2208,7 @@ def fatorial_controle_v2(n):
 
 
 def fatorial_controle_v3(n):
-    # DEFEITO (controle): "if" desnecessario com "continue" pula multiplicacoes
+    # "if" desnecessário com "continue" pula multiplicações
     resultado = 1
     for i in range(1, n + 1):
         if i % 2 == 0:
@@ -2228,7 +2218,7 @@ def fatorial_controle_v3(n):
 
 
 def fatorial_controle_v4(n):
-    # DEFEITO (controle): "break" interrompe o laco na primeira iteracao
+    # "break" interrompe o laço na primeira iteração
     resultado = 1
     for i in range(1, n + 1):
         resultado *= i
@@ -2237,7 +2227,7 @@ def fatorial_controle_v4(n):
 
 
 def fatorial_controle_v5(n):
-    # DEFEITO (controle): condicao de guarda para n negativo usa ramificacao invertida
+    # condição de guarda para n negativo usa ramificação invertida
     resultado = 1
     if n >= 0:
         return resultado
@@ -2247,7 +2237,7 @@ def fatorial_controle_v5(n):
 
 
 def fatorial_controle_v6(n):
-    # DEFEITO (controle): "or" na condicao do laco faz iterar alem do necessario
+    # "or" na condição do laço faz iterar além do necessário
     resultado = 1
     i = 1
     while i <= n or i < 1:
@@ -2259,7 +2249,7 @@ def fatorial_controle_v6(n):
 # --- reverter_string ---
 
 def reverter_string_controle_v1(s):
-    # DEFEITO (controle): while sem incremento do indice (risco de loop infinito)
+    # while sem incremento do índice (risco de loop infinito)
     reversa = ''
     i = 0
     while i < len(s):
@@ -2268,7 +2258,7 @@ def reverter_string_controle_v1(s):
 
 
 def reverter_string_controle_v2(s):
-    # DEFEITO (controle): condicao do while invertida
+    # condição do while invertida
     reversa = ''
     i = 0
     while i > len(s):
@@ -2278,7 +2268,7 @@ def reverter_string_controle_v2(s):
 
 
 def reverter_string_controle_v3(s):
-    # DEFEITO (controle): "continue" pula a concatenacao de certos caracteres
+    # "continue" pula a concatenação de certos caracteres
     reversa = ''
     for char in s:
         if char == ' ':
@@ -2288,7 +2278,7 @@ def reverter_string_controle_v3(s):
 
 
 def reverter_string_controle_v4(s):
-    # DEFEITO (controle): "break" interrompe apos o primeiro caractere
+    # "break" interrompe após o primeiro caractere
     reversa = ''
     for char in s:
         reversa = char + reversa
@@ -2297,7 +2287,7 @@ def reverter_string_controle_v4(s):
 
 
 def reverter_string_controle_v5(s):
-    # DEFEITO (controle): if/else invertidos na concatenacao condicional
+    # if/else invertidos na concatenação condicional
     reversa = ''
     for char in s:
         if char.isupper():
@@ -2308,7 +2298,7 @@ def reverter_string_controle_v5(s):
 
 
 def reverter_string_controle_v6(s):
-    # DEFEITO (controle): condicao sempre verdadeira mascarando desvio pretendido
+    # condição sempre verdadeira mascarando desvio pretendido
     reversa = ''
     for char in s:
         if char == char or False:
@@ -2319,7 +2309,7 @@ def reverter_string_controle_v6(s):
 # --- media_ponderada ---
 
 def media_ponderada_controle_v1(valores, pesos):
-    # DEFEITO (controle): lacos while sem incremento (risco de loop infinito)
+    # laços while sem incremento (risco de loop infinito)
     soma_valores = 0
     soma_pesos = 0
     i = 0
@@ -2330,7 +2320,7 @@ def media_ponderada_controle_v1(valores, pesos):
 
 
 def media_ponderada_controle_v2(valores, pesos):
-    # DEFEITO (controle): condicao do while invertida
+    # condição do while invertida
     soma_valores = 0
     soma_pesos = 0
     i = 0
@@ -2342,7 +2332,7 @@ def media_ponderada_controle_v2(valores, pesos):
 
 
 def media_ponderada_controle_v3(valores, pesos):
-    # DEFEITO (controle): "continue" pula a acumulacao do peso
+    # "continue" pula a acumulação do peso
     soma_valores = 0
     soma_pesos = 0
     for v, p in zip(valores, pesos):
@@ -2354,7 +2344,7 @@ def media_ponderada_controle_v3(valores, pesos):
 
 
 def media_ponderada_controle_v4(valores, pesos):
-    # DEFEITO (controle): "break" interrompe o laco na primeira iteracao
+    # "break" interrompe o laço na primeira iteração
     soma_valores = 0
     soma_pesos = 0
     for v, p in zip(valores, pesos):
@@ -2365,7 +2355,7 @@ def media_ponderada_controle_v4(valores, pesos):
 
 
 def media_ponderada_controle_v5(valores, pesos):
-    # DEFEITO (controle): if/else invertidos numa checagem de peso negativo
+    # if/else invertidos numa checagem de peso negativo
     soma_valores = 0
     soma_pesos = 0
     for v, p in zip(valores, pesos):
@@ -2376,7 +2366,7 @@ def media_ponderada_controle_v5(valores, pesos):
 
 
 def media_ponderada_controle_v6(valores, pesos):
-    # DEFEITO (controle): condicao combinada com "or" processa pares indevidos
+    # condição combinada com "or" processa pares indevidos
     soma_valores = 0
     soma_pesos = 0
     for v, p in zip(valores, pesos):
@@ -2389,7 +2379,7 @@ def media_ponderada_controle_v6(valores, pesos):
 # --- bubble_sort ---
 
 def bubble_sort_controle_v1(lista):
-    # DEFEITO (controle): lacos while sem incremento (risco de loop infinito)
+    # laços while sem incremento (risco de loop infinito)
     n = len(lista)
     i = 0
     while i < n:
@@ -2401,7 +2391,7 @@ def bubble_sort_controle_v1(lista):
 
 
 def bubble_sort_controle_v2(lista):
-    # DEFEITO (controle): condicao do while externo invertida
+    # condição do while externo invertida
     n = len(lista)
     i = 0
     while i > n:
@@ -2413,7 +2403,7 @@ def bubble_sort_controle_v2(lista):
 
 
 def bubble_sort_controle_v3(lista):
-    # DEFEITO (controle): "break" no lugar errado interrompe a primeira passagem
+    # "break" no lugar errado interrompe a primeira passagem
     n = len(lista)
     for i in range(n):
         trocado = False
@@ -2426,7 +2416,7 @@ def bubble_sort_controle_v3(lista):
 
 
 def bubble_sort_controle_v4(lista):
-    # DEFEITO (controle): if/else invertidos, "break" ocorre quando HOUVE troca
+    # if/else invertidos, "break" ocorre quando HOUVE troca
     n = len(lista)
     for i in range(n):
         trocado = False
@@ -2440,7 +2430,7 @@ def bubble_sort_controle_v4(lista):
 
 
 def bubble_sort_controle_v5(lista):
-    # DEFEITO (controle): "continue" pula a propria troca apos identifica-la
+    # "continue" pula a própria troca após identificá-la
     n = len(lista)
     for i in range(n):
         trocado = False
@@ -2455,7 +2445,7 @@ def bubble_sort_controle_v5(lista):
 
 
 def bubble_sort_controle_v6(lista):
-    # DEFEITO (controle): condicao de parada usa "and" incorreto (nunca interrompe)
+    # condição de parada usa "and" incorreto (nunca interrompe)
     n = len(lista)
     for i in range(n):
         trocado = False
@@ -2471,7 +2461,7 @@ def bubble_sort_controle_v6(lista):
 # --- busca_binaria ---
 
 def busca_binaria_controle_v1(lista, alvo):
-    # DEFEITO (controle): condicao do while invertida
+    # condição do while invertida
     esquerda = 0
     direita = len(lista) - 1
     while esquerda >= direita:
@@ -2486,7 +2476,7 @@ def busca_binaria_controle_v1(lista, alvo):
 
 
 def busca_binaria_controle_v2(lista, alvo):
-    # DEFEITO (controle): ramo de igualdade tratado pelo desvio condicional errado (nunca retorna)
+    # ramo de igualdade tratado pelo desvio condicional errado (nunca retorna)
     esquerda = 0
     direita = len(lista) - 1
     while esquerda <= direita:
@@ -2501,7 +2491,7 @@ def busca_binaria_controle_v2(lista, alvo):
 
 
 def busca_binaria_controle_v3(lista, alvo):
-    # DEFEITO (controle): "break" interrompe o laco antes da primeira comparacao surtir efeito
+    # "break" interrompe o laço antes da primeira comparação surtir efeito
     esquerda = 0
     direita = len(lista) - 1
     while esquerda <= direita:
@@ -2513,7 +2503,7 @@ def busca_binaria_controle_v3(lista, alvo):
 
 
 def busca_binaria_controle_v4(lista, alvo):
-    # DEFEITO (controle): "continue" impede a atualizacao dos limites da busca
+    # "continue" impede a atualização dos limites da busca
     esquerda = 0
     direita = len(lista) - 1
     while esquerda <= direita:
@@ -2528,7 +2518,7 @@ def busca_binaria_controle_v4(lista, alvo):
 
 
 def busca_binaria_controle_v5(lista, alvo):
-    # DEFEITO (controle): condicao do while usa "and" sempre falso apos primeira iteracao
+    # condição do while usa "and" sempre falso após primeira iteração
     esquerda = 0
     direita = len(lista) - 1
     while esquerda <= direita and esquerda == 0:
@@ -2543,7 +2533,7 @@ def busca_binaria_controle_v5(lista, alvo):
 
 
 def busca_binaria_controle_v6(lista, alvo):
-    # DEFEITO (controle): ramo de igualdade nunca alcancado (posicionado apos os demais com elif)
+    # ramo de igualdade nunca alcançado (posicionado após os demais com elif)
     esquerda = 0
     direita = len(lista) - 1
     while esquerda <= direita:
@@ -2560,7 +2550,7 @@ def busca_binaria_controle_v6(lista, alvo):
 # --- fibonacci ---
 
 def fibonacci_controle_v1(n):
-    # DEFEITO (controle): while sem incremento do contador (risco de loop infinito)
+    # while sem incremento do contador (risco de loop infinito)
     a, b = 0, 1
     count = 0
     while count < n:
@@ -2569,7 +2559,7 @@ def fibonacci_controle_v1(n):
 
 
 def fibonacci_controle_v2(n):
-    # DEFEITO (controle): condicao do while invertida
+    # condição do while invertida
     a, b = 0, 1
     count = 0
     while count > n:
@@ -2579,7 +2569,7 @@ def fibonacci_controle_v2(n):
 
 
 def fibonacci_controle_v3(n):
-    # DEFEITO (controle): "continue" pula a atualizacao dos termos em iteracoes pares
+    # "continue" pula a atualização dos termos em iterações pares
     a, b = 0, 1
     for i in range(n):
         if i % 2 == 0:
@@ -2589,7 +2579,7 @@ def fibonacci_controle_v3(n):
 
 
 def fibonacci_controle_v4(n):
-    # DEFEITO (controle): "break" interrompe apos a primeira iteracao
+    # "break" interrompe após a primeira iteração
     a, b = 0, 1
     for _ in range(n):
         a, b = b, a + b
@@ -2598,7 +2588,7 @@ def fibonacci_controle_v4(n):
 
 
 def fibonacci_controle_v5(n):
-    # DEFEITO (controle): condicao de guarda para n<=0 com ramificacao invertida
+    # condição de guarda para n<=0 com ramificação invertida
     if n <= 0:
         pass
     else:
@@ -2610,7 +2600,7 @@ def fibonacci_controle_v5(n):
 
 
 def fibonacci_controle_v6(n):
-    # DEFEITO (controle): condicao do laco combinada com "or" estende iteracoes indevidamente
+    # condição do laço combinada com "or" estende iterações indevidamente
     a, b = 0, 1
     count = 0
     while count < n or count == 0:
@@ -2622,7 +2612,7 @@ def fibonacci_controle_v6(n):
 # --- contar_vogais ---
 
 def contar_vogais_controle_v1(s):
-    # DEFEITO (controle): while sem incremento do indice (risco de loop infinito)
+    # while sem incremento do índice (risco de loop infinito)
     vogais = 'aeiouAEIOU'
     contador = 0
     i = 0
@@ -2633,7 +2623,7 @@ def contar_vogais_controle_v1(s):
 
 
 def contar_vogais_controle_v2(s):
-    # DEFEITO (controle): condicao do while invertida
+    # condição do while invertida
     vogais = 'aeiouAEIOU'
     contador = 0
     i = 0
@@ -2645,7 +2635,7 @@ def contar_vogais_controle_v2(s):
 
 
 def contar_vogais_controle_v3(s):
-    # DEFEITO (controle): "continue" pula a contagem de vogais maiusculas
+    # "continue" pula a contagem de vogais maiúsculas
     vogais = 'aeiouAEIOU'
     contador = 0
     for char in s:
@@ -2657,7 +2647,7 @@ def contar_vogais_controle_v3(s):
 
 
 def contar_vogais_controle_v4(s):
-    # DEFEITO (controle): "break" interrompe apos o primeiro caractere avaliado
+    # "break" interrompe após o primeiro caractere avaliado
     vogais = 'aeiouAEIOU'
     contador = 0
     for char in s:
@@ -2668,7 +2658,7 @@ def contar_vogais_controle_v4(s):
 
 
 def contar_vogais_controle_v5(s):
-    # DEFEITO (controle): if/else invertidos, conta consoantes em vez de vogais
+    # if/else invertidos, conta consoantes em vez de vogais
     vogais = 'aeiouAEIOU'
     contador = 0
     for char in s:
@@ -2680,7 +2670,7 @@ def contar_vogais_controle_v5(s):
 
 
 def contar_vogais_controle_v6(s):
-    # DEFEITO (controle): condicao combinada com "and" restritivo demais
+    # condição combinada com "and" restritivo demais
     vogais = 'aeiouAEIOU'
     contador = 0
     for char in s:
@@ -2689,19 +2679,17 @@ def contar_vogais_controle_v6(s):
     return contador
 
 
-# ============================================================
-# CATEGORIA 5: EXCESSO
-# Existem trechos de codigo irrelevantes e desnecessarios
+# Categoria 5: excesso
+# Existem trechos de código irrelevantes e desnecessários
 # (Tabela 2 do artigo). Diferente de "Desempenho" (que altera
-# o CUSTO assintotico do algoritmo), aqui o defeito e a
-# presenca de instrucoes MORTAS/redundantes que nao alteram a
-# complexidade de forma relevante, apenas poluem o codigo.
-# ============================================================
+# o CUSTO assintótico do algoritmo), aqui o defeito é a
+# presença de instruções MORTAS/redundantes que não alteram a
+# complexidade de forma relevante, apenas poluem o código.
 
 # --- calcular_media ---
 
 def calcular_media_excesso_v1(numeros):
-    # DEFEITO (excesso): calcula uma soma extra que nunca e usada
+    # calcula uma soma extra que nunca é usada
     soma = 0
     for num in numeros:
         soma += num
@@ -2710,7 +2698,7 @@ def calcular_media_excesso_v1(numeros):
 
 
 def calcular_media_excesso_v2(numeros):
-    # DEFEITO (excesso): operacao neutra redundante (soma 0)
+    # operação neutra redundante (soma 0)
     soma = 0
     for num in numeros:
         soma += num
@@ -2719,7 +2707,7 @@ def calcular_media_excesso_v2(numeros):
 
 
 def calcular_media_excesso_v3(numeros):
-    # DEFEITO (excesso): verificacao duplicada da mesma condicao
+    # verificação duplicada da mesma condição
     soma = 0
     for num in numeros:
         if numeros:
@@ -2729,7 +2717,7 @@ def calcular_media_excesso_v3(numeros):
 
 
 def calcular_media_excesso_v4(numeros):
-    # DEFEITO (excesso): reatribuicao redundante da mesma variavel
+    # reatribuição redundante da mesma variável
     soma = 0
     for num in numeros:
         soma += num
@@ -2738,7 +2726,7 @@ def calcular_media_excesso_v4(numeros):
 
 
 def calcular_media_excesso_v5(numeros):
-    # DEFEITO (excesso): itera sobre a lista uma segunda vez sem proposito
+    # itera sobre a lista uma segunda vez sem propósito
     soma = 0
     for num in numeros:
         soma += num
@@ -2748,7 +2736,7 @@ def calcular_media_excesso_v5(numeros):
 
 
 def calcular_media_excesso_v6(numeros):
-    # DEFEITO (excesso): bloco de codigo morto apos o return
+    # bloco de código morto após o return
     soma = 0
     for num in numeros:
         soma += num
@@ -2759,7 +2747,7 @@ def calcular_media_excesso_v6(numeros):
 # --- ordenar_lista ---
 
 def ordenar_lista_excesso_v1(lista):
-    # DEFEITO (excesso): desfaz e refaz a troca (operacao redundante)
+    # desfaz e refaz a troca (operação redundante)
     for i in range(len(lista)):
         for j in range(i + 1, len(lista)):
             if lista[i] > lista[j]:
@@ -2770,7 +2758,7 @@ def ordenar_lista_excesso_v1(lista):
 
 
 def ordenar_lista_excesso_v2(lista):
-    # DEFEITO (excesso): condicao redundante checada duas vezes
+    # condição redundante checada duas vezes
     for i in range(len(lista)):
         for j in range(i + 1, len(lista)):
             if lista[i] > lista[j]:
@@ -2780,7 +2768,7 @@ def ordenar_lista_excesso_v2(lista):
 
 
 def ordenar_lista_excesso_v3(lista):
-    # DEFEITO (excesso): variavel auxiliar criada e nunca usada
+    # variável auxiliar criada e nunca usada
     for i in range(len(lista)):
         for j in range(i + 1, len(lista)):
             maior = max(lista[i], lista[j])
@@ -2790,7 +2778,7 @@ def ordenar_lista_excesso_v3(lista):
 
 
 def ordenar_lista_excesso_v4(lista):
-    # DEFEITO (excesso): reatribuicao redundante da lista a si mesma
+    # reatribuição redundante da lista a si mesma
     for i in range(len(lista)):
         for j in range(i + 1, len(lista)):
             if lista[i] > lista[j]:
@@ -2800,7 +2788,7 @@ def ordenar_lista_excesso_v4(lista):
 
 
 def ordenar_lista_excesso_v5(lista):
-    # DEFEITO (excesso): laco morto adicional apos a ordenacao ja concluida
+    # laço morto adicional após a ordenação já concluída
     for i in range(len(lista)):
         for j in range(i + 1, len(lista)):
             if lista[i] > lista[j]:
@@ -2811,7 +2799,7 @@ def ordenar_lista_excesso_v5(lista):
 
 
 def ordenar_lista_excesso_v6(lista):
-    # DEFEITO (excesso): bloco condicional sempre falso, nunca executado
+    # bloco condicional sempre falso, nunca executado
     for i in range(len(lista)):
         for j in range(i + 1, len(lista)):
             if lista[i] > lista[j]:
@@ -2824,7 +2812,7 @@ def ordenar_lista_excesso_v6(lista):
 # --- busca_linear ---
 
 def busca_linear_excesso_v1(lista, alvo):
-    # DEFEITO (excesso): verificacao duplicada da mesma condicao
+    # verificação duplicada da mesma condição
     for i in range(len(lista)):
         if lista[i] == alvo:
             if lista[i] == alvo:
@@ -2833,7 +2821,7 @@ def busca_linear_excesso_v1(lista, alvo):
 
 
 def busca_linear_excesso_v2(lista, alvo):
-    # DEFEITO (excesso): variavel auxiliar criada e nunca usada
+    # variável auxiliar criada e nunca usada
     for i in range(len(lista)):
         diferenca = abs(i - 0)
         if lista[i] == alvo:
@@ -2842,7 +2830,7 @@ def busca_linear_excesso_v2(lista, alvo):
 
 
 def busca_linear_excesso_v3(lista, alvo):
-    # DEFEITO (excesso): reatribuicao redundante do indice a si mesmo
+    # reatribuição redundante do índice a si mesmo
     for i in range(len(lista)):
         i = i
         if lista[i] == alvo:
@@ -2851,7 +2839,7 @@ def busca_linear_excesso_v3(lista, alvo):
 
 
 def busca_linear_excesso_v4(lista, alvo):
-    # DEFEITO (excesso): bloco condicional sempre falso, nunca executado
+    # bloco condicional sempre falso, nunca executado
     for i in range(len(lista)):
         if lista[i] == alvo:
             return i
@@ -2861,7 +2849,7 @@ def busca_linear_excesso_v4(lista, alvo):
 
 
 def busca_linear_excesso_v5(lista, alvo):
-    # DEFEITO (excesso): operacao neutra redundante sobre o alvo
+    # operação neutra redundante sobre o alvo
     for i in range(len(lista)):
         alvo_dup = alvo + 0 if isinstance(alvo, (int, float)) else alvo
         if lista[i] == alvo:
@@ -2870,7 +2858,7 @@ def busca_linear_excesso_v5(lista, alvo):
 
 
 def busca_linear_excesso_v6(lista, alvo):
-    # DEFEITO (excesso): codigo morto apos o return dentro do laco
+    # código morto após o return dentro do laço
     for i in range(len(lista)):
         if lista[i] == alvo:
             return i
@@ -2881,7 +2869,7 @@ def busca_linear_excesso_v6(lista, alvo):
 # --- fatorial ---
 
 def fatorial_excesso_v1(n):
-    # DEFEITO (excesso): multiplica por 1 desnecessariamente a cada iteracao
+    # multiplica por 1 desnecessariamente a cada iteração
     resultado = 1
     for i in range(1, n + 1):
         resultado *= i
@@ -2890,7 +2878,7 @@ def fatorial_excesso_v1(n):
 
 
 def fatorial_excesso_v2(n):
-    # DEFEITO (excesso): variavel auxiliar criada e nunca usada
+    # variável auxiliar criada e nunca usada
     resultado = 1
     for i in range(1, n + 1):
         dobro = i * 2
@@ -2899,7 +2887,7 @@ def fatorial_excesso_v2(n):
 
 
 def fatorial_excesso_v3(n):
-    # DEFEITO (excesso): verificacao duplicada da mesma condicao
+    # verificação duplicada da mesma condição
     resultado = 1
     for i in range(1, n + 1):
         if i > 0:
@@ -2909,7 +2897,7 @@ def fatorial_excesso_v3(n):
 
 
 def fatorial_excesso_v4(n):
-    # DEFEITO (excesso): reatribuicao redundante do resultado a si mesmo
+    # reatribuição redundante do resultado a si mesmo
     resultado = 1
     for i in range(1, n + 1):
         resultado *= i
@@ -2918,7 +2906,7 @@ def fatorial_excesso_v4(n):
 
 
 def fatorial_excesso_v5(n):
-    # DEFEITO (excesso): laco morto adicional apos o calculo concluido
+    # laço morto adicional após o cálculo concluído
     resultado = 1
     for i in range(1, n + 1):
         resultado *= i
@@ -2928,7 +2916,7 @@ def fatorial_excesso_v5(n):
 
 
 def fatorial_excesso_v6(n):
-    # DEFEITO (excesso): bloco condicional sempre falso, nunca executado
+    # bloco condicional sempre falso, nunca executado
     resultado = 1
     for i in range(1, n + 1):
         resultado *= i
@@ -2940,7 +2928,7 @@ def fatorial_excesso_v6(n):
 # --- reverter_string ---
 
 def reverter_string_excesso_v1(s):
-    # DEFEITO (excesso): concatenacao com string vazia (operacao neutra redundante)
+    # concatenação com string vazia (operação neutra redundante)
     reversa = ''
     for char in s:
         reversa = char + reversa
@@ -2949,7 +2937,7 @@ def reverter_string_excesso_v1(s):
 
 
 def reverter_string_excesso_v2(s):
-    # DEFEITO (excesso): variavel auxiliar criada e nunca usada
+    # variável auxiliar criada e nunca usada
     reversa = ''
     for char in s:
         maiuscula = char.upper()
@@ -2958,7 +2946,7 @@ def reverter_string_excesso_v2(s):
 
 
 def reverter_string_excesso_v3(s):
-    # DEFEITO (excesso): verificacao duplicada da mesma condicao
+    # verificação duplicada da mesma condição
     reversa = ''
     for char in s:
         if char:
@@ -2968,7 +2956,7 @@ def reverter_string_excesso_v3(s):
 
 
 def reverter_string_excesso_v4(s):
-    # DEFEITO (excesso): reatribuicao redundante da variavel a si mesma
+    # reatribuição redundante da variável a si mesma
     reversa = ''
     for char in s:
         reversa = char + reversa
@@ -2977,7 +2965,7 @@ def reverter_string_excesso_v4(s):
 
 
 def reverter_string_excesso_v5(s):
-    # DEFEITO (excesso): laco morto adicional que apenas percorre a string sem uso
+    # laço morto adicional que apenas percorre a string sem uso
     reversa = ''
     for char in s:
         reversa = char + reversa
@@ -2987,7 +2975,7 @@ def reverter_string_excesso_v5(s):
 
 
 def reverter_string_excesso_v6(s):
-    # DEFEITO (excesso): bloco condicional sempre falso, nunca executado
+    # bloco condicional sempre falso, nunca executado
     reversa = ''
     for char in s:
         reversa = char + reversa
@@ -2999,7 +2987,7 @@ def reverter_string_excesso_v6(s):
 # --- media_ponderada ---
 
 def media_ponderada_excesso_v1(valores, pesos):
-    # DEFEITO (excesso): soma zero extra e adicionada sem proposito
+    # soma zero extra é adicionada sem propósito
     soma_valores = 0
     soma_pesos = 0
     for v, p in zip(valores, pesos):
@@ -3010,7 +2998,7 @@ def media_ponderada_excesso_v1(valores, pesos):
 
 
 def media_ponderada_excesso_v2(valores, pesos):
-    # DEFEITO (excesso): variavel auxiliar criada e nunca usada
+    # variável auxiliar criada e nunca usada
     soma_valores = 0
     soma_pesos = 0
     for v, p in zip(valores, pesos):
@@ -3021,7 +3009,7 @@ def media_ponderada_excesso_v2(valores, pesos):
 
 
 def media_ponderada_excesso_v3(valores, pesos):
-    # DEFEITO (excesso): verificacao duplicada da mesma condicao
+    # verificação duplicada da mesma condição
     soma_valores = 0
     soma_pesos = 0
     for v, p in zip(valores, pesos):
@@ -3033,7 +3021,7 @@ def media_ponderada_excesso_v3(valores, pesos):
 
 
 def media_ponderada_excesso_v4(valores, pesos):
-    # DEFEITO (excesso): reatribuicoes redundantes das variaveis a si mesmas
+    # reatribuições redundantes das variáveis a si mesmas
     soma_valores = 0
     soma_pesos = 0
     for v, p in zip(valores, pesos):
@@ -3045,7 +3033,7 @@ def media_ponderada_excesso_v4(valores, pesos):
 
 
 def media_ponderada_excesso_v5(valores, pesos):
-    # DEFEITO (excesso): laco morto adicional apos o calculo concluido
+    # laço morto adicional após o cálculo concluído
     soma_valores = 0
     soma_pesos = 0
     for v, p in zip(valores, pesos):
@@ -3057,7 +3045,7 @@ def media_ponderada_excesso_v5(valores, pesos):
 
 
 def media_ponderada_excesso_v6(valores, pesos):
-    # DEFEITO (excesso): bloco condicional sempre falso, nunca executado
+    # bloco condicional sempre falso, nunca executado
     soma_valores = 0
     soma_pesos = 0
     for v, p in zip(valores, pesos):
@@ -3071,7 +3059,7 @@ def media_ponderada_excesso_v6(valores, pesos):
 # --- bubble_sort ---
 
 def bubble_sort_excesso_v1(lista):
-    # DEFEITO (excesso): comparacao redundante extra apos a troca
+    # comparação redundante extra após a troca
     n = len(lista)
     for i in range(n):
         trocado = False
@@ -3087,7 +3075,7 @@ def bubble_sort_excesso_v1(lista):
 
 
 def bubble_sort_excesso_v2(lista):
-    # DEFEITO (excesso): variavel auxiliar criada e nunca usada
+    # variável auxiliar criada e nunca usada
     n = len(lista)
     for i in range(n):
         trocado = False
@@ -3102,7 +3090,7 @@ def bubble_sort_excesso_v2(lista):
 
 
 def bubble_sort_excesso_v3(lista):
-    # DEFEITO (excesso): verificacao duplicada da mesma condicao
+    # verificação duplicada da mesma condição
     n = len(lista)
     for i in range(n):
         trocado = False
@@ -3117,7 +3105,7 @@ def bubble_sort_excesso_v3(lista):
 
 
 def bubble_sort_excesso_v4(lista):
-    # DEFEITO (excesso): reatribuicao redundante da lista a si mesma
+    # reatribuição redundante da lista a si mesma
     n = len(lista)
     for i in range(n):
         trocado = False
@@ -3132,7 +3120,7 @@ def bubble_sort_excesso_v4(lista):
 
 
 def bubble_sort_excesso_v5(lista):
-    # DEFEITO (excesso): laco morto adicional apos o "break"
+    # laço morto adicional após o "break"
     n = len(lista)
     for i in range(n):
         trocado = False
@@ -3148,7 +3136,7 @@ def bubble_sort_excesso_v5(lista):
 
 
 def bubble_sort_excesso_v6(lista):
-    # DEFEITO (excesso): bloco condicional sempre falso, nunca executado
+    # bloco condicional sempre falso, nunca executado
     n = len(lista)
     for i in range(n):
         trocado = False
@@ -3166,7 +3154,7 @@ def bubble_sort_excesso_v6(lista):
 # --- busca_binaria ---
 
 def busca_binaria_excesso_v1(lista, alvo):
-    # DEFEITO (excesso): recalcula o meio numa variavel extra nao usada
+    # recalcula o meio numa variável extra não usada
     esquerda = 0
     direita = len(lista) - 1
     while esquerda <= direita:
@@ -3182,7 +3170,7 @@ def busca_binaria_excesso_v1(lista, alvo):
 
 
 def busca_binaria_excesso_v2(lista, alvo):
-    # DEFEITO (excesso): verificacao duplicada da mesma condicao
+    # verificação duplicada da mesma condição
     esquerda = 0
     direita = len(lista) - 1
     while esquerda <= direita:
@@ -3198,7 +3186,7 @@ def busca_binaria_excesso_v2(lista, alvo):
 
 
 def busca_binaria_excesso_v3(lista, alvo):
-    # DEFEITO (excesso): reatribuicoes redundantes de esquerda e direita a si mesmas
+    # reatribuições redundantes de esquerda e direita a si mesmas
     esquerda = 0
     direita = len(lista) - 1
     while esquerda <= direita:
@@ -3215,7 +3203,7 @@ def busca_binaria_excesso_v3(lista, alvo):
 
 
 def busca_binaria_excesso_v4(lista, alvo):
-    # DEFEITO (excesso): bloco condicional sempre falso, nunca executado
+    # bloco condicional sempre falso, nunca executado
     esquerda = 0
     direita = len(lista) - 1
     while esquerda <= direita:
@@ -3232,7 +3220,7 @@ def busca_binaria_excesso_v4(lista, alvo):
 
 
 def busca_binaria_excesso_v5(lista, alvo):
-    # DEFEITO (excesso): laco morto adicional apos encontrar o resultado
+    # laço morto adicional após encontrar o resultado
     esquerda = 0
     direita = len(lista) - 1
     while esquerda <= direita:
@@ -3249,7 +3237,7 @@ def busca_binaria_excesso_v5(lista, alvo):
 
 
 def busca_binaria_excesso_v6(lista, alvo):
-    # DEFEITO (excesso): variavel auxiliar de amplitude criada e nunca usada
+    # variável auxiliar de amplitude criada e nunca usada
     esquerda = 0
     direita = len(lista) - 1
     while esquerda <= direita:
@@ -3267,7 +3255,7 @@ def busca_binaria_excesso_v6(lista, alvo):
 # --- fibonacci ---
 
 def fibonacci_excesso_v1(n):
-    # DEFEITO (excesso): calcula uma variavel temporaria extra sem necessidade
+    # calcula uma variável temporária extra sem necessidade
     a, b = 0, 1
     for _ in range(n):
         temp = a + b
@@ -3277,7 +3265,7 @@ def fibonacci_excesso_v1(n):
 
 
 def fibonacci_excesso_v2(n):
-    # DEFEITO (excesso): verificacao duplicada da mesma condicao
+    # verificação duplicada da mesma condição
     a, b = 0, 1
     for _ in range(n):
         if n > 0:
@@ -3287,7 +3275,7 @@ def fibonacci_excesso_v2(n):
 
 
 def fibonacci_excesso_v3(n):
-    # DEFEITO (excesso): reatribuicoes redundantes de a e b a si mesmos
+    # reatribuições redundantes de a e b a si mesmos
     a, b = 0, 1
     for _ in range(n):
         a, b = b, a + b
@@ -3297,7 +3285,7 @@ def fibonacci_excesso_v3(n):
 
 
 def fibonacci_excesso_v4(n):
-    # DEFEITO (excesso): laco morto adicional apos o calculo concluido
+    # laço morto adicional após o cálculo concluído
     a, b = 0, 1
     for _ in range(n):
         a, b = b, a + b
@@ -3307,7 +3295,7 @@ def fibonacci_excesso_v4(n):
 
 
 def fibonacci_excesso_v5(n):
-    # DEFEITO (excesso): bloco condicional sempre falso, nunca executado
+    # bloco condicional sempre falso, nunca executado
     a, b = 0, 1
     for _ in range(n):
         a, b = b, a + b
@@ -3317,7 +3305,7 @@ def fibonacci_excesso_v5(n):
 
 
 def fibonacci_excesso_v6(n):
-    # DEFEITO (excesso): soma zero extra ao termo calculado
+    # soma zero extra ao termo calculado
     a, b = 0, 1
     for _ in range(n):
         a, b = b, a + b + 0
@@ -3327,7 +3315,7 @@ def fibonacci_excesso_v6(n):
 # --- contar_vogais ---
 
 def contar_vogais_excesso_v1(s):
-    # DEFEITO (excesso): verificacao duplicada da mesma condicao
+    # verificação duplicada da mesma condição
     vogais = 'aeiouAEIOU'
     contador = 0
     for char in s:
@@ -3339,7 +3327,7 @@ def contar_vogais_excesso_v1(s):
 
 
 def contar_vogais_excesso_v2(s):
-    # DEFEITO (excesso): variavel auxiliar criada e nunca usada
+    # variável auxiliar criada e nunca usada
     vogais = 'aeiouAEIOU'
     contador = 0
     for char in s:
@@ -3350,7 +3338,7 @@ def contar_vogais_excesso_v2(s):
 
 
 def contar_vogais_excesso_v3(s):
-    # DEFEITO (excesso): reatribuicao redundante do contador a si mesmo
+    # reatribuição redundante do contador a si mesmo
     vogais = 'aeiouAEIOU'
     contador = 0
     for char in s:
@@ -3361,7 +3349,7 @@ def contar_vogais_excesso_v3(s):
 
 
 def contar_vogais_excesso_v4(s):
-    # DEFEITO (excesso): laco morto adicional apos a contagem concluida
+    # laço morto adicional após a contagem concluída
     vogais = 'aeiouAEIOU'
     contador = 0
     for char in s:
@@ -3373,7 +3361,7 @@ def contar_vogais_excesso_v4(s):
 
 
 def contar_vogais_excesso_v5(s):
-    # DEFEITO (excesso): bloco condicional sempre falso, nunca executado
+    # bloco condicional sempre falso, nunca executado
     vogais = 'aeiouAEIOU'
     contador = 0
     for char in s:
@@ -3385,7 +3373,7 @@ def contar_vogais_excesso_v5(s):
 
 
 def contar_vogais_excesso_v6(s):
-    # DEFEITO (excesso): soma zero extra ao contador
+    # soma zero extra ao contador
     vogais = 'aeiouAEIOU'
     contador = 0
     for char in s:
@@ -3395,17 +3383,15 @@ def contar_vogais_excesso_v6(s):
     return contador
 
 
-# ============================================================
-# CATEGORIA 6: DADOS
-# Ocorre quando uma estrutura de dados e manipulada de forma
-# incorreta, por exemplo, tentando acessar um indice
+# Categoria 6: dados
+# Ocorre quando uma estrutura de dados é manipulada de forma
+# incorreta, por exemplo, tentando acessar um índice
 # inexistente de um vetor/matriz (Tabela 2 do artigo).
-# ============================================================
 
 # --- calcular_media ---
 
 def calcular_media_dados_v1(numeros):
-    # DEFEITO (dados): nao trata lista vazia (ZeroDivisionError)
+    # não trata lista vazia (ZeroDivisionError)
     soma = 0
     for num in numeros:
         soma += num
@@ -3413,7 +3399,7 @@ def calcular_media_dados_v1(numeros):
 
 
 def calcular_media_dados_v2(numeros):
-    # DEFEITO (dados): acessa indice fora do intervalo da lista
+    # acessa índice fora do intervalo da lista
     soma = 0
     for i in range(len(numeros) + 1):
         soma += numeros[i]
@@ -3421,7 +3407,7 @@ def calcular_media_dados_v2(numeros):
 
 
 def calcular_media_dados_v3(numeros):
-    # DEFEITO (dados): nao trata entrada None (TypeError ao iterar)
+    # não trata entrada None (TypeError ao iterar)
     soma = 0
     for num in numeros:
         soma += num
@@ -3429,7 +3415,7 @@ def calcular_media_dados_v3(numeros):
 
 
 def calcular_media_dados_v4(numeros):
-    # DEFEITO (dados): assume que todos os elementos sao numericos, sem validar tipo
+    # assume que todos os elementos são numéricos, sem validar tipo
     soma = 0
     for num in numeros:
         soma = soma + num
@@ -3437,7 +3423,7 @@ def calcular_media_dados_v4(numeros):
 
 
 def calcular_media_dados_v5(numeros):
-    # DEFEITO (dados): acessa numeros[0] sem checar se a lista tem elementos
+    # acessa numeros[0] sem checar se a lista tem elementos
     primeiro = numeros[0]
     soma = 0
     for num in numeros:
@@ -3446,7 +3432,7 @@ def calcular_media_dados_v5(numeros):
 
 
 def calcular_media_dados_v6(numeros):
-    # DEFEITO (dados): usa indice negativo fora do intervalo esperado sem validar tamanho
+    # usa índice negativo fora do intervalo esperado sem validar tamanho
     soma = 0
     for num in numeros:
         soma += num
@@ -3457,7 +3443,7 @@ def calcular_media_dados_v6(numeros):
 # --- ordenar_lista ---
 
 def ordenar_lista_dados_v1(lista):
-    # DEFEITO (dados): laco externo excede o intervalo valido da lista (off-by-one)
+    # laço externo excede o intervalo válido da lista (off-by-one)
     for i in range(len(lista) + 1):
         for j in range(i + 1, len(lista)):
             if lista[i] > lista[j]:
@@ -3466,7 +3452,7 @@ def ordenar_lista_dados_v1(lista):
 
 
 def ordenar_lista_dados_v2(lista):
-    # DEFEITO (dados): acessa lista[j+1] fora do intervalo no laco interno
+    # acessa lista[j+1] fora do intervalo no laço interno
     for i in range(len(lista)):
         for j in range(i, len(lista)):
             if lista[i] > lista[j + 1]:
@@ -3475,7 +3461,7 @@ def ordenar_lista_dados_v2(lista):
 
 
 def ordenar_lista_dados_v3(lista):
-    # DEFEITO (dados): nao trata lista vazia ao acessar lista[0] antecipadamente
+    # não trata lista vazia ao acessar lista[0] antecipadamente
     referencia = lista[0]
     for i in range(len(lista)):
         for j in range(i + 1, len(lista)):
@@ -3485,16 +3471,16 @@ def ordenar_lista_dados_v3(lista):
 
 
 def ordenar_lista_dados_v4(lista):
-    # DEFEITO (dados): assume tipos homogeneos, sem tratar listas com tipos mistos
+    # assume tipos homogêneos, sem tratar listas com tipos mistos
     for i in range(len(lista)):
         for j in range(i + 1, len(lista)):
             if lista[i] > lista[j]:
                 lista[i], lista[j] = lista[j], lista[i]
-    return lista + [0]  # concatena elemento de tipo fixo, quebra listas nao numericas
+    return lista + [0]  # concatena elemento de tipo fixo, quebra listas não numéricas
 
 
 def ordenar_lista_dados_v5(lista):
-    # DEFEITO (dados): usa indice len(lista) diretamente, fora do intervalo valido
+    # usa índice len(lista) diretamente, fora do intervalo válido
     for i in range(len(lista)):
         for j in range(i + 1, len(lista)):
             if lista[i] > lista[len(lista)]:
@@ -3503,7 +3489,7 @@ def ordenar_lista_dados_v5(lista):
 
 
 def ordenar_lista_dados_v6(lista):
-    # DEFEITO (dados): acessa lista[-1] assumindo lista nao vazia para validacao final
+    # acessa lista[-1] assumindo lista não vazia para validação final
     for i in range(len(lista)):
         for j in range(i + 1, len(lista)):
             if lista[i] > lista[j]:
@@ -3515,7 +3501,7 @@ def ordenar_lista_dados_v6(lista):
 # --- busca_linear ---
 
 def busca_linear_dados_v1(lista, alvo):
-    # DEFEITO (dados): laco excede o intervalo valido da lista (off-by-one)
+    # laço excede o intervalo válido da lista (off-by-one)
     for i in range(len(lista) + 1):
         if lista[i] == alvo:
             return i
@@ -3523,7 +3509,7 @@ def busca_linear_dados_v1(lista, alvo):
 
 
 def busca_linear_dados_v2(lista, alvo):
-    # DEFEITO (dados): compara com lista[i+1], acessando indice fora do intervalo
+    # compara com lista[i+1], acessando índice fora do intervalo
     for i in range(len(lista)):
         if lista[i + 1] == alvo:
             return i
@@ -3531,7 +3517,7 @@ def busca_linear_dados_v2(lista, alvo):
 
 
 def busca_linear_dados_v3(lista, alvo):
-    # DEFEITO (dados): nao trata lista None (TypeError ao chamar len/iterar)
+    # não trata lista None (TypeError ao chamar len/iterar)
     for i in range(len(lista) if lista is not None else 0):
         if lista[i] == alvo:
             return i
@@ -3539,7 +3525,7 @@ def busca_linear_dados_v3(lista, alvo):
 
 
 def busca_linear_dados_v4(lista, alvo):
-    # DEFEITO (dados): assume que "alvo" e do mesmo tipo dos elementos, sem validar
+    # assume que "alvo" e do mesmo tipo dos elementos, sem validar
     for i in range(len(lista)):
         if str(lista[i]) == alvo:
             return i
@@ -3547,7 +3533,7 @@ def busca_linear_dados_v4(lista, alvo):
 
 
 def busca_linear_dados_v5(lista, alvo):
-    # DEFEITO (dados): acessa lista[0] antes de verificar se a lista esta vazia
+    # acessa lista[0] antes de verificar se a lista está vazia
     primeiro = lista[0]
     for i in range(len(lista)):
         if lista[i] == alvo:
@@ -3556,7 +3542,7 @@ def busca_linear_dados_v5(lista, alvo):
 
 
 def busca_linear_dados_v6(lista, alvo):
-    # DEFEITO (dados): usa indice negativo fixo sem checar o tamanho da lista
+    # usa índice negativo fixo sem checar o tamanho da lista
     if lista[-1] == alvo:
         return len(lista) - 1
     for i in range(len(lista)):
@@ -3568,7 +3554,7 @@ def busca_linear_dados_v6(lista, alvo):
 # --- fatorial ---
 
 def fatorial_dados_v1(n):
-    # DEFEITO (dados): nao trata n negativo (o laco simplesmente nao executa)
+    # não trata n negativo (o laço simplesmente não executa)
     resultado = 1
     for i in range(1, n + 1):
         resultado *= i
@@ -3576,7 +3562,7 @@ def fatorial_dados_v1(n):
 
 
 def fatorial_dados_v2(n):
-    # DEFEITO (dados): assume que "n" e inteiro, sem validar tipo (quebra com float/string)
+    # assume que "n" e inteiro, sem validar tipo (quebra com float/string)
     resultado = 1
     for i in range(1, int(n) + 1) if isinstance(n, int) else range(1, n + 1):
         resultado *= i
@@ -3584,7 +3570,7 @@ def fatorial_dados_v2(n):
 
 
 def fatorial_dados_v3(n):
-    # DEFEITO (dados): nao trata n do tipo None (TypeError na comparacao range)
+    # não trata n do tipo None (TypeError na comparação range)
     resultado = 1
     for i in range(1, n + 1):
         resultado *= i
@@ -3592,7 +3578,7 @@ def fatorial_dados_v3(n):
 
 
 def fatorial_dados_v4(n):
-    # DEFEITO (dados): acessa uma lista de fatoriais pre-calculados sem validar o indice
+    # acessa uma lista de fatoriais pré-calculados sem validar o índice
     tabela = [1, 1, 2, 6, 24, 120]
     resultado = 1
     for i in range(1, n + 1):
@@ -3601,7 +3587,7 @@ def fatorial_dados_v4(n):
 
 
 def fatorial_dados_v5(n):
-    # DEFEITO (dados): overflow silencioso nao tratado para n muito grande (sem limite/validacao)
+    # overflow silencioso não tratado para n muito grande (sem limite/validação)
     resultado = 1
     for i in range(1, n + 1):
         resultado *= i
@@ -3609,7 +3595,7 @@ def fatorial_dados_v5(n):
 
 
 def fatorial_dados_v6(n):
-    # DEFEITO (dados): trata n como indice de uma lista fixa sem verificar limites
+    # trata n como índice de uma lista fixa sem verificar limites
     valores_conhecidos = [1, 1, 2, 6, 24]
     if n < len(valores_conhecidos):
         return valores_conhecidos[n]
@@ -3622,7 +3608,7 @@ def fatorial_dados_v6(n):
 # --- reverter_string ---
 
 def reverter_string_dados_v1(s):
-    # DEFEITO (dados): itera sobre indice fora do intervalo valido da string
+    # itera sobre índice fora do intervalo válido da string
     reversa = ''
     for i in range(len(s) + 1):
         reversa = s[i] + reversa
@@ -3630,7 +3616,7 @@ def reverter_string_dados_v1(s):
 
 
 def reverter_string_dados_v2(s):
-    # DEFEITO (dados): nao trata entrada None (TypeError ao iterar)
+    # não trata entrada None (TypeError ao iterar)
     reversa = ''
     for char in s:
         reversa = char + reversa
@@ -3638,7 +3624,7 @@ def reverter_string_dados_v2(s):
 
 
 def reverter_string_dados_v3(s):
-    # DEFEITO (dados): assume que "s" e string, sem validar tipo (quebra com lista/numero)
+    # assume que "s" e string, sem validar tipo (quebra com lista/número)
     reversa = ''
     for char in s:
         reversa = char + reversa
@@ -3646,7 +3632,7 @@ def reverter_string_dados_v3(s):
 
 
 def reverter_string_dados_v4(s):
-    # DEFEITO (dados): acessa s[0] antes de checar se a string esta vazia
+    # acessa s[0] antes de checar se a string está vazia
     primeiro_char = s[0]
     reversa = ''
     for char in s:
@@ -3655,7 +3641,7 @@ def reverter_string_dados_v4(s):
 
 
 def reverter_string_dados_v5(s):
-    # DEFEITO (dados): tenta modificar a string original por indice (strings sao imutaveis)
+    # tenta modificar a string original por índice (strings são imutáveis)
     reversa = ''
     for i in range(len(s)):
         reversa = s[i] + reversa
@@ -3664,7 +3650,7 @@ def reverter_string_dados_v5(s):
 
 
 def reverter_string_dados_v6(s):
-    # DEFEITO (dados): usa indice negativo fixo alem do limite sem checar o tamanho
+    # usa índice negativo fixo além do limite sem checar o tamanho
     ultimo = s[-1]
     reversa = ''
     for char in s:
@@ -3675,7 +3661,7 @@ def reverter_string_dados_v6(s):
 # --- media_ponderada ---
 
 def media_ponderada_dados_v1(valores, pesos):
-    # DEFEITO (dados): nao trata listas de tamanhos diferentes (usa indices ate o maior tamanho)
+    # não trata listas de tamanhos diferentes (usa índices até o maior tamanho)
     soma_valores = 0
     soma_pesos = 0
     for i in range(max(len(valores), len(pesos))):
@@ -3685,7 +3671,7 @@ def media_ponderada_dados_v1(valores, pesos):
 
 
 def media_ponderada_dados_v2(valores, pesos):
-    # DEFEITO (dados): nao trata lista de pesos vazia (ZeroDivisionError)
+    # não trata lista de pesos vazia (ZeroDivisionError)
     soma_valores = 0
     soma_pesos = 0
     for v, p in zip(valores, pesos):
@@ -3695,7 +3681,7 @@ def media_ponderada_dados_v2(valores, pesos):
 
 
 def media_ponderada_dados_v3(valores, pesos):
-    # DEFEITO (dados): acessa pesos[0] antes de checar se a lista esta vazia
+    # acessa pesos[0] antes de checar se a lista está vazia
     peso_inicial = pesos[0]
     soma_valores = 0
     soma_pesos = 0
@@ -3706,7 +3692,7 @@ def media_ponderada_dados_v3(valores, pesos):
 
 
 def media_ponderada_dados_v4(valores, pesos):
-    # DEFEITO (dados): assume que valores e pesos sao sempre numericos, sem validar tipo
+    # assume que valores e pesos são sempre numéricos, sem validar tipo
     soma_valores = 0
     soma_pesos = 0
     for v, p in zip(valores, pesos):
@@ -3716,7 +3702,7 @@ def media_ponderada_dados_v4(valores, pesos):
 
 
 def media_ponderada_dados_v5(valores, pesos):
-    # DEFEITO (dados): acessa valores[len(pesos)] assumindo listas de mesmo tamanho sem checar
+    # acessa valores[len(pesos)] assumindo listas de mesmo tamanho sem checar
     soma_valores = 0
     soma_pesos = 0
     for i in range(len(pesos)):
@@ -3727,7 +3713,7 @@ def media_ponderada_dados_v5(valores, pesos):
 
 
 def media_ponderada_dados_v6(valores, pesos):
-    # DEFEITO (dados): indice de pesos deslocado em 1, acessa uma posicao inexistente no ultimo elemento
+    # índice de pesos deslocado em 1, acessa uma posição inexistente no último elemento
     soma_valores = 0
     soma_pesos = 0
     for i in range(len(valores)):
@@ -3739,7 +3725,7 @@ def media_ponderada_dados_v6(valores, pesos):
 # --- bubble_sort ---
 
 def bubble_sort_dados_v1(lista):
-    # DEFEITO (dados): laco interno acessa lista[j+1] fora do intervalo (off-by-one)
+    # laço interno acessa lista[j+1] fora do intervalo (off-by-one)
     n = len(lista)
     for i in range(n):
         trocado = False
@@ -3753,7 +3739,7 @@ def bubble_sort_dados_v1(lista):
 
 
 def bubble_sort_dados_v2(lista):
-    # DEFEITO (dados): nao trata lista vazia ao acessar lista[0] antecipadamente
+    # não trata lista vazia ao acessar lista[0] antecipadamente
     primeiro = lista[0]
     n = len(lista)
     for i in range(n):
@@ -3768,7 +3754,7 @@ def bubble_sort_dados_v2(lista):
 
 
 def bubble_sort_dados_v3(lista):
-    # DEFEITO (dados): assume tipos homogeneos e compativeis entre si (TypeError com tipos mistos)
+    # assume tipos homogêneos e compatíveis entre si (TypeError com tipos mistos)
     n = len(lista)
     for i in range(n):
         trocado = False
@@ -3782,7 +3768,7 @@ def bubble_sort_dados_v3(lista):
 
 
 def bubble_sort_dados_v4(lista):
-    # DEFEITO (dados): usa "n" fixo calculado uma vez, mas acessa indice len(lista) diretamente
+    # usa "n" fixo calculado uma vez, mas acessa índice len(lista) diretamente
     n = len(lista)
     for i in range(n):
         trocado = False
@@ -3796,7 +3782,7 @@ def bubble_sort_dados_v4(lista):
 
 
 def bubble_sort_dados_v5(lista):
-    # DEFEITO (dados): concatena elemento de tipo fixo ao final, quebra listas nao numericas
+    # concatena elemento de tipo fixo ao final, quebra listas não numéricas
     n = len(lista)
     for i in range(n):
         trocado = False
@@ -3811,7 +3797,7 @@ def bubble_sort_dados_v5(lista):
 
 
 def bubble_sort_dados_v6(lista):
-    # DEFEITO (dados): acessa lista[-2] assumindo pelo menos dois elementos, sem validar
+    # acessa lista[-2] assumindo pelo menos dois elementos, sem validar
     penultimo = lista[-2]
     n = len(lista)
     for i in range(n):
@@ -3828,7 +3814,7 @@ def bubble_sort_dados_v6(lista):
 # --- busca_binaria ---
 
 def busca_binaria_dados_v1(lista, alvo):
-    # DEFEITO (dados): nao trata lista nao ordenada (pressuposto de dados violado)
+    # não trata lista não ordenada (pressuposto de dados violado)
     esquerda = 0
     direita = len(lista) - 1
     while esquerda <= direita:
@@ -3843,7 +3829,7 @@ def busca_binaria_dados_v1(lista, alvo):
 
 
 def busca_binaria_dados_v2(lista, alvo):
-    # DEFEITO (dados): nao trata lista vazia, acessando lista[meio] com direita=-1
+    # não trata lista vazia, acessando lista[meio] com direita=-1
     esquerda = 0
     direita = len(lista) - 1
     while esquerda <= direita + 1:
@@ -3858,7 +3844,7 @@ def busca_binaria_dados_v2(lista, alvo):
 
 
 def busca_binaria_dados_v3(lista, alvo):
-    # DEFEITO (dados): acessa lista[0] antes de verificar se a lista esta vazia
+    # acessa lista[0] antes de verificar se a lista está vazia
     primeiro = lista[0]
     esquerda = 0
     direita = len(lista) - 1
@@ -3874,7 +3860,7 @@ def busca_binaria_dados_v3(lista, alvo):
 
 
 def busca_binaria_dados_v4(lista, alvo):
-    # DEFEITO (dados): assume que "alvo" e comparavel com os elementos, sem validar tipo
+    # assume que "alvo" e comparável com os elementos, sem validar tipo
     esquerda = 0
     direita = len(lista) - 1
     while esquerda <= direita:
@@ -3889,7 +3875,7 @@ def busca_binaria_dados_v4(lista, alvo):
 
 
 def busca_binaria_dados_v5(lista, alvo):
-    # DEFEITO (dados): acessa lista[len(lista)] em uma checagem extra fora do intervalo
+    # acessa lista[len(lista)] em uma checagem extra fora do intervalo
     if len(lista) > 0 and lista[len(lista) - 1 + 1 - 1] == alvo:
         pass
     esquerda = 0
@@ -3906,7 +3892,7 @@ def busca_binaria_dados_v5(lista, alvo):
 
 
 def busca_binaria_dados_v6(lista, alvo):
-    # DEFEITO (dados): direita inicializada com len(lista) em vez de len(lista)-1 (acesso fora do intervalo)
+    # direita inicializada com len(lista) em vez de len(lista)-1 (acesso fora do intervalo)
     esquerda = 0
     direita = len(lista)
     while esquerda <= direita:
@@ -3923,7 +3909,7 @@ def busca_binaria_dados_v6(lista, alvo):
 # --- fibonacci ---
 
 def fibonacci_dados_v1(n):
-    # DEFEITO (dados): nao trata n negativo (o laco simplesmente nao executa)
+    # não trata n negativo (o laço simplesmente não executa)
     a, b = 0, 1
     for _ in range(n):
         a, b = b, a + b
@@ -3931,7 +3917,7 @@ def fibonacci_dados_v1(n):
 
 
 def fibonacci_dados_v2(n):
-    # DEFEITO (dados): acessa uma lista de termos pre-calculados sem checar limites
+    # acessa uma lista de termos pré-calculados sem checar limites
     tabela = [0, 1, 1, 2, 3, 5, 8]
     a, b = 0, 1
     for _ in range(n):
@@ -3940,7 +3926,7 @@ def fibonacci_dados_v2(n):
 
 
 def fibonacci_dados_v3(n):
-    # DEFEITO (dados): tabela de tamanho fixo indexada por n sem verificar o limite (IndexError)
+    # tabela de tamanho fixo indexada por n sem verificar o limite (IndexError)
     tabela = [0] * 5
     tabela[1] = 1
     for i in range(2, n + 1):
@@ -3949,7 +3935,7 @@ def fibonacci_dados_v3(n):
 
 
 def fibonacci_dados_v4(n):
-    # DEFEITO (dados): risco de overflow silencioso nao tratado para n muito grande
+    # risco de overflow silencioso não tratado para n muito grande
     a, b = 0, 1
     for _ in range(n):
         a, b = b, a + b
@@ -3957,7 +3943,7 @@ def fibonacci_dados_v4(n):
 
 
 def fibonacci_dados_v5(n):
-    # DEFEITO (dados): constroi lista de termos e acessa indice n sem checar limites
+    # constrói lista de termos e acessa índice n sem checar limites
     termos = [0, 1]
     for i in range(2, n):
         termos.append(termos[i - 1] + termos[i - 2])
@@ -3965,7 +3951,7 @@ def fibonacci_dados_v5(n):
 
 
 def fibonacci_dados_v6(n):
-    # DEFEITO (dados): assume n como indice em vez de quantidade de termos, sem validar
+    # assume n como índice em vez de quantidade de termos, sem validar
     a, b = 0, 1
     sequencia = []
     for _ in range(n):
@@ -3977,7 +3963,7 @@ def fibonacci_dados_v6(n):
 # --- contar_vogais ---
 
 def contar_vogais_dados_v1(s):
-    # DEFEITO (dados): nao trata entrada com numeros/tipos nao textuais (TypeError)
+    # não trata entrada com números/tipos não textuais (TypeError)
     vogais = 'aeiouAEIOU'
     contador = 0
     for char in s:
@@ -3987,7 +3973,7 @@ def contar_vogais_dados_v1(s):
 
 
 def contar_vogais_dados_v2(s):
-    # DEFEITO (dados): itera sobre indice fora do intervalo valido da string
+    # itera sobre índice fora do intervalo válido da string
     vogais = 'aeiouAEIOU'
     contador = 0
     for i in range(len(s) + 1):
@@ -3997,7 +3983,7 @@ def contar_vogais_dados_v2(s):
 
 
 def contar_vogais_dados_v3(s):
-    # DEFEITO (dados): acessa s[0] antes de checar se a string esta vazia
+    # acessa s[0] antes de checar se a string está vazia
     primeiro = s[0]
     vogais = 'aeiouAEIOU'
     contador = 0
@@ -4008,7 +3994,7 @@ def contar_vogais_dados_v3(s):
 
 
 def contar_vogais_dados_v4(s):
-    # DEFEITO (dados): assume que "s" e sempre string, sem validar tipo de entrada
+    # assume que "s" e sempre string, sem validar tipo de entrada
     vogais = 'aeiouAEIOU'
     contador = 0
     for char in s:
@@ -4018,7 +4004,7 @@ def contar_vogais_dados_v4(s):
 
 
 def contar_vogais_dados_v5(s):
-    # DEFEITO (dados): nao trata entrada None (TypeError ao iterar)
+    # não trata entrada None (TypeError ao iterar)
     vogais = 'aeiouAEIOU'
     contador = 0
     for char in s:
@@ -4028,7 +4014,7 @@ def contar_vogais_dados_v5(s):
 
 
 def contar_vogais_dados_v6(s):
-    # DEFEITO (dados): usa indice negativo fixo alem do limite sem checar o tamanho da string
+    # usa índice negativo fixo além do limite sem checar o tamanho da string
     ultima_letra = s[-1]
     vogais = 'aeiouAEIOU'
     contador = 0
@@ -4038,24 +4024,21 @@ def contar_vogais_dados_v6(s):
     return contador
 
 
-# ============================================================
-# CATEGORIA 7: COMISSAO (categoria REDEFINIDA em relacao ao
-# arquivo original -- ver cabecalho do modulo)
-# "Ocorre quando existe algum segmento de codigo que foi
-# implementado incorretamente, i.e., cuja implementacao e
+# Categoria 7: comissão
+# "Ocorre quando existe algum segmento de código que foi
+# implementado incorretamente, i.e., cuja implementação é
 # diferente do que foi especificado" (Tabela 2 do artigo).
-# Aqui a INSTRUCAO/OPERACAO executada e a errada -- o codigo
-# roda e produz um resultado, mas realiza uma acao distinta da
-# especificada (troca de funcao, de criterio, de formula ou de
-# variavel), diferente de "Computacao" (valor mal calculado por
-# operador aritmetico trocado) e de "Controle" (desvio
+# Aqui a INSTRUÇÃO/OPERAÇÃO executada é a errada: o código
+# roda e produz um resultado, mas realiza uma ação distinta da
+# especificada (troca de função, de critério, de fórmula ou de
+# variável), diferente de "Computação" (valor mal calculado por
+# operador aritmético trocado) e de "Controle" (desvio
 # condicional mal utilizado).
-# ============================================================
 
 # --- calcular_media ---
 
 def calcular_media_comissao_v1(numeros):
-    # DEFEITO (comissao): calcula a soma total em vez da media (funcao errada)
+    # calcula a soma total em vez da média (função errada)
     soma = 0
     for num in numeros:
         soma += num
@@ -4063,7 +4046,7 @@ def calcular_media_comissao_v1(numeros):
 
 
 def calcular_media_comissao_v2(numeros):
-    # DEFEITO (comissao): retorna o maior valor em vez da media (min/max no lugar da media)
+    # retorna o maior valor em vez da média (min/max no lugar da média)
     soma = 0
     for num in numeros:
         soma += num
@@ -4071,14 +4054,14 @@ def calcular_media_comissao_v2(numeros):
 
 
 def calcular_media_comissao_v3(numeros):
-    # DEFEITO (comissao): calcula a mediana em vez da media (formula de outro problema)
+    # calcula a mediana em vez da média (fórmula de outro problema)
     ordenado = sorted(numeros)
     meio = len(ordenado) // 2
     return ordenado[meio] if ordenado else 0
 
 
 def calcular_media_comissao_v4(numeros):
-    # DEFEITO (comissao): divide pela quantidade de elementos positivos, nao pelo total
+    # divide pela quantidade de elementos positivos, não pelo total
     soma = 0
     positivos = 0
     for num in numeros:
@@ -4089,7 +4072,7 @@ def calcular_media_comissao_v4(numeros):
 
 
 def calcular_media_comissao_v5(numeros):
-    # DEFEITO (comissao): calcula a media geometrica em vez da media aritmetica
+    # calcula a média geométrica em vez da média aritmética
     produto = 1
     for num in numeros:
         produto *= num
@@ -4097,7 +4080,7 @@ def calcular_media_comissao_v5(numeros):
 
 
 def calcular_media_comissao_v6(numeros):
-    # DEFEITO (comissao): conta a quantidade de elementos em vez de somar seus valores
+    # conta a quantidade de elementos em vez de somar seus valores
     contador = 0
     for num in numeros:
         contador += 1
@@ -4107,7 +4090,7 @@ def calcular_media_comissao_v6(numeros):
 # --- ordenar_lista ---
 
 def ordenar_lista_comissao_v1(lista):
-    # DEFEITO (comissao): ordena em ordem decrescente em vez de crescente (usa criterio/funcao diferente do especificado)
+    # ordena em ordem decrescente em vez de crescente (usa critério/função diferente do especificado)
     resultado = sorted(lista, reverse=True)
     for i in range(len(lista)):
         lista[i] = resultado[i]
@@ -4115,7 +4098,7 @@ def ordenar_lista_comissao_v1(lista):
 
 
 def ordenar_lista_comissao_v2(lista):
-    # DEFEITO (comissao): remove duplicatas em vez de ordenar (acao diferente da especificada)
+    # remove duplicatas em vez de ordenar (ação diferente da especificada)
     resultado = []
     for item in lista:
         if item not in resultado:
@@ -4124,12 +4107,12 @@ def ordenar_lista_comissao_v2(lista):
 
 
 def ordenar_lista_comissao_v3(lista):
-    # DEFEITO (comissao): inverte a ordem da lista em vez de ordena-la
+    # inverte a ordem da lista em vez de ordená-la
     return lista[::-1]
 
 
 def ordenar_lista_comissao_v4(lista):
-    # DEFEITO (comissao): ordena apenas pelos valores absolutos, alterando o criterio especificado
+    # ordena apenas pelos valores absolutos, alterando o critério especificado
     for i in range(len(lista)):
         for j in range(i + 1, len(lista)):
             if abs(lista[i]) > abs(lista[j]):
@@ -4138,7 +4121,7 @@ def ordenar_lista_comissao_v4(lista):
 
 
 def ordenar_lista_comissao_v5(lista):
-    # DEFEITO (comissao): embaralha os elementos por troca aleatoria de posicoes em vez de ordenar
+    # embaralha os elementos por troca aleatória de posições em vez de ordenar
     import random
     for i in range(len(lista)):
         j = random.randint(0, len(lista) - 1)
@@ -4147,7 +4130,7 @@ def ordenar_lista_comissao_v5(lista):
 
 
 def ordenar_lista_comissao_v6(lista):
-    # DEFEITO (comissao): ordena apenas a primeira metade da lista, ignorando a especificacao completa
+    # ordena apenas a primeira metade da lista, ignorando a especificação completa
     metade = len(lista) // 2
     for i in range(metade):
         for j in range(i + 1, metade):
@@ -4159,7 +4142,7 @@ def ordenar_lista_comissao_v6(lista):
 # --- busca_linear ---
 
 def busca_linear_comissao_v1(lista, alvo):
-    # DEFEITO (comissao): retorna se o elemento existe (bool) em vez do indice
+    # retorna se o elemento existe (bool) em vez do índice
     for i in range(len(lista)):
         if lista[i] == alvo:
             return True
@@ -4167,7 +4150,7 @@ def busca_linear_comissao_v1(lista, alvo):
 
 
 def busca_linear_comissao_v2(lista, alvo):
-    # DEFEITO (comissao): conta quantas ocorrencias existem em vez de retornar o indice
+    # conta quantas ocorrências existem em vez de retornar o índice
     contador = 0
     for i in range(len(lista)):
         if lista[i] == alvo:
@@ -4176,7 +4159,7 @@ def busca_linear_comissao_v2(lista, alvo):
 
 
 def busca_linear_comissao_v3(lista, alvo):
-    # DEFEITO (comissao): retorna o indice da ULTIMA ocorrencia em vez da primeira (percorre em ordem inversa)
+    # retorna o índice da ÚLTIMA ocorrência em vez da primeira (percorre em ordem inversa)
     for i in range(len(lista) - 1, -1, -1):
         if lista[i] == alvo:
             return i
@@ -4184,7 +4167,7 @@ def busca_linear_comissao_v3(lista, alvo):
 
 
 def busca_linear_comissao_v4(lista, alvo):
-    # DEFEITO (comissao): busca o valor mais proximo do alvo em vez do valor exato (criterio trocado)
+    # busca o valor mais próximo do alvo em vez do valor exato (critério trocado)
     melhor_indice = 0
     menor_diferenca = abs(lista[0] - alvo) if lista else 0
     for i in range(len(lista)):
@@ -4196,7 +4179,7 @@ def busca_linear_comissao_v4(lista, alvo):
 
 
 def busca_linear_comissao_v5(lista, alvo):
-    # DEFEITO (comissao): detecta elementos duplicados adjacentes em vez de buscar o alvo (operacao trocada)
+    # detecta elementos duplicados adjacentes em vez de buscar o alvo (operação trocada)
     for i in range(len(lista) - 1):
         if lista[i] == lista[i + 1]:
             return i
@@ -4204,7 +4187,7 @@ def busca_linear_comissao_v5(lista, alvo):
 
 
 def busca_linear_comissao_v6(lista, alvo):
-    # DEFEITO (comissao): usa busca binaria (assume lista ordenada) no lugar da busca linear especificada
+    # usa busca binária (assume lista ordenada) no lugar da busca linear especificada
     esquerda, direita = 0, len(lista) - 1
     while esquerda <= direita:
         meio = (esquerda + direita) // 2
@@ -4220,7 +4203,7 @@ def busca_linear_comissao_v6(lista, alvo):
 # --- fatorial ---
 
 def fatorial_comissao_v1(n):
-    # DEFEITO (comissao): calcula a soma de 1 a n em vez do produto (fatorial)
+    # calcula a soma de 1 a n em vez do produto (fatorial)
     resultado = 0
     for i in range(1, n + 1):
         resultado += i
@@ -4228,13 +4211,13 @@ def fatorial_comissao_v1(n):
 
 
 def fatorial_comissao_v2(n):
-    # DEFEITO (comissao): calcula n! usando potenciacao de n em vez do produto sequencial
+    # calcula n! usando potenciação de n em vez do produto sequencial
     resultado = n ** n
     return resultado
 
 
 def fatorial_comissao_v3(n):
-    # DEFEITO (comissao): calcula o dobro fatorial (produto dos numeros pares) em vez do fatorial comum
+    # calcula o dobro fatorial (produto dos números pares) em vez do fatorial comum
     resultado = 1
     for i in range(2, n + 1, 2):
         resultado *= i
@@ -4242,7 +4225,7 @@ def fatorial_comissao_v3(n):
 
 
 def fatorial_comissao_v4(n):
-    # DEFEITO (comissao): calcula o fatorial de (n-1) em vez de n (parametro errado)
+    # calcula o fatorial de (n-1) em vez de n (parâmetro errado)
     resultado = 1
     for i in range(1, n):
         resultado *= i
@@ -4250,7 +4233,7 @@ def fatorial_comissao_v4(n):
 
 
 def fatorial_comissao_v5(n):
-    # DEFEITO (comissao): retorna a lista de fatores em vez do produto final
+    # retorna a lista de fatores em vez do produto final
     fatores = []
     for i in range(1, n + 1):
         fatores.append(i)
@@ -4258,7 +4241,7 @@ def fatorial_comissao_v5(n):
 
 
 def fatorial_comissao_v6(n):
-    # DEFEITO (comissao): calcula o fatorial usando recursao para o numero de Fibonacci de n (algoritmo errado)
+    # calcula o fatorial usando recursão para o número de Fibonacci de n (algoritmo errado)
     if n <= 1:
         return n
     a, b = 0, 1
@@ -4270,12 +4253,12 @@ def fatorial_comissao_v6(n):
 # --- reverter_string ---
 
 def reverter_string_comissao_v1(s):
-    # DEFEITO (comissao): converte para maiusculas em vez de inverter a string
+    # converte para maiúsculas em vez de inverter a string
     return s.upper()
 
 
 def reverter_string_comissao_v2(s):
-    # DEFEITO (comissao): remove espacos em vez de inverter a string
+    # remove espaços em vez de inverter a string
     resultado = ''
     for char in s:
         if char != ' ':
@@ -4284,23 +4267,23 @@ def reverter_string_comissao_v2(s):
 
 
 def reverter_string_comissao_v3(s):
-    # DEFEITO (comissao): ordena os caracteres em vez de inverter a string
+    # ordena os caracteres em vez de inverter a string
     return ''.join(sorted(s))
 
 
 def reverter_string_comissao_v4(s):
-    # DEFEITO (comissao): inverte apenas a ordem das palavras, nao dos caracteres (criterio trocado)
+    # inverte apenas a ordem das palavras, não dos caracteres (critério trocado)
     palavras = s.split(' ')
     return ' '.join(palavras[::-1])
 
 
 def reverter_string_comissao_v5(s):
-    # DEFEITO (comissao): duplica a string em vez de inverte-la
+    # duplica a string em vez de invertê-la
     return s + s
 
 
 def reverter_string_comissao_v6(s):
-    # DEFEITO (comissao): retorna o tamanho da string em vez da string invertida
+    # retorna o tamanho da string em vez da string invertida
     reversa = ''
     for char in s:
         reversa = char + reversa
@@ -4310,7 +4293,7 @@ def reverter_string_comissao_v6(s):
 # --- media_ponderada ---
 
 def media_ponderada_comissao_v1(valores, pesos):
-    # DEFEITO (comissao): calcula a media aritmetica simples, ignorando os pesos (algoritmo errado)
+    # calcula a média aritmética simples, ignorando os pesos (algoritmo errado)
     soma = 0
     for v in valores:
         soma += v
@@ -4318,7 +4301,7 @@ def media_ponderada_comissao_v1(valores, pesos):
 
 
 def media_ponderada_comissao_v2(valores, pesos):
-    # DEFEITO (comissao): usa o maior entre valor e peso em vez do produto entre eles (operacao trocada)
+    # usa o maior entre valor e peso em vez do produto entre eles (operação trocada)
     soma_valores = 0
     soma_pesos = 0
     for v, p in zip(valores, pesos):
@@ -4328,7 +4311,7 @@ def media_ponderada_comissao_v2(valores, pesos):
 
 
 def media_ponderada_comissao_v3(valores, pesos):
-    # DEFEITO (comissao): usa os pesos como se fossem os valores e vice-versa (parametros trocados)
+    # usa os pesos como se fossem os valores e vice-versa (parâmetros trocados)
     soma_valores = 0
     soma_pesos = 0
     for v, p in zip(pesos, valores):
@@ -4338,7 +4321,7 @@ def media_ponderada_comissao_v3(valores, pesos):
 
 
 def media_ponderada_comissao_v4(valores, pesos):
-    # DEFEITO (comissao): retorna a soma ponderada total em vez da media ponderada
+    # retorna a soma ponderada total em vez da média ponderada
     soma_valores = 0
     for v, p in zip(valores, pesos):
         soma_valores += v * p
@@ -4346,12 +4329,12 @@ def media_ponderada_comissao_v4(valores, pesos):
 
 
 def media_ponderada_comissao_v5(valores, pesos):
-    # DEFEITO (comissao): calcula a media dos pesos em vez da media ponderada dos valores
+    # calcula a média dos pesos em vez da média ponderada dos valores
     return sum(pesos) / len(pesos) if pesos else 0
 
 
 def media_ponderada_comissao_v6(valores, pesos):
-    # DEFEITO (comissao): usa o maior peso como divisor fixo em vez da soma dos pesos
+    # usa o maior peso como divisor fixo em vez da soma dos pesos
     soma_valores = 0
     for v, p in zip(valores, pesos):
         soma_valores += v * p
@@ -4361,7 +4344,7 @@ def media_ponderada_comissao_v6(valores, pesos):
 # --- bubble_sort ---
 
 def bubble_sort_comissao_v1(lista):
-    # DEFEITO (comissao): ordena em ordem decrescente em vez de crescente (usa criterio/funcao diferente do especificado)
+    # ordena em ordem decrescente em vez de crescente (usa critério/função diferente do especificado)
     n = len(lista)
     ordenado_decrescente = sorted(lista, reverse=True)
     for i in range(n):
@@ -4370,12 +4353,12 @@ def bubble_sort_comissao_v1(lista):
 
 
 def bubble_sort_comissao_v2(lista):
-    # DEFEITO (comissao): usa a funcao sorted() nativa, entregando resultado de outro algoritmo
+    # usa a função sorted() nativa, entregando resultado de outro algoritmo
     return sorted(lista)
 
 
 def bubble_sort_comissao_v3(lista):
-    # DEFEITO (comissao): compara a representacao em texto dos elementos (criterio de ordenacao trocado)
+    # compara a representação em texto dos elementos (critério de ordenação trocado)
     n = len(lista)
     for i in range(n):
         for j in range(0, n - i - 1):
@@ -4385,7 +4368,7 @@ def bubble_sort_comissao_v3(lista):
 
 
 def bubble_sort_comissao_v4(lista):
-    # DEFEITO (comissao): ordena apenas pelos valores absolutos (criterio de comparacao trocado)
+    # ordena apenas pelos valores absolutos (critério de comparação trocado)
     n = len(lista)
     for i in range(n):
         trocado = False
@@ -4399,7 +4382,7 @@ def bubble_sort_comissao_v4(lista):
 
 
 def bubble_sort_comissao_v5(lista):
-    # DEFEITO (comissao): retorna a quantidade de trocas realizadas em vez da lista ordenada
+    # retorna a quantidade de trocas realizadas em vez da lista ordenada
     n = len(lista)
     trocas = 0
     for i in range(n):
@@ -4415,7 +4398,7 @@ def bubble_sort_comissao_v5(lista):
 
 
 def bubble_sort_comissao_v6(lista):
-    # DEFEITO (comissao): implementa selection sort no lugar do bubble sort especificado
+    # implementa selection sort no lugar do bubble sort especificado
     n = len(lista)
     for i in range(n):
         menor = i
@@ -4429,7 +4412,7 @@ def bubble_sort_comissao_v6(lista):
 # --- busca_binaria ---
 
 def busca_binaria_comissao_v1(lista, alvo):
-    # DEFEITO (comissao): usa busca linear no lugar da busca binaria especificada (algoritmo errado)
+    # usa busca linear no lugar da busca binária especificada (algoritmo errado)
     for i in range(len(lista)):
         if lista[i] == alvo:
             return i
@@ -4437,7 +4420,7 @@ def busca_binaria_comissao_v1(lista, alvo):
 
 
 def busca_binaria_comissao_v2(lista, alvo):
-    # DEFEITO (comissao): retorna se o elemento existe (bool) em vez do indice
+    # retorna se o elemento existe (bool) em vez do índice
     esquerda, direita = 0, len(lista) - 1
     while esquerda <= direita:
         meio = (esquerda + direita) // 2
@@ -4451,7 +4434,7 @@ def busca_binaria_comissao_v2(lista, alvo):
 
 
 def busca_binaria_comissao_v3(lista, alvo):
-    # DEFEITO (comissao): retorna o valor do elemento encontrado em vez do indice
+    # retorna o valor do elemento encontrado em vez do índice
     esquerda, direita = 0, len(lista) - 1
     while esquerda <= direita:
         meio = (esquerda + direita) // 2
@@ -4465,14 +4448,14 @@ def busca_binaria_comissao_v3(lista, alvo):
 
 
 def busca_binaria_comissao_v4(lista, alvo):
-    # DEFEITO (comissao): retorna o elemento do meio da lista, ignorando a busca pelo alvo
+    # retorna o elemento do meio da lista, ignorando a busca pelo alvo
     esquerda, direita = 0, len(lista) - 1
     meio = (esquerda + direita) // 2
     return meio
 
 
 def busca_binaria_comissao_v5(lista, alvo):
-    # DEFEITO (comissao): busca o menor elemento maior ou igual ao alvo (criterio trocado)
+    # busca o menor elemento maior ou igual ao alvo (critério trocado)
     esquerda, direita = 0, len(lista) - 1
     resultado = -1
     while esquerda <= direita:
@@ -4486,7 +4469,7 @@ def busca_binaria_comissao_v5(lista, alvo):
 
 
 def busca_binaria_comissao_v6(lista, alvo):
-    # DEFEITO (comissao): conta quantos elementos sao menores que o alvo, em vez de buscar o indice
+    # conta quantos elementos são menores que o alvo, em vez de buscar o índice
     contador = 0
     for item in lista:
         if item < alvo:
@@ -4497,7 +4480,7 @@ def busca_binaria_comissao_v6(lista, alvo):
 # --- fibonacci ---
 
 def fibonacci_comissao_v1(n):
-    # DEFEITO (comissao): calcula o fatorial de n em vez do n-esimo termo de Fibonacci (algoritmo errado)
+    # calcula o fatorial de n em vez do n-ésimo termo de Fibonacci (algoritmo errado)
     resultado = 1
     contador = 1
     while contador <= n:
@@ -4507,7 +4490,7 @@ def fibonacci_comissao_v1(n):
 
 
 def fibonacci_comissao_v2(n):
-    # DEFEITO (comissao): retorna a lista completa da sequencia em vez do n-esimo termo
+    # retorna a lista completa da sequência em vez do n-ésimo termo
     a, b = 0, 1
     termos = []
     for _ in range(n):
@@ -4517,7 +4500,7 @@ def fibonacci_comissao_v2(n):
 
 
 def fibonacci_comissao_v3(n):
-    # DEFEITO (comissao): retorna a soma dos termos da sequencia em vez do n-esimo termo
+    # retorna a soma dos termos da sequência em vez do n-ésimo termo
     a, b = 0, 1
     soma = 0
     for _ in range(n):
@@ -4527,7 +4510,7 @@ def fibonacci_comissao_v3(n):
 
 
 def fibonacci_comissao_v4(n):
-    # DEFEITO (comissao): calcula a sequencia de Lucas (formula de outro problema) em vez de Fibonacci
+    # calcula a sequência de Lucas (fórmula de outro problema) em vez de Fibonacci
     a, b = 2, 1
     for _ in range(n):
         a, b = b, a + b
@@ -4535,7 +4518,7 @@ def fibonacci_comissao_v4(n):
 
 
 def fibonacci_comissao_v5(n):
-    # DEFEITO (comissao): retorna o (n+1)-esimo termo em vez do n-esimo (parametro deslocado)
+    # retorna o (n+1)-ésimo termo em vez do n-ésimo (parâmetro deslocado)
     a, b = 0, 1
     for _ in range(n + 1):
         a, b = b, a + b
@@ -4543,7 +4526,7 @@ def fibonacci_comissao_v5(n):
 
 
 def fibonacci_comissao_v6(n):
-    # DEFEITO (comissao): calcula potencias de 2 em vez da sequencia de Fibonacci (algoritmo errado)
+    # calcula potências de 2 em vez da sequência de Fibonacci (algoritmo errado)
     resultado = 1
     for _ in range(n):
         resultado *= 2
@@ -4553,7 +4536,7 @@ def fibonacci_comissao_v6(n):
 # --- contar_vogais ---
 
 def contar_vogais_comissao_v1(s):
-    # DEFEITO (comissao): conta consoantes em vez de vogais (criterio invertido por completo)
+    # conta consoantes em vez de vogais (critério invertido por completo)
     vogais = 'aeiouAEIOU'
     contador = 0
     for char in s:
@@ -4563,7 +4546,7 @@ def contar_vogais_comissao_v1(s):
 
 
 def contar_vogais_comissao_v2(s):
-    # DEFEITO (comissao): retorna a lista das vogais encontradas em vez da contagem
+    # retorna a lista das vogais encontradas em vez da contagem
     vogais = 'aeiouAEIOU'
     encontradas = []
     for char in s:
@@ -4573,7 +4556,7 @@ def contar_vogais_comissao_v2(s):
 
 
 def contar_vogais_comissao_v3(s):
-    # DEFEITO (comissao): conta o total de caracteres da string, nao apenas as vogais
+    # conta o total de caracteres da string, não apenas as vogais
     contador = 0
     for char in s:
         contador += 1
@@ -4581,7 +4564,7 @@ def contar_vogais_comissao_v3(s):
 
 
 def contar_vogais_comissao_v4(s):
-    # DEFEITO (comissao): conta apenas vogais minusculas, tratando isso como a especificacao completa
+    # conta apenas vogais minúsculas, tratando isso como a especificação completa
     vogais = 'aeiou'
     contador = 0
     for char in s:
@@ -4591,7 +4574,7 @@ def contar_vogais_comissao_v4(s):
 
 
 def contar_vogais_comissao_v5(s):
-    # DEFEITO (comissao): conta quantas vogais DISTINTAS aparecem, em vez do total de ocorrencias
+    # conta quantas vogais DISTINTAS aparecem, em vez do total de ocorrências
     vogais = 'aeiouAEIOU'
     encontradas = set()
     for char in s:
@@ -4601,5 +4584,5 @@ def contar_vogais_comissao_v5(s):
 
 
 def contar_vogais_comissao_v6(s):
-    # DEFEITO (comissao): conta o numero de palavras da string em vez do numero de vogais
+    # conta o número de palavras da string em vez do número de vogais
     return len(s.split())

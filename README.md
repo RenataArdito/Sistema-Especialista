@@ -1,38 +1,50 @@
-# Sistema Especialista para Inspeção de Código — Entrega de 20/09 a 26/09
+# Sistema Especialista para Inspeção de Código
 
-Trabalho de Conclusão de Curso — Universidade Presbiteriana Mackenzie (FCI).
-Artigo: *"Sistema Especialista Baseado em Machine Learning para Auxílio na Inspeção de Código Fonte e Classificação de Defeitos de Software"*.
+TCC de Sistemas de Informação, Universidade Presbiteriana Mackenzie (FCI):
+"Sistema Especialista Baseado em Machine Learning para Auxílio na Inspeção de Código Fonte e Classificação de Defeitos de Software".
+Grupo: Caroline Begiato Cabral, Guilherme Ponciano Voz e Renata Freire Ardito. Orientador: Luiz Carlos Machi Lozano.
 
-**Etapa do cronograma:** Extração de features e primeira avaliação do modelo — definição e extração dos atributos dos códigos, integração com o Random Forest e primeira avaliação com divisão 80/20, com análise preliminar de acurácia, precisão, recall, F1-score e matriz de confusão.
+## O que é
 
-📄 Documentação completa: [`Relatorio_Implementacao.docx`](Relatorio_Implementacao.docx)
+Um programa que recebe uma função Python com defeito e indica a qual de 7 categorias o defeito mais se parece
+(comissão, inicialização, computação, desempenho, controle, excesso, dados). Quando há um indício claro no código,
+mostra também uma frase explicando a classificação. O modelo é um Random Forest com 30 atributos tirados da
+estrutura do código.
 
-## O que esta entrega contém
+## Como instalar
 
-| Etapa | Arquivo | O que faz |
-| --- | --- | --- |
-| Base de dados | `dados/erros.py`, `dados/construir_dataset.py` | 420 funções com defeito (10 algoritmos × 7 categorias × 6 variantes) convertidas em tabela rotulada |
-| Pré-processamento (semana 13–19/09) | `preprocessamento/preprocessamento.py` | padronização do código por AST, remoção de comentários/nome da função (anti-vazamento de rótulo) |
-| Extração de features | `preprocessamento/preprocessamento.py` | 86 atributos estruturais e sintáticos em 9 grupos |
-| Primeira avaliação | `modelo/primeira_avaliacao.py`, `modelo/comum.py` | divisão 80/20, Random Forest, métricas e matriz de confusão |
-| Relatório | `relatorio/gerar_relatorio_semanal.py` | gera o relatório técnico a partir dos resultados |
-
-## Como executar
+Python 3 e as bibliotecas:
 
 ```bash
-pip install pandas numpy scikit-learn matplotlib seaborn python-docx
+pip install pandas numpy scikit-learn joblib matplotlib seaborn python-docx
+```
+
+## Como rodar
+
+```bash
 python executar_pipeline.py
 ```
 
-O comando executa, em ordem: base de dados → pré-processamento e extração de features → primeira avaliação (80/20) → relatório. Cada etapa também pode ser rodada isoladamente dentro da sua pasta (ex.: `cd modelo && python primeira_avaliacao.py`). Todos os resultados usam semente fixa (`random_state=42`) e são reprodutíveis.
+Roda as 7 etapas e gera os resultados em `resultados/`, o `dashboard.html` (abre no navegador) e o
+`Relatorio_do_Projeto.docx`.
 
-## Resultados (gerados em `resultados/`)
+Para classificar as funções de um arquivo qualquer, depois do pipeline:
 
-- `dataset_codigos.csv` e `dataset_features.csv`: base rotulada e matriz de 86 atributos por função.
-- `primeira_avaliacao.json` e `primeira_avaliacao_relatorio.txt`: métricas gerais e por categoria.
-- `primeira_avaliacao_matriz_confusao.png` e `primeira_avaliacao_importancia_features.png`: gráficos.
+```bash
+python modelo/classificar.py caminho/do/arquivo.py
+```
 
-## Autoria
+## Estrutura de pastas
 
-**Integrantes:** Caroline Begiato Cabral, Guilherme Ponciano Voz, Renata Freire Ardito
-**Orientador:** Luiz Carlos Machi Lozano
+| Pasta ou arquivo | Conteúdo |
+| --- | --- |
+| `dados/` | as 420 funções com defeito (`erros.py`), o gerador dos exemplos extras de treino e a montagem da tabela |
+| `preprocessamento/` | padronização do código e cálculo dos atributos |
+| `modelo/` | treino e avaliação, comparação de algoritmos, relevância e explicação, generalização, estudo das decisões e a ferramenta `classificar.py` |
+| `relatorio/` | gerador do `Relatorio_do_Projeto.docx` |
+| `resultados/` | tudo o que o pipeline gera |
+| `historico/` | material das entregas semanais anteriores |
+| `docs/` | declaração de uso de IA |
+| `dashboard.py` | gera o `dashboard.html` |
+| `executar_pipeline.py` | roda as 7 etapas |
+| `diario_de_decisoes.md` | o que testamos, decidimos e por quê |

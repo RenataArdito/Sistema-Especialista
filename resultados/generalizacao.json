@@ -1,0 +1,59 @@
+{
+  "final": {
+    "f1_visto": 0.6080626995476293,
+    "f1_nunca_visto": 0.5048871263194105,
+    "acuracia_visto": 0.6071428571428571,
+    "acuracia_nunca_visto": 0.4976190476190476,
+    "por_algoritmo": {
+      "bubble_sort": {
+        "visto": 0.5,
+        "nunca_visto": 0.2857142857142857
+      },
+      "busca_binaria": {
+        "visto": 0.6190476190476191,
+        "nunca_visto": 0.38095238095238093
+      },
+      "busca_linear": {
+        "visto": 0.5238095238095238,
+        "nunca_visto": 0.38095238095238093
+      },
+      "calcular_media": {
+        "visto": 0.6666666666666666,
+        "nunca_visto": 0.7619047619047619
+      },
+      "contar_vogais": {
+        "visto": 0.5238095238095238,
+        "nunca_visto": 0.4523809523809524
+      },
+      "fatorial": {
+        "visto": 0.6904761904761905,
+        "nunca_visto": 0.6904761904761905
+      },
+      "fibonacci": {
+        "visto": 0.6190476190476191,
+        "nunca_visto": 0.6190476190476191
+      },
+      "media_ponderada": {
+        "visto": 0.6428571428571429,
+        "nunca_visto": 0.42857142857142855
+      },
+      "ordenar_lista": {
+        "visto": 0.5952380952380952,
+        "nunca_visto": 0.35714285714285715
+      },
+      "reverter_string": {
+        "visto": 0.6904761904761905,
+        "nunca_visto": 0.6190476190476191
+      }
+    }
+  },
+  "inicial": {
+    "f1_visto": 0.5803311374851209,
+    "f1_nunca_visto": 0.4688726182645532
+  },
+  "robustez": {
+    "comentarios": 1.0,
+    "nomes curtos": 1.0,
+    "nomes longos": 1.0
+  }
+}

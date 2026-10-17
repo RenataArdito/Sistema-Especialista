@@ -1,0 +1,29 @@
+{
+  "limiar": 0.022,
+  "atributos_chave": {
+    "comissao": [],
+    "computacao": [],
+    "controle": [
+      "num_while",
+      "num_op_logicos",
+      "num_op_not",
+      "num_break",
+      "num_continue"
+    ],
+    "dados": [],
+    "desempenho": [
+      "custosas_em_lacos",
+      "chamadas_em_lacos",
+      "fatias_em_lacos",
+      "num_chamadas_recursivas"
+    ],
+    "excesso": [
+      "if_constante"
+    ],
+    "inicializacao": [
+      "uso_antes_definicao",
+      "atrib_none",
+      "reinit_em_laco"
+    ]
+  }
+}

@@ -1,44 +1,8 @@
 """
-preprocessamento.py
-====================
-Segunda etapa do pipeline (Pre-processamento + Extracao de features,
-conforme o diagrama de arquitetura do artigo).
-
-O artigo descreve esta etapa como "limpeza, padronizacao dos codigos e
-transformacao das informacoes em atributos relevantes (features),
-capazes de representar caracteristicas estruturais e sintaticas dos
-trechos de codigo". Ela e' usada de forma IDENTICA no treinamento e na
-inferencia sobre codigo novo (mesmas funcoes, mesmos atributos).
-
-1. LIMPEZA E PADRONIZACAO
-   - o codigo e' convertido em AST (ast.parse); comentarios deixam de
-     existir na arvore, o que elimina o vazamento de rotulo causado pelo
-     comentario "# DEFEITO (...)" presente nos exemplos sinteticos;
-   - docstrings sao removidas;
-   - o texto e' regenerado com ast.unparse, o que padroniza espacamento,
-     aspas, parenteses e quebras de linha (dois codigos equivalentes
-     passam a ter o mesmo texto);
-   - o nome da funcao e' substituido por '_f' no treinamento (o nome dos
-     exemplos sinteticos contem o rotulo).
-
-2. EXTRACAO DE ATRIBUTOS ESTRUTURAIS E SINTATICOS (via modulo `ast`)
-   Sao contagens e indicadores calculados sobre a arvore sintatica,
-   agrupados em GRUPOS_FEATURES (tamanho, lacos e fluxo, controle,
-   inicializacao, operacoes aritmeticas, acesso a dados, custo
-   computacional, redundancia, literais). Os 25 primeiros atributos
-   (FEATURES_BASE) sao os definidos na primeira versao do extrator; os
-   demais foram adicionados para representar sinais que a primeira
-   versao nao capturava.
-
-   O atributo 'uso_antes_definicao' conhece os parametros da funcao (coluna
-   'parametros' do dataset) e ignora nomes embutidos (len, range, sum),
-   nomes de funcoes aninhadas e variaveis de compreensoes; sem isso, uma
-   entrada da funcao seria confundida com uma variavel nao inicializada.
-
-Uso:
-    python3 preprocessamento.py
-Gera:
-    ../resultados/dataset_features.csv
+Etapa 2 do pipeline: padroniza o código de cada função e calcula os atributos usados pelo modelo.
+A padronização passa o código pela AST (some comentário, docstring e nome da função) e o reescreve
+com ast.unparse. Depois contamos laços, condições, variáveis usadas antes de ter valor etc.
+Para rodar: python preprocessamento.py
 """
 
 import ast
@@ -50,8 +14,13 @@ from collections import Counter
 
 import pandas as pd
 
+from atributos_especificos import FEATURES_ESPECIFICOS, GRUPOS_ESPECIFICOS, atributos_especificos
+
 ENTRADA_CSV = os.path.join(os.path.dirname(__file__), "..", "resultados", "dataset_codigos.csv")
 SAIDA_CSV = os.path.join(os.path.dirname(__file__), "..", "resultados", "dataset_features.csv")
+# base ampliada por mutação automática (dados/gerar_ampliacao.py), usada só no treino
+ENTRADA_AMPLIACAO_CSV = os.path.join(os.path.dirname(__file__), "..", "resultados", "dataset_ampliacao_codigos.csv")
+SAIDA_AMPLIACAO_CSV = os.path.join(os.path.dirname(__file__), "..", "resultados", "dataset_ampliacao_features.csv")
 
 NOMES_EMBUTIDOS = frozenset(dir(builtins))
 
@@ -60,7 +29,7 @@ FUNCOES_PURAS = frozenset({
     "sorted", "list", "sum", "len", "str", "int", "float", "min", "max", "abs",
     "reversed", "set", "dict", "tuple", "bool", "zip", "enumerate", "range",
 })
-# chamadas que percorrem ou copiam a colecao inteira (custo O(n))
+# chamadas que percorrem ou copiam a coleção inteira (custo O(n))
 FUNCOES_CUSTOSAS = frozenset({"sum", "sorted", "list", "min", "max", "set", "reversed", "tuple", "dict"})
 METODOS_CUSTOSOS = frozenset({"index", "count", "copy", "sort", "reverse"})
 FUNCOES_CONTADAS = ("len", "range", "sum", "sorted", "list", "str", "min", "max", "zip",
@@ -71,9 +40,8 @@ OPERADORES_ARIT = {ast.Add: "add", ast.Sub: "sub", ast.Mult: "mult", ast.Div: "d
 OPERADORES_CMP = {ast.Lt: "lt", ast.Gt: "gt", ast.LtE: "le", ast.GtE: "ge", ast.Eq: "eq",
                   ast.NotEq: "ne", ast.In: "in", ast.NotIn: "notin"}
 
-# ------------------------------------------------------------------
-# Catalogo de atributos, na ordem em que aparecem no dataset
-# ------------------------------------------------------------------
+# Catálogo de atributos candidatos, na ordem em que aparecem no dataset.
+# Os 25 primeiros foram os da primeira versão do extrator.
 FEATURES_BASE = [
     "num_linhas", "num_caracteres", "num_for", "num_while", "num_lacos_total", "num_if",
     "num_elif_else", "num_return", "num_break", "num_continue", "num_atribuicoes",
@@ -121,21 +89,83 @@ NOMES_FEATURES = list(dict.fromkeys(
     FEATURES_BASE
     + [f for grupo in GRUPOS_FEATURES.values() for f in grupo]
 ))
+# NOMES_FEATURES são os 86 atributos da primeira avaliação. Os específicos de comissão,
+# computação e dados ficam em atributos_especificos.py.
+TODAS_FEATURES = NOMES_FEATURES + FEATURES_ESPECIFICOS
+
+# Atributos do modelo final: os 30 mais relevantes entre os candidatos, escolhidos pela curva
+# de seleção de modelo/estudo_decisoes.py. A ordem é a do estudo, porque a ordem das colunas
+# muda o sorteio do Random Forest. Só estes vão para o dataset usado pelo modelo.
+ATRIBUTOS_FINAIS = [
+    "num_linhas", "num_while", "num_return", "num_break", "num_continue", "num_atribuicoes", "num_subscript",
+    "num_chamadas_funcao", "num_chamadas_recursivas", "num_op_relacionais", "num_op_logicos", "profundidade_maxima",
+    "uso_antes_definicao", "razao_atribuicoes_por_linha", "razao_subscript_por_linha", "guardas_retorno_antecipado",
+    "if_constante", "num_op_not", "reinit_em_laco", "atrib_none", "op_mult", "num_fatias", "indice_constante",
+    "chamadas_em_lacos", "custosas_em_lacos", "fatias_em_lacos", "num_defs_aninhadas", "operandos_identicos",
+    "indice_constante_sem_guarda", "literal_aritmetico_atipico",
+]
+# os mesmos 30, agrupados (só para documentação)
+GRUPOS_ATRIBUTOS_FINAIS = {
+    "tamanho do trecho": ["num_linhas"],
+    "lacos e fluxo de execucao": ["num_while", "num_return", "num_break", "num_continue", "profundidade_maxima",
+                                  "guardas_retorno_antecipado"],
+    "condicoes de controle": ["num_op_relacionais", "num_op_logicos", "num_op_not", "if_constante"],
+    "inicializacao de variaveis": ["uso_antes_definicao", "reinit_em_laco", "atrib_none", "num_atribuicoes",
+                                   "razao_atribuicoes_por_linha"],
+    "operacoes aritmeticas": ["op_mult", "literal_aritmetico_atipico"],
+    "acesso a dados": ["num_subscript", "razao_subscript_por_linha", "num_fatias", "indice_constante",
+                       "indice_constante_sem_guarda"],
+    "custo computacional": ["num_chamadas_funcao", "num_chamadas_recursivas", "chamadas_em_lacos", "custosas_em_lacos",
+                            "fatias_em_lacos", "num_defs_aninhadas"],
+    "codigo redundante": ["operandos_identicos"],
+}
+assert sorted(ATRIBUTOS_FINAIS) == sorted(a for g in GRUPOS_ATRIBUTOS_FINAIS.values() for a in g)
+# o que cada atributo mede, em palavras simples (usado no dashboard e no relatório)
+DESCRICAO_ATRIBUTOS = {
+    "num_linhas": "número de linhas do trecho",
+    "num_while": "quantos laços while existem",
+    "num_return": "quantos return existem",
+    "num_break": "quantos break (saída forçada de um laço) existem",
+    "num_continue": "quantos continue (pular para a próxima volta do laço) existem",
+    "profundidade_maxima": "quantos blocos (laços/ifs) estão um dentro do outro, no ponto mais fundo",
+    "guardas_retorno_antecipado": "quantos 'if ...: return' tratam casos especiais logo no início",
+    "num_op_relacionais": "quantas comparações (<, >, ==, in...)",
+    "num_op_logicos": "quantos and / or",
+    "num_op_not": "quantos not (condições negadas)",
+    "if_constante": "quantos if têm condição fixa, como if False (bloco que nunca executa)",
+    "uso_antes_definicao": "quantas vezes uma variável é lida antes de receber valor",
+    "reinit_em_laco": "variáveis zeradas dentro do laço que deveria acumulá-las",
+    "atrib_none": "variáveis que começam valendo None",
+    "num_atribuicoes": "quantas atribuições (=)",
+    "razao_atribuicoes_por_linha": "atribuições por linha (densidade de atribuições)",
+    "op_mult": "quantas multiplicações",
+    "literal_aritmetico_atipico": "constantes diferentes de 0 e 1 usadas em contas (j + 2, // 3)",
+    "num_subscript": "quantos acessos por posição (lista[i])",
+    "razao_subscript_por_linha": "acessos por posição por linha",
+    "num_fatias": "quantos fatiamentos (lista[a:b])",
+    "indice_constante": "acessos a posições fixas (lista[0], lista[-1])",
+    "indice_constante_sem_guarda": "posições fixas acessadas sem verificar antes se a coleção está vazia",
+    "num_chamadas_funcao": "quantas chamadas de função",
+    "num_chamadas_recursivas": "quantas vezes a função chama a si mesma",
+    "chamadas_em_lacos": "chamadas de função dentro de laços",
+    "custosas_em_lacos": "chamadas que percorrem a coleção inteira (sum, sorted, list) dentro de laços",
+    "fatias_em_lacos": "fatiamentos (cópias da coleção) dentro de laços",
+    "num_defs_aninhadas": "funções definidas dentro da função",
+    "operandos_identicos": "operações ou comparações entre o mesmo valor (x - x, a == a)",
+}
+assert set(DESCRICAO_ATRIBUTOS) == set(ATRIBUTOS_FINAIS)
 
 
-# ------------------------------------------------------------------
-# 1. LIMPEZA / PADRONIZACAO
-# ------------------------------------------------------------------
+# 1. Limpeza e padronização
 
-def parse_corpo(corpo: str, parametros: str = "") -> ast.FunctionDef:
-    """Reconstroi uma funcao a partir do corpo desindentado e da lista de
-    parametros (o dataset guarda os dois separadamente)."""
+def parse_corpo(corpo, parametros=""):
+    # monta de novo a função a partir do corpo e dos parâmetros (o dataset guarda os dois separados)
     assinatura = ", ".join(p for p in parametros.split(",") if p)
     fonte = f"def _f({assinatura}):\n" + textwrap.indent(corpo, "    ")
     return ast.parse(fonte).body[0]
 
 
-def _sem_docstring(func: ast.FunctionDef) -> ast.FunctionDef:
+def _sem_docstring(func):
     copia = copy.deepcopy(func)
     if (copia.body and isinstance(copia.body[0], ast.Expr)
             and isinstance(copia.body[0].value, ast.Constant)
@@ -144,23 +174,23 @@ def _sem_docstring(func: ast.FunctionDef) -> ast.FunctionDef:
     return copia
 
 
-def texto_corpo(func: ast.FunctionDef) -> str:
-    """Corpo da funcao padronizado (sem comentarios, docstring e nome)."""
+def texto_corpo(func):
+    # corpo padronizado, sem comentários, docstring e nome
     linhas = ast.unparse(_sem_docstring(func)).split("\n")
     # descarta decoradores e a linha 'def nome(...):'
     inicio = next(i for i, linha in enumerate(linhas) if linha.startswith(("def ", "async def ")))
     return textwrap.dedent("\n".join(linhas[inicio + 1:]))
 
 
-def limpar_codigo(corpo: str, parametros: str = "") -> str:
-    """Limpeza e padronizacao de um corpo de funcao (ver modulo)."""
+def limpar_codigo(corpo, parametros=""):
+    # limpeza e padronização de um corpo de função
     return texto_corpo(parse_corpo(corpo, parametros))
 
 
-def nomes_globais(arvore: ast.Module) -> frozenset:
-    """Nomes definidos no nivel do modulo (funcoes, classes, imports,
-    constantes). Sem isso, uma chamada a outra funcao do mesmo arquivo
-    seria confundida com variavel nao inicializada."""
+def nomes_globais(arvore):
+    """Nomes definidos no nível do módulo (funções, classes, imports,
+    constantes). Sem isso, uma chamada a outra função do mesmo arquivo
+    seria confundida com variável não inicializada."""
     nomes = set()
     for no in arvore.body:
         if isinstance(no, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
@@ -177,9 +207,8 @@ def nomes_globais(arvore: ast.Module) -> frozenset:
     return frozenset(nomes)
 
 
-def extrair_funcoes(fonte: str):
-    """Funcoes (de nivel superior e metodos) de um codigo-fonte completo.
-    Retorna (lista de FunctionDef, nomes globais do modulo)."""
+def extrair_funcoes(fonte):
+    # funções (e métodos) de um arquivo inteiro, mais os nomes globais do módulo
     arvore = ast.parse(fonte)
     funcoes = []
 
@@ -194,23 +223,21 @@ def extrair_funcoes(fonte: str):
     return funcoes, nomes_globais(arvore)
 
 
-# ------------------------------------------------------------------
-# 2. EXTRACAO DE ATRIBUTOS
-# ------------------------------------------------------------------
+# 2. Cálculo dos atributos
 
-def _nomes_lidos(no_ou_lista) -> set:
+def _nomes_lidos(no_ou_lista):
     lista = no_ou_lista if isinstance(no_ou_lista, list) else [no_ou_lista]
     return {sub.id for item in lista for sub in ast.walk(item)
             if isinstance(sub, ast.Name) and isinstance(sub.ctx, ast.Load)}
 
 
-def _nomes_armazenados(no_ou_lista) -> set:
+def _nomes_armazenados(no_ou_lista):
     lista = no_ou_lista if isinstance(no_ou_lista, list) else [no_ou_lista]
     return {sub.id for item in lista for sub in ast.walk(item)
             if isinstance(sub, ast.Name) and isinstance(sub.ctx, ast.Store)}
 
 
-def _e_constante(no, valor=None, tipos=None) -> bool:
+def _e_constante(no, valor=None, tipos=None):
     if not isinstance(no, ast.Constant) or isinstance(no.value, bool):
         return False
     if valor is not None:
@@ -218,21 +245,21 @@ def _e_constante(no, valor=None, tipos=None) -> bool:
     return tipos is None or isinstance(no.value, tipos)
 
 
-def _e_len(no) -> bool:
+def _e_len(no):
     return isinstance(no, ast.Call) and isinstance(no.func, ast.Name) and no.func.id == "len"
 
 
 def _pares_alvo_valor(alvo, valor):
-    """Pareia alvos e valores de uma atribuicao; a, b = x, y vira (a,x),(b,y)."""
+    # a, b = x, y vira os pares (a, x) e (b, y)
     if isinstance(alvo, ast.Tuple) and isinstance(valor, ast.Tuple) and len(alvo.elts) == len(valor.elts):
         return list(zip(alvo.elts, valor.elts))
     return [(alvo, valor)]
 
 
 class _Analisador(ast.NodeVisitor):
-    """Percorre a AST de uma funcao acumulando contadores e evidencias."""
+    # percorre a AST de uma função somando contadores e guardando as evidências
 
-    def __init__(self, nome_funcao: str):
+    def __init__(self, nome_funcao):
         self.nomes_funcao = [nome_funcao]
         self.c = Counter()
         self.evidencias = []
@@ -240,16 +267,16 @@ class _Analisador(ast.NodeVisitor):
         self.prof_bloco_max = 0
         self.prof_laco = 0
         self.prof_laco_max = 0
-        self.armazenados = {}          # nome -> linha da primeira atribuicao
+        self.armazenados = {}          # nome -> linha da primeira atribuição
         self.lidos = set()
-        self.pilha_lacos = []          # dicts com constantes/atualizacoes por laco
-        self.iteraveis_ativos = []     # nomes citados no iteravel de cada laco for
+        self.pilha_lacos = []          # dicts com constantes/atualizações por laço
+        self.iteraveis_ativos = []     # nomes usados no iterável de cada laço for
 
     # ---- utilidades ----
     def _ev(self, no, tipo, mensagem):
         self.evidencias.append({"linha": getattr(no, "lineno", 0), "tipo": tipo, "mensagem": mensagem})
 
-    def _em_laco(self) -> bool:
+    def _em_laco(self):
         return self.prof_laco > 0
 
     def _bloco(self, node, e_laco=False):
@@ -267,7 +294,7 @@ class _Analisador(ast.NodeVisitor):
         for no in nos:
             self.visit(no)
 
-    # ---- lacos ----
+    # ---- laços ----
     def visit_For(self, node):
         self.c["for"] += 1
         self.visit(node.iter)
@@ -354,7 +381,7 @@ class _Analisador(ast.NodeVisitor):
             self._ev(node, "codigo_redundante", "expressão cujo resultado é descartado")
         self.generic_visit(node)
 
-    # ---- funcoes aninhadas ----
+    # ---- funções aninhadas ----
     def visit_FunctionDef(self, node):
         self.c["defs_aninhadas"] += 1
         self.nomes_funcao.append(node.name)
@@ -373,7 +400,7 @@ class _Analisador(ast.NodeVisitor):
 
     visit_ListComp = visit_SetComp = visit_DictComp = visit_GeneratorExp = _compreensao
 
-    # ---- atribuicoes ----
+    # ---- atribuições ----
     def visit_Assign(self, node):
         self.c["atribuicoes"] += 1
         for alvo in node.targets:
@@ -423,7 +450,7 @@ class _Analisador(ast.NodeVisitor):
                 laco["updates"].add(node.target.id)
         self.generic_visit(node)
 
-    # ---- expressoes ----
+    # ---- expressões ----
     def visit_BinOp(self, node):
         nome_op = OPERADORES_ARIT.get(type(node.op))
         if nome_op:
@@ -528,11 +555,11 @@ class _Analisador(ast.NodeVisitor):
             self.armazenados.setdefault(node.id, node.lineno)
 
 
-def _uso_antes_definicao(func: ast.FunctionDef, globais: frozenset):
-    """Heuristica de fluxo (ordem textual das instrucoes): conta leituras
-    de nomes ainda nao definidos por parametro, atribuicao, laco for,
-    import ou funcao aninhada anteriores. Ignora nomes embutidos,
-    globais do modulo e variaveis locais de compreensoes/lambdas.
+def _uso_antes_definicao(func, globais):
+    """Heurística de fluxo (ordem textual das instruções): conta leituras
+    de nomes ainda não definidos por parâmetro, atribuição, laço for,
+    import ou função aninhada anteriores. Ignora nomes embutidos,
+    globais do módulo e variáveis locais de compreensoes/lambdas.
     Retorna a lista de (linha, nome)."""
     argumentos = func.args
     parametros = [a.arg for a in argumentos.posonlyargs + argumentos.args + argumentos.kwonlyargs]
@@ -620,10 +647,10 @@ def _uso_antes_definicao(func: ast.FunctionDef, globais: frozenset):
     return ocorrencias
 
 
-def analisar_funcao(func: ast.FunctionDef, globais: frozenset = frozenset()):
-    """Extrai os atributos e as evidencias de uma funcao.
-    Retorna (features: dict, evidencias: list[dict], corpo_limpo: str);
-    features tem exatamente as chaves de NOMES_FEATURES."""
+def analisar_funcao(func, globais=frozenset()):
+    """Extrai os atributos e as evidências de uma função.
+    Devolve (atributos, evidências, corpo limpo).
+    features tem exatamente as chaves de TODAS_FEATURES."""
     func = _sem_docstring(func)
     corpo = texto_corpo(func)
     nao_vazias = [linha for linha in corpo.split("\n") if linha.strip()]
@@ -634,7 +661,7 @@ def analisar_funcao(func: ast.FunctionDef, globais: frozenset = frozenset()):
         analisador.visit(stmt)
     c = analisador.c
 
-    # guardas de entrada: 'if <cond>: return ...' no nivel superior da funcao
+    # guardas de entrada: 'if <cond>: return ...' no nível superior da função
     guardas = sum(
         1 for stmt in func.body
         if isinstance(stmt, ast.If) and not stmt.orelse and stmt.body
@@ -702,29 +729,19 @@ def analisar_funcao(func: ast.FunctionDef, globais: frozenset = frozenset()):
     f["num_compreensoes"] = c["compreensoes"]
     for nome in FUNCOES_CONTADAS:
         f[f"chama_{nome}"] = c[f"chama_{nome}"]
+    f.update(atributos_especificos(func))
 
     evidencias = sorted(analisador.evidencias, key=lambda e: (e["linha"], e["tipo"]))
     return f, evidencias, corpo
 
 
-def analisar_corpo(corpo: str, parametros: str = ""):
-    """Atalho para o treinamento: corpo desindentado + parametros."""
+def analisar_corpo(corpo, parametros=""):
+    # atalho usado no treino: corpo sem indentação + parâmetros
     return analisar_funcao(parse_corpo(corpo, parametros))
 
 
-def extrair_features(codigo: str, parametros: str = ""):
-    """Mantida por compatibilidade: features de um corpo de funcao, ou
-    None se o codigo nao puder ser interpretado (erro de sintaxe)."""
-    try:
-        return analisar_corpo(codigo, parametros)[0]
-    except SyntaxError:
-        return None
-
-
-def main():
-    df = pd.read_csv(ENTRADA_CSV, keep_default_na=False)
-    print(f"Exemplos carregados: {len(df)}")
-
+def processar(df):
+    # limpa e calcula os atributos de cada linha; devolve a tabela e quantas falharam
     linhas_saida = []
     falhas = 0
     for _, row in df.iterrows():
@@ -743,27 +760,41 @@ def main():
         }
         registro.update(features)
         linhas_saida.append(registro)
+    return pd.DataFrame(linhas_saida), falhas
+
+
+def main():
+    df = pd.read_csv(ENTRADA_CSV, keep_default_na=False)
+    print(f"Exemplos carregados: {len(df)}")
+    df_saida, falhas = processar(df)
 
     if falhas:
-        print(f"AVISO: {falhas} exemplos falharam na extracao de features e foram descartados.")
+        print(f"Aviso: {falhas} exemplos não puderam ser lidos e foram descartados.")
 
-    df_saida = pd.DataFrame(linhas_saida)
+    colunas_saida = ["id", "algoritmo", "categoria", "defeituoso", "parametros", "codigo_limpo"] + ATRIBUTOS_FINAIS
     os.makedirs(os.path.dirname(SAIDA_CSV), exist_ok=True)
-    df_saida.to_csv(SAIDA_CSV, index=False)
+    df_saida[colunas_saida].to_csv(SAIDA_CSV, index=False)
 
-    print(f"\nFeatures extraidas: {len(NOMES_FEATURES)} atributos numericos "
-          f"({len(FEATURES_BASE)} da versao base + {len(NOMES_FEATURES) - len(FEATURES_BASE)} adicionais)")
+    print(f"\nAtributos gravados: os {len(ATRIBUTOS_FINAIS)} do modelo final (ATRIBUTOS_FINAIS), escolhidos entre "
+          f"{len(TODAS_FEATURES)} candidatos")
     print(f"Total de exemplos processados: {len(df_saida)}")
-    print(f"Dataset de features salvo em: {os.path.abspath(SAIDA_CSV)}")
+    print(f"Tabela de atributos salva em: {os.path.abspath(SAIDA_CSV)}")
 
-    # verificacao de sanidade anti-vazamento: nenhum rotulo de categoria
-    # (nem o termo 'defeito') pode aparecer no codigo ja limpo
+    # exemplos extras de treino (gerados na etapa 1)
+    if os.path.exists(ENTRADA_AMPLIACAO_CSV):
+        df_amp, falhas_amp = processar(pd.read_csv(ENTRADA_AMPLIACAO_CSV, keep_default_na=False))
+        df_amp[colunas_saida].to_csv(SAIDA_AMPLIACAO_CSV, index=False)
+        print(f"Exemplos extras: {len(df_amp)} processados ({falhas_amp} falhas), salvos em "
+              f"{os.path.abspath(SAIDA_AMPLIACAO_CSV)}")
+
+    # conferência contra vazamento: nenhum nome de categoria (nem a palavra 'defeito')
+    # pode sobrar no código limpo
     termos = set(df_saida["categoria"].unique()) | {"defeito"}
     vazamentos = sum(
         1 for codigo in df_saida["codigo_limpo"] if any(t in codigo.lower() for t in termos)
     )
-    print(f"\nVerificacao anti-vazamento: {vazamentos}/{len(df_saida)} exemplos ainda "
-          f"contem algum rotulo de categoria no codigo limpo (esperado: 0).")
+    print(f"\nConferência contra vazamento: {vazamentos}/{len(df_saida)} exemplos ainda "
+          f"contêm algum nome de categoria no código limpo (o esperado é 0).")
 
 
 if __name__ == "__main__":

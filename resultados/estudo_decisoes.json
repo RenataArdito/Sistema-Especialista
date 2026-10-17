@@ -1,0 +1,403 @@
+{
+  "regra": {
+    "tolerancia": 0.01,
+    "tolerancia_validade": 0.02,
+    "faixa_simples": [
+      20,
+      30
+    ]
+  },
+  "passos": [
+    {
+      "passo": "0. Ponto de partida (86 atributos, RF padrão)",
+      "n_atributos": 86,
+      "usa_ampliacao": false,
+      "config": {
+        "n_estimators": 300,
+        "class_weight": "balanced"
+      },
+      "f1_validacao": 0.5240888633367143,
+      "f1_validacao_desvio": 0.05309985480053814,
+      "f1_algoritmo_nunca_visto": 0.43694567136951074,
+      "robustez_nomes": 0.7619047619047619,
+      "teste_acuracia": 0.5952380952380952,
+      "teste_f1": 0.5955660096206314,
+      "adotado": true
+    },
+    {
+      "passo": "1. Sem num_caracteres",
+      "n_atributos": 85,
+      "usa_ampliacao": false,
+      "config": {
+        "n_estimators": 300,
+        "class_weight": "balanced"
+      },
+      "f1_validacao": 0.5380743348592447,
+      "f1_validacao_desvio": 0.052733516029748705,
+      "f1_algoritmo_nunca_visto": 0.45424031659158626,
+      "robustez_nomes": 1.0,
+      "teste_acuracia": 0.5833333333333334,
+      "teste_f1": 0.5890418066443147,
+      "adotado": true
+    },
+    {
+      "passo": "2. Sem num_linhas",
+      "n_atributos": 84,
+      "usa_ampliacao": false,
+      "config": {
+        "n_estimators": 300,
+        "class_weight": "balanced"
+      },
+      "f1_validacao": 0.5151250029350779,
+      "f1_validacao_desvio": 0.04637746976717786,
+      "f1_algoritmo_nunca_visto": 0.4359695331123903,
+      "robustez_nomes": 1.0,
+      "teste_acuracia": 0.5595238095238095,
+      "teste_f1": 0.5707090954467265,
+      "adotado": false
+    },
+    {
+      "passo": "3. + 15 atributos específicos",
+      "n_atributos": 100,
+      "usa_ampliacao": false,
+      "config": {
+        "n_estimators": 300,
+        "class_weight": "balanced"
+      },
+      "f1_validacao": 0.5340291743203499,
+      "f1_validacao_desvio": 0.039828793190870855,
+      "f1_algoritmo_nunca_visto": 0.45704888103951424,
+      "robustez_nomes": 1.0,
+      "teste_acuracia": 0.6071428571428571,
+      "teste_f1": 0.6072344492088266,
+      "adotado": false
+    },
+    {
+      "passo": "4. + base ampliada no treino (154 exemplos)",
+      "n_atributos": 85,
+      "usa_ampliacao": true,
+      "config": {
+        "n_estimators": 300,
+        "class_weight": "balanced"
+      },
+      "f1_validacao": 0.6049219217615697,
+      "f1_validacao_desvio": 0.04127763443879372,
+      "f1_algoritmo_nunca_visto": 0.48955746641583253,
+      "robustez_nomes": 1.0,
+      "teste_acuracia": 0.6428571428571429,
+      "teste_f1": 0.636950918707404,
+      "adotado": true
+    },
+    {
+      "passo": "4b. Reteste: atributos específicos com a base ampliada",
+      "n_atributos": 100,
+      "usa_ampliacao": true,
+      "config": {
+        "n_estimators": 300,
+        "class_weight": "balanced"
+      },
+      "f1_validacao": 0.6089570053052736,
+      "f1_validacao_desvio": 0.039072283482231546,
+      "f1_algoritmo_nunca_visto": 0.4871370448092391,
+      "robustez_nomes": 1.0,
+      "teste_acuracia": 0.6785714285714286,
+      "teste_f1": 0.6712153390121969,
+      "adotado": true
+    },
+    {
+      "passo": "6. Só os 30 atributos mais relevantes",
+      "n_atributos": 30,
+      "usa_ampliacao": true,
+      "config": {
+        "n_estimators": 300,
+        "class_weight": "balanced"
+      },
+      "f1_validacao": 0.5838545979603322,
+      "f1_validacao_desvio": 0.03686370559343747,
+      "f1_algoritmo_nunca_visto": 0.47312735701704595,
+      "robustez_nomes": 1.0,
+      "teste_acuracia": 0.6309523809523809,
+      "teste_f1": 0.6195434899702582,
+      "adotado": true
+    },
+    {
+      "passo": "7. Conferência: os mesmos 30 atributos SEM base ampliada",
+      "n_atributos": 30,
+      "usa_ampliacao": false,
+      "config": {
+        "n_estimators": 300,
+        "class_weight": "balanced"
+      },
+      "f1_validacao": 0.527218014169847,
+      "f1_validacao_desvio": 0.04795188857459124,
+      "f1_algoritmo_nunca_visto": 0.45376874488547386,
+      "robustez_nomes": 1.0,
+      "teste_acuracia": 0.6071428571428571,
+      "teste_f1": 0.6038342609771181,
+      "adotado": false
+    }
+  ],
+  "ajuste": {
+    "Padrão (300 árvores)": {
+      "parametros": {},
+      "justificativa": "configuração usada até aqui",
+      "f1_media": 0.6089570053052736,
+      "f1_desvio": 0.039072283482231546
+    },
+    "Mais árvores (500)": {
+      "parametros": {
+        "n_estimators": 500
+      },
+      "justificativa": "votação mais estável",
+      "f1_media": 0.6115782621473448,
+      "f1_desvio": 0.03943766079917492
+    },
+    "Árvores mais rasas (profundidade 10)": {
+      "parametros": {
+        "max_depth": 10
+      },
+      "justificativa": "menos memorização do treino",
+      "f1_media": 0.6004664464588875,
+      "f1_desvio": 0.04000942728774765
+    },
+    "Folhas com 2 ou mais exemplos": {
+      "parametros": {
+        "min_samples_leaf": 2
+      },
+      "justificativa": "regras menos baseadas em um único exemplo",
+      "f1_media": 0.6093799796285423,
+      "f1_desvio": 0.04269301960042242
+    },
+    "Menos atributos por divisão (log2)": {
+      "parametros": {
+        "max_features": "log2"
+      },
+      "justificativa": "árvores mais diferentes entre si",
+      "f1_media": 0.5964512081851595,
+      "f1_desvio": 0.05097130390284315
+    }
+  },
+  "config_escolhida": "Padrão (300 árvores)",
+  "ranking_permutacao": {
+    "uso_antes_definicao": 0.06263428843610752,
+    "num_linhas": 0.05490288647197668,
+    "custosas_em_lacos": 0.045549340899620636,
+    "num_op_logicos": 0.030054124139934534,
+    "atrib_none": 0.023316723774316577,
+    "indice_constante": 0.02048092419772899,
+    "indice_constante_sem_guarda": 0.01044928465804181,
+    "num_while": 0.010266586870301997,
+    "razao_subscript_por_linha": 0.01019240949851102,
+    "if_constante": 0.008797264998503387,
+    "fatias_em_lacos": 0.007602686369603635,
+    "num_op_relacionais": 0.007504465563373658,
+    "num_atribuicoes": 0.007288580639725715,
+    "num_op_not": 0.006653536373610182,
+    "reinit_em_laco": 0.006553619608858719,
+    "num_fatias": 0.006488300083919536,
+    "num_subscript": 0.00622048509215015,
+    "num_continue": 0.005965494104166856,
+    "razao_atribuicoes_por_linha": 0.005433865205289888,
+    "num_chamadas_funcao": 0.005391888817887551,
+    "num_chamadas_recursivas": 0.004926882423449937,
+    "num_defs_aninhadas": 0.004926882423449937,
+    "num_return": 0.004105439476664192,
+    "literal_aritmetico_atipico": 0.004082793691639339,
+    "profundidade_maxima": 0.003950361007780741,
+    "op_mult": 0.0036519281230278635,
+    "chamadas_em_lacos": 0.0035432729786478135,
+    "guardas_retorno_antecipado": 0.003074932429111961,
+    "num_break": 0.003049022990376362,
+    "operandos_identicos": 0.0026000914199671766,
+    "acesso_vizinho_sem_ajuste": 0.002405271801529709,
+    "num_for": 0.0020897714036994097,
+    "num_if": 0.0018878792223906687,
+    "acumulador_sobrescrito": 0.0015584415584415456,
+    "num_elif_else": 0.0011843130774577303,
+    "profundidade_lacos": 0.0008841465606421429,
+    "chama_list": 0.0008310724608822717,
+    "atrib_colecao_vazia": 0.0007142857142857118,
+    "op_floordiv": 0.0006182835328153802,
+    "retorno_aritmetico": 0.0006153619342473781,
+    "pertence_mesma_colecao": 0.0006075795549479767,
+    "num_comparacoes_none": 0.0005956449565472121,
+    "retorno_chamada": 0.0003271815903394826,
+    "len_com_offset": 0.0002576015774869677,
+    "chama_str": 0.00023809523809523725,
+    "chama_reversed": 0.0,
+    "chama_min": 0.0,
+    "expr_sem_efeito": 0.0,
+    "cmp_ge": 0.0,
+    "cmp_ne": 0.0,
+    "num_compreensoes": 0.0,
+    "indice_len_direto": 0.0,
+    "argumentos_nomeados": 0.0,
+    "troca_assimetrica": 0.0,
+    "comparacao_le_len": 0.0,
+    "retorno_booleano": 0.0,
+    "usa_modulo": 0.0,
+    "metodos_de_texto": 0.0,
+    "divisao_sem_protecao": 0.0,
+    "chama_set": 0.0,
+    "chama_enumerate": 0.0,
+    "len_mais_constante": 0.0,
+    "aug_sub": 0.0,
+    "op_mod": 0.0,
+    "op_pow": 0.0,
+    "aug_outros": 0.0,
+    "cmp_notin": 0.0,
+    "lacos_vazios": -2.419940308139523e-05,
+    "num_pass": -3.285135916715647e-05,
+    "retorno_colecao": -7.367373827001256e-05,
+    "chama_zip": -7.857062525448377e-05,
+    "chama_sum": -9.010668964902991e-05,
+    "lacos_var_nao_usada": -0.00022022689517260376,
+    "num_lacos_total": -0.0003498663843874895,
+    "chama_sorted": -0.0003588452737194237,
+    "cmp_eq": -0.0004611723697122771,
+    "atrib_numero_const": -0.0004744228261218052,
+    "chama_max": -0.0004967755356771386,
+    "cmp_le": -0.0006175252293553777,
+    "while_sem_atualizacao": -0.0006895810955961457,
+    "atribuicoes_mortas": -0.0007360096345270902,
+    "indice_offset": -0.0008338493514041234,
+    "op_neutra": -0.0009012718130730679,
+    "num_op_aritmeticos": -0.0013245418748063064,
+    "cmp_lt": -0.0013723726463376407,
+    "op_add": -0.002923421368711079,
+    "aug_add": -0.003065777373982681,
+    "cmp_in": -0.003158404693162353,
+    "op_div": -0.0033337744236077117,
+    "op_sub": -0.003351560913793911,
+    "aug_mult": -0.004035157284604454,
+    "atrib_str": -0.0040662642063292375,
+    "cmp_gt": -0.004521824142649873,
+    "num_atribuicoes_aumentadas": -0.005411973618238646,
+    "num_variaveis": -0.0054288247076740475,
+    "num_literais_string": -0.00588478782408366,
+    "chama_range": -0.0066169645336847565,
+    "chama_len": -0.007702236275391699,
+    "num_ifexp": -0.007768805533980629,
+    "num_literais_numericos": -0.008064449085674847
+  },
+  "curva_selecao": [
+    {
+      "k": 5,
+      "f1_validacao": 0.37628249620695414,
+      "f1_validacao_desvio": 0.04423283594383414,
+      "f1_algoritmo_nunca_visto": 0.3682831778942364
+    },
+    {
+      "k": 10,
+      "f1_validacao": 0.5157364496938186,
+      "f1_validacao_desvio": 0.04591296364467542,
+      "f1_algoritmo_nunca_visto": 0.4381061373215629
+    },
+    {
+      "k": 15,
+      "f1_validacao": 0.5295906653695023,
+      "f1_validacao_desvio": 0.05634320956649852,
+      "f1_algoritmo_nunca_visto": 0.4360853980582594
+    },
+    {
+      "k": 20,
+      "f1_validacao": 0.5717595502311388,
+      "f1_validacao_desvio": 0.044404602411670824,
+      "f1_algoritmo_nunca_visto": 0.4696508743951631
+    },
+    {
+      "k": 25,
+      "f1_validacao": 0.5674483844721105,
+      "f1_validacao_desvio": 0.040024545713693106,
+      "f1_algoritmo_nunca_visto": 0.473525539831967
+    },
+    {
+      "k": 30,
+      "f1_validacao": 0.5838545979603322,
+      "f1_validacao_desvio": 0.03686370559343747,
+      "f1_algoritmo_nunca_visto": 0.47312735701704595
+    },
+    {
+      "k": 40,
+      "f1_validacao": 0.6043516990797433,
+      "f1_validacao_desvio": 0.04204028081567586,
+      "f1_algoritmo_nunca_visto": 0.4832104619080086
+    },
+    {
+      "k": 60,
+      "f1_validacao": 0.6015984603012658,
+      "f1_validacao_desvio": 0.034676492095972226,
+      "f1_algoritmo_nunca_visto": 0.48006152956286435
+    },
+    {
+      "k": 100,
+      "f1_validacao": 0.6089570053052736,
+      "f1_validacao_desvio": 0.039072283482231546,
+      "f1_algoritmo_nunca_visto": 0.4871370448092391
+    }
+  ],
+  "k_escolhido": 30,
+  "atributos_finais": [
+    "num_linhas",
+    "num_while",
+    "num_return",
+    "num_break",
+    "num_continue",
+    "num_atribuicoes",
+    "num_subscript",
+    "num_chamadas_funcao",
+    "num_chamadas_recursivas",
+    "num_op_relacionais",
+    "num_op_logicos",
+    "profundidade_maxima",
+    "uso_antes_definicao",
+    "razao_atribuicoes_por_linha",
+    "razao_subscript_por_linha",
+    "guardas_retorno_antecipado",
+    "if_constante",
+    "num_op_not",
+    "reinit_em_laco",
+    "atrib_none",
+    "op_mult",
+    "num_fatias",
+    "indice_constante",
+    "chamadas_em_lacos",
+    "custosas_em_lacos",
+    "fatias_em_lacos",
+    "num_defs_aninhadas",
+    "operandos_identicos",
+    "indice_constante_sem_guarda",
+    "literal_aritmetico_atipico"
+  ],
+  "usar_ampliacao": true,
+  "config_final": {
+    "n_estimators": 300,
+    "class_weight": "balanced"
+  },
+  "taxonomia_alternativa": {
+    "passo": "Alternativa: comissão e computação unidas (6 categorias)",
+    "n_atributos": 30,
+    "usa_ampliacao": true,
+    "config": {
+      "n_estimators": 300,
+      "class_weight": "balanced"
+    },
+    "f1_validacao": 0.6346260573988094,
+    "f1_validacao_desvio": 0.03321683644030002,
+    "f1_algoritmo_nunca_visto": 0.5310670964276544,
+    "robustez_nomes": 1.0,
+    "teste_acuracia": 0.6547619047619048,
+    "teste_f1": 0.654317331920972
+  },
+  "generalizacao_420": {
+    "inicial": {
+      "f1_visto": 0.5803311374851209,
+      "f1_nunca_visto": 0.4688726182645532
+    },
+    "final": {
+      "f1_visto": 0.6080626995476293,
+      "f1_nunca_visto": 0.5048871263194105
+    }
+  },
+  "robustez_inicial": 0.7619047619047619
+}

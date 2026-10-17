@@ -1,0 +1,1215 @@
+{
+  "atributos": [
+    "num_linhas",
+    "num_while",
+    "num_return",
+    "num_break",
+    "num_continue",
+    "num_atribuicoes",
+    "num_subscript",
+    "num_chamadas_funcao",
+    "num_chamadas_recursivas",
+    "num_op_relacionais",
+    "num_op_logicos",
+    "profundidade_maxima",
+    "uso_antes_definicao",
+    "razao_atribuicoes_por_linha",
+    "razao_subscript_por_linha",
+    "guardas_retorno_antecipado",
+    "if_constante",
+    "num_op_not",
+    "reinit_em_laco",
+    "atrib_none",
+    "op_mult",
+    "num_fatias",
+    "indice_constante",
+    "chamadas_em_lacos",
+    "custosas_em_lacos",
+    "fatias_em_lacos",
+    "num_defs_aninhadas",
+    "operandos_identicos",
+    "indice_constante_sem_guarda",
+    "literal_aritmetico_atipico"
+  ],
+  "config_rf": {
+    "n_estimators": 300,
+    "class_weight": "balanced"
+  },
+  "usa_ampliacao": true,
+  "n_treino": 336,
+  "n_ampliacao": 154,
+  "n_teste": 84,
+  "classes": [
+    "comissao",
+    "computacao",
+    "controle",
+    "dados",
+    "desempenho",
+    "excesso",
+    "inicializacao"
+  ],
+  "teste_acuracia": 0.6309523809523809,
+  "teste_f1": 0.6195434899702582,
+  "teste_por_categoria": {
+    "comissao": {
+      "precisao": 0.5555555555555556,
+      "recall": 0.4166666666666667,
+      "f1": 0.47619047619047616,
+      "suporte": 12
+    },
+    "computacao": {
+      "precisao": 0.5263157894736842,
+      "recall": 0.8333333333333334,
+      "f1": 0.6451612903225806,
+      "suporte": 12
+    },
+    "controle": {
+      "precisao": 0.7,
+      "recall": 0.5833333333333334,
+      "f1": 0.6363636363636364,
+      "suporte": 12
+    },
+    "dados": {
+      "precisao": 0.625,
+      "recall": 0.4166666666666667,
+      "f1": 0.5,
+      "suporte": 12
+    },
+    "desempenho": {
+      "precisao": 0.5555555555555556,
+      "recall": 0.4166666666666667,
+      "f1": 0.47619047619047616,
+      "suporte": 12
+    },
+    "excesso": {
+      "precisao": 0.6111111111111112,
+      "recall": 0.9166666666666666,
+      "f1": 0.7333333333333333,
+      "suporte": 12
+    },
+    "inicializacao": {
+      "precisao": 0.9090909090909091,
+      "recall": 0.8333333333333334,
+      "f1": 0.8695652173913043,
+      "suporte": 12
+    }
+  },
+  "teste_matriz_confusao": [
+    [
+      5,
+      4,
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      10,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      7,
+      0,
+      1,
+      3,
+      0
+    ],
+    [
+      2,
+      2,
+      1,
+      5,
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      1,
+      5,
+      4,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      11,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      10
+    ]
+  ],
+  "matriz_confusao_treino": [
+    [
+      0.2916666666666667,
+      0.25,
+      0.0625,
+      0.14583333333333334,
+      0.16666666666666666,
+      0.08333333333333333,
+      0.0
+    ],
+    [
+      0.08333333333333333,
+      0.5833333333333334,
+      0.041666666666666664,
+      0.14583333333333334,
+      0.041666666666666664,
+      0.041666666666666664,
+      0.0625
+    ],
+    [
+      0.10416666666666667,
+      0.041666666666666664,
+      0.7708333333333334,
+      0.020833333333333332,
+      0.020833333333333332,
+      0.041666666666666664,
+      0.0
+    ],
+    [
+      0.1875,
+      0.2708333333333333,
+      0.020833333333333332,
+      0.3958333333333333,
+      0.041666666666666664,
+      0.0625,
+      0.020833333333333332
+    ],
+    [
+      0.08333333333333333,
+      0.08333333333333333,
+      0.041666666666666664,
+      0.0625,
+      0.6041666666666666,
+      0.10416666666666667,
+      0.020833333333333332
+    ],
+    [
+      0.0625,
+      0.0625,
+      0.041666666666666664,
+      0.041666666666666664,
+      0.041666666666666664,
+      0.75,
+      0.0
+    ],
+    [
+      0.041666666666666664,
+      0.14583333333333334,
+      0.020833333333333332,
+      0.0,
+      0.020833333333333332,
+      0.020833333333333332,
+      0.75
+    ]
+  ],
+  "pares_confundidos": [
+    {
+      "real": "dados",
+      "previsto": "computacao",
+      "fracao": 0.2708333333333333,
+      "frase": "27% dos exemplos de dados foram classificados como computação"
+    },
+    {
+      "real": "comissao",
+      "previsto": "computacao",
+      "fracao": 0.25,
+      "frase": "25% dos exemplos de comissão foram classificados como computação"
+    },
+    {
+      "real": "dados",
+      "previsto": "comissao",
+      "fracao": 0.1875,
+      "frase": "19% dos exemplos de dados foram classificados como comissão"
+    },
+    {
+      "real": "comissao",
+      "previsto": "desempenho",
+      "fracao": 0.16666666666666666,
+      "frase": "17% dos exemplos de comissão foram classificados como desempenho"
+    },
+    {
+      "real": "comissao",
+      "previsto": "dados",
+      "fracao": 0.14583333333333334,
+      "frase": "15% dos exemplos de comissão foram classificados como dados"
+    },
+    {
+      "real": "computacao",
+      "previsto": "dados",
+      "fracao": 0.14583333333333334,
+      "frase": "15% dos exemplos de computação foram classificados como dados"
+    },
+    {
+      "real": "inicializacao",
+      "previsto": "computacao",
+      "fracao": 0.14583333333333334,
+      "frase": "15% dos exemplos de inicialização foram classificados como computação"
+    },
+    {
+      "real": "controle",
+      "previsto": "comissao",
+      "fracao": 0.10416666666666667,
+      "frase": "10% dos exemplos de controle foram classificados como comissão"
+    },
+    {
+      "real": "desempenho",
+      "previsto": "excesso",
+      "fracao": 0.10416666666666667,
+      "frase": "10% dos exemplos de desempenho foram classificados como excesso"
+    },
+    {
+      "real": "comissao",
+      "previsto": "excesso",
+      "fracao": 0.08333333333333333,
+      "frase": "8% dos exemplos de comissão foram classificados como excesso"
+    }
+  ],
+  "previsoes": [
+    {
+      "id": "busca_binaria_desempenho_v3",
+      "algoritmo": "busca_binaria",
+      "codigo": "esquerda = 0\ndireita = len(lista) - 1\nwhile esquerda <= direita:\n    lista_ordenada = sorted(lista)\n    meio = (esquerda + direita) // 2\n    if lista[meio] == alvo:\n        return meio\n    elif lista[meio] < alvo:\n        esquerda = meio + 1\n    else:\n        direita = meio - 1\nreturn -1",
+      "parametros": "lista,alvo",
+      "real": "desempenho",
+      "prevista": "desempenho",
+      "confianca": 0.6333333333333333,
+      "segunda": "excesso",
+      "acertou": true
+    },
+    {
+      "id": "fibonacci_dados_v3",
+      "algoritmo": "fibonacci",
+      "codigo": "tabela = [0] * 5\ntabela[1] = 1\nfor i in range(2, n + 1):\n    tabela[i] = tabela[i - 1] + tabela[i - 2]\nreturn tabela[n]",
+      "parametros": "n",
+      "real": "dados",
+      "prevista": "dados",
+      "confianca": 0.8566666666666667,
+      "segunda": "comissao",
+      "acertou": true
+    },
+    {
+      "id": "busca_binaria_comissao_v2",
+      "algoritmo": "busca_binaria",
+      "codigo": "esquerda, direita = (0, len(lista) - 1)\nwhile esquerda <= direita:\n    meio = (esquerda + direita) // 2\n    if lista[meio] == alvo:\n        return True\n    elif lista[meio] < alvo:\n        esquerda = meio + 1\n    else:\n        direita = meio - 1\nreturn False",
+      "parametros": "lista,alvo",
+      "real": "comissao",
+      "prevista": "comissao",
+      "confianca": 0.7474240204240206,
+      "segunda": "controle",
+      "acertou": true
+    },
+    {
+      "id": "bubble_sort_computacao_v2",
+      "algoritmo": "bubble_sort",
+      "codigo": "n = len(lista)\nfor i in range(n):\n    trocado = False\n    for j in range(0, n - i - 1):\n        if lista[j] > lista[j + 1]:\n            lista[j], lista[j + 2 - 1] = (lista[j + 1], lista[j])\n            trocado = True\n    if not trocado:\n        break\nreturn lista",
+      "parametros": "lista",
+      "real": "computacao",
+      "prevista": "computacao",
+      "confianca": 0.803292473751452,
+      "segunda": "inicializacao",
+      "acertou": true
+    },
+    {
+      "id": "reverter_string_dados_v6",
+      "algoritmo": "reverter_string",
+      "codigo": "ultimo = s[-1]\nreversa = ''\nfor char in s:\n    reversa = char + reversa\nreturn reversa + '' if len(s) > 0 else ultimo",
+      "parametros": "s",
+      "real": "dados",
+      "prevista": "dados",
+      "confianca": 0.6439393939393939,
+      "segunda": "controle",
+      "acertou": true
+    },
+    {
+      "id": "busca_linear_comissao_v3",
+      "algoritmo": "busca_linear",
+      "codigo": "for i in range(len(lista) - 1, -1, -1):\n    if lista[i] == alvo:\n        return i\nreturn -1",
+      "parametros": "lista,alvo",
+      "real": "comissao",
+      "prevista": "comissao",
+      "confianca": 0.42802817552817574,
+      "segunda": "dados",
+      "acertou": true
+    },
+    {
+      "id": "contar_vogais_excesso_v1",
+      "algoritmo": "contar_vogais",
+      "codigo": "vogais = 'aeiouAEIOU'\ncontador = 0\nfor char in s:\n    if char in vogais:\n        contador += 1\n        if char in vogais:\n            pass\nreturn contador",
+      "parametros": "s",
+      "real": "excesso",
+      "prevista": "excesso",
+      "confianca": 0.4871587301587301,
+      "segunda": "desempenho",
+      "acertou": true
+    },
+    {
+      "id": "fibonacci_controle_v5",
+      "algoritmo": "fibonacci",
+      "codigo": "if n <= 0:\n    pass\nelse:\n    return 0\na, b = (0, 1)\nfor _ in range(n):\n    a, b = (b, a + b)\nreturn a",
+      "parametros": "n",
+      "real": "controle",
+      "prevista": "excesso",
+      "confianca": 0.32159126984126984,
+      "segunda": "controle",
+      "acertou": false
+    },
+    {
+      "id": "busca_binaria_dados_v5",
+      "algoritmo": "busca_binaria",
+      "codigo": "if len(lista) > 0 and lista[len(lista) - 1 + 1 - 1] == alvo:\n    pass\nesquerda = 0\ndireita = len(lista) - 1\nwhile esquerda <= direita:\n    meio = (esquerda + direita) // 2\n    if lista[meio] == alvo:\n        return meio\n    elif lista[meio] < alvo:\n        esquerda = meio + 1\n    else:\n        direita = meio - 1\nreturn -1",
+      "parametros": "lista,alvo",
+      "real": "dados",
+      "prevista": "controle",
+      "confianca": 0.5733333333333334,
+      "segunda": "excesso",
+      "acertou": false
+    },
+    {
+      "id": "ordenar_lista_computacao_v2",
+      "algoritmo": "ordenar_lista",
+      "codigo": "for i in range(len(lista)):\n    for j in range(i + 1, len(lista)):\n        if lista[i] != lista[j]:\n            lista[i], lista[j] = (lista[j], lista[i])\nreturn lista",
+      "parametros": "lista",
+      "real": "computacao",
+      "prevista": "dados",
+      "confianca": 0.4980479812716884,
+      "segunda": "computacao",
+      "acertou": false
+    },
+    {
+      "id": "contar_vogais_controle_v4",
+      "algoritmo": "contar_vogais",
+      "codigo": "vogais = 'aeiouAEIOU'\ncontador = 0\nfor char in s:\n    if char in vogais:\n        contador += 1\n    break\nreturn contador",
+      "parametros": "s",
+      "real": "controle",
+      "prevista": "controle",
+      "confianca": 0.4716666666666667,
+      "segunda": "excesso",
+      "acertou": true
+    },
+    {
+      "id": "calcular_media_inicializacao_v6",
+      "algoritmo": "calcular_media",
+      "codigo": "for num in numeros:\n    soma += num\nsoma = 0\nreturn soma / len(numeros) if numeros else 0",
+      "parametros": "numeros",
+      "real": "inicializacao",
+      "prevista": "inicializacao",
+      "confianca": 1.0,
+      "segunda": "comissao",
+      "acertou": true
+    },
+    {
+      "id": "ordenar_lista_excesso_v6",
+      "algoritmo": "ordenar_lista",
+      "codigo": "for i in range(len(lista)):\n    for j in range(i + 1, len(lista)):\n        if lista[i] > lista[j]:\n            lista[i], lista[j] = (lista[j], lista[i])\n        if False:\n            lista[i] = lista[i]\nreturn lista",
+      "parametros": "lista",
+      "real": "excesso",
+      "prevista": "excesso",
+      "confianca": 0.8066666666666666,
+      "segunda": "dados",
+      "acertou": true
+    },
+    {
+      "id": "fatorial_controle_v3",
+      "algoritmo": "fatorial",
+      "codigo": "resultado = 1\nfor i in range(1, n + 1):\n    if i % 2 == 0:\n        continue\n    resultado *= i\nreturn resultado",
+      "parametros": "n",
+      "real": "controle",
+      "prevista": "controle",
+      "confianca": 0.8033333333333333,
+      "segunda": "computacao",
+      "acertou": true
+    },
+    {
+      "id": "calcular_media_desempenho_v4",
+      "algoritmo": "calcular_media",
+      "codigo": "soma = 0\nfor num in numeros:\n    if num in numeros:\n        soma += num\nreturn soma / len(numeros) if numeros else 0",
+      "parametros": "numeros",
+      "real": "desempenho",
+      "prevista": "comissao",
+      "confianca": 0.5467301587301587,
+      "segunda": "controle",
+      "acertou": false
+    },
+    {
+      "id": "fatorial_excesso_v5",
+      "algoritmo": "fatorial",
+      "codigo": "resultado = 1\nfor i in range(1, n + 1):\n    resultado *= i\nfor _ in range(0):\n    resultado *= 1\nreturn resultado",
+      "parametros": "n",
+      "real": "excesso",
+      "prevista": "excesso",
+      "confianca": 0.5401587301587302,
+      "segunda": "comissao",
+      "acertou": true
+    },
+    {
+      "id": "busca_binaria_computacao_v2",
+      "algoritmo": "busca_binaria",
+      "codigo": "esquerda = 0\ndireita = len(lista) - 1\nwhile esquerda <= direita:\n    meio = (esquerda + direita) // 2\n    if lista[meio] == alvo:\n        return meio\n    elif lista[meio] < alvo:\n        direita = meio + 1\n    else:\n        esquerda = meio - 1\nreturn -1",
+      "parametros": "lista,alvo",
+      "real": "computacao",
+      "prevista": "computacao",
+      "confianca": 0.27959084385400207,
+      "segunda": "dados",
+      "acertou": true
+    },
+    {
+      "id": "ordenar_lista_inicializacao_v5",
+      "algoritmo": "ordenar_lista",
+      "codigo": "n_trocas = 0\nfor i in range(len(lista)):\n    for j in range(i + 1, len(lista)):\n        if lista[i] > lista[j]:\n            lista[i], lista[j] = (lista[j], lista[i])\n            trocas += 1\nreturn lista",
+      "parametros": "lista",
+      "real": "inicializacao",
+      "prevista": "inicializacao",
+      "confianca": 0.9466666666666667,
+      "segunda": "dados",
+      "acertou": true
+    },
+    {
+      "id": "fatorial_desempenho_v3",
+      "algoritmo": "fatorial",
+      "codigo": "resultado = 1\nfor i in range(1, n + 1):\n    for _ in range(1):\n        for _ in range(1):\n            resultado *= i\nreturn resultado",
+      "parametros": "n",
+      "real": "desempenho",
+      "prevista": "desempenho",
+      "confianca": 0.6543508771929826,
+      "segunda": "excesso",
+      "acertou": true
+    },
+    {
+      "id": "media_ponderada_dados_v2",
+      "algoritmo": "media_ponderada",
+      "codigo": "soma_valores = 0\nsoma_pesos = 0\nfor v, p in zip(valores, pesos):\n    soma_valores += v * p\n    soma_pesos += p\nreturn soma_valores / soma_pesos",
+      "parametros": "valores,pesos",
+      "real": "dados",
+      "prevista": "computacao",
+      "confianca": 0.5910864968364964,
+      "segunda": "comissao",
+      "acertou": false
+    },
+    {
+      "id": "contar_vogais_excesso_v5",
+      "algoritmo": "contar_vogais",
+      "codigo": "vogais = 'aeiouAEIOU'\ncontador = 0\nfor char in s:\n    if char in vogais:\n        contador += 1\n    if False:\n        contador = 0\nreturn contador",
+      "parametros": "s",
+      "real": "excesso",
+      "prevista": "excesso",
+      "confianca": 0.751388888888889,
+      "segunda": "inicializacao",
+      "acertou": true
+    },
+    {
+      "id": "contar_vogais_comissao_v5",
+      "algoritmo": "contar_vogais",
+      "codigo": "vogais = 'aeiouAEIOU'\nencontradas = set()\nfor char in s:\n    if char in vogais:\n        encontradas.add(char.lower())\nreturn len(encontradas)",
+      "parametros": "s",
+      "real": "comissao",
+      "prevista": "desempenho",
+      "confianca": 0.37033333333333335,
+      "segunda": "comissao",
+      "acertou": false
+    },
+    {
+      "id": "reverter_string_dados_v5",
+      "algoritmo": "reverter_string",
+      "codigo": "reversa = ''\nfor i in range(len(s)):\n    reversa = s[i] + reversa\n    s[i] = s[i]\nreturn reversa",
+      "parametros": "s",
+      "real": "dados",
+      "prevista": "dados",
+      "confianca": 0.5020555555555556,
+      "segunda": "comissao",
+      "acertou": true
+    },
+    {
+      "id": "busca_binaria_controle_v3",
+      "algoritmo": "busca_binaria",
+      "codigo": "esquerda = 0\ndireita = len(lista) - 1\nwhile esquerda <= direita:\n    meio = (esquerda + direita) // 2\n    if lista[meio] == alvo:\n        return meio\n    break\nreturn -1",
+      "parametros": "lista,alvo",
+      "real": "controle",
+      "prevista": "controle",
+      "confianca": 0.6598091168091168,
+      "segunda": "comissao",
+      "acertou": true
+    },
+    {
+      "id": "busca_binaria_computacao_v1",
+      "algoritmo": "busca_binaria",
+      "codigo": "esquerda = 0\ndireita = len(lista) - 1\nwhile esquerda <= direita:\n    meio = esquerda + direita // 2\n    if lista[meio] == alvo:\n        return meio\n    elif lista[meio] < alvo:\n        esquerda = meio + 1\n    else:\n        direita = meio - 1\nreturn -1",
+      "parametros": "lista,alvo",
+      "real": "computacao",
+      "prevista": "computacao",
+      "confianca": 0.27959084385400207,
+      "segunda": "dados",
+      "acertou": true
+    },
+    {
+      "id": "contar_vogais_desempenho_v5",
+      "algoritmo": "contar_vogais",
+      "codigo": "vogais = 'aeiouAEIOU'\ncontador = 0\nfor char in s:\n    for _ in s:\n        pass\n    if char in vogais:\n        contador += 1\nreturn contador",
+      "parametros": "s",
+      "real": "desempenho",
+      "prevista": "controle",
+      "confianca": 0.48338095238095247,
+      "segunda": "excesso",
+      "acertou": false
+    },
+    {
+      "id": "calcular_media_comissao_v3",
+      "algoritmo": "calcular_media",
+      "codigo": "ordenado = sorted(numeros)\nmeio = len(ordenado) // 2\nreturn ordenado[meio] if ordenado else 0",
+      "parametros": "numeros",
+      "real": "comissao",
+      "prevista": "comissao",
+      "confianca": 0.5755753968253968,
+      "segunda": "dados",
+      "acertou": true
+    },
+    {
+      "id": "fibonacci_controle_v1",
+      "algoritmo": "fibonacci",
+      "codigo": "a, b = (0, 1)\ncount = 0\nwhile count < n:\n    a, b = (b, a + b)\nreturn a",
+      "parametros": "n",
+      "real": "controle",
+      "prevista": "controle",
+      "confianca": 0.826031746031746,
+      "segunda": "excesso",
+      "acertou": true
+    },
+    {
+      "id": "fatorial_computacao_v5",
+      "algoritmo": "fatorial",
+      "codigo": "resultado = 1\nfor i in range(1, n + 1):\n    resultado *= i - 1\nreturn resultado",
+      "parametros": "n",
+      "real": "computacao",
+      "prevista": "computacao",
+      "confianca": 0.4403358516872018,
+      "segunda": "comissao",
+      "acertou": true
+    },
+    {
+      "id": "contar_vogais_dados_v1",
+      "algoritmo": "contar_vogais",
+      "codigo": "vogais = 'aeiouAEIOU'\ncontador = 0\nfor char in s:\n    if char in vogais:\n        contador += 1\nreturn contador",
+      "parametros": "s",
+      "real": "dados",
+      "prevista": "inicializacao",
+      "confianca": 0.33138973063973104,
+      "segunda": "computacao",
+      "acertou": false
+    },
+    {
+      "id": "busca_linear_computacao_v2",
+      "algoritmo": "busca_linear",
+      "codigo": "for i in range(len(lista)):\n    if i == alvo:\n        return i\nreturn -1",
+      "parametros": "lista,alvo",
+      "real": "computacao",
+      "prevista": "computacao",
+      "confianca": 0.6748273208273211,
+      "segunda": "comissao",
+      "acertou": true
+    },
+    {
+      "id": "calcular_media_controle_v5",
+      "algoritmo": "calcular_media",
+      "codigo": "soma = 0\nfor num in numeros:\n    if num >= 0:\n        continue\n    soma += num\nreturn soma / len(numeros) if numeros else 0",
+      "parametros": "numeros",
+      "real": "controle",
+      "prevista": "controle",
+      "confianca": 0.78,
+      "segunda": "excesso",
+      "acertou": true
+    },
+    {
+      "id": "fibonacci_excesso_v4",
+      "algoritmo": "fibonacci",
+      "codigo": "a, b = (0, 1)\nfor _ in range(n):\n    a, b = (b, a + b)\nfor _ in range(0):\n    pass\nreturn a",
+      "parametros": "n",
+      "real": "excesso",
+      "prevista": "excesso",
+      "confianca": 0.6022222222222223,
+      "segunda": "desempenho",
+      "acertou": true
+    },
+    {
+      "id": "contar_vogais_dados_v4",
+      "algoritmo": "contar_vogais",
+      "codigo": "vogais = 'aeiouAEIOU'\ncontador = 0\nfor char in s:\n    if char.lower() in vogais.lower():\n        contador += 1\nreturn contador",
+      "parametros": "s",
+      "real": "dados",
+      "prevista": "desempenho",
+      "confianca": 0.3765317460317461,
+      "segunda": "comissao",
+      "acertou": false
+    },
+    {
+      "id": "busca_linear_computacao_v5",
+      "algoritmo": "busca_linear",
+      "codigo": "for i in range(len(lista)):\n    if lista[i] > alvo:\n        return i\nreturn -1",
+      "parametros": "lista,alvo",
+      "real": "computacao",
+      "prevista": "comissao",
+      "confianca": 0.42802817552817574,
+      "segunda": "dados",
+      "acertou": false
+    },
+    {
+      "id": "fibonacci_excesso_v2",
+      "algoritmo": "fibonacci",
+      "codigo": "a, b = (0, 1)\nfor _ in range(n):\n    if n > 0:\n        if n > 0:\n            a, b = (b, a + b)\nreturn a",
+      "parametros": "n",
+      "real": "excesso",
+      "prevista": "excesso",
+      "confianca": 0.6248888888888889,
+      "segunda": "desempenho",
+      "acertou": true
+    },
+    {
+      "id": "busca_binaria_desempenho_v5",
+      "algoritmo": "busca_binaria",
+      "codigo": "esquerda = 0\ndireita = len(lista) - 1\nwhile esquerda <= direita:\n    for _ in range(len(lista)):\n        pass\n    meio = (esquerda + direita) // 2\n    if lista[meio] == alvo:\n        return meio\n    elif lista[meio] < alvo:\n        esquerda = meio + 1\n    else:\n        direita = meio - 1\nreturn -1",
+      "parametros": "lista,alvo",
+      "real": "desempenho",
+      "prevista": "excesso",
+      "confianca": 0.46,
+      "segunda": "desempenho",
+      "acertou": false
+    },
+    {
+      "id": "bubble_sort_dados_v1",
+      "algoritmo": "bubble_sort",
+      "codigo": "n = len(lista)\nfor i in range(n):\n    trocado = False\n    for j in range(0, n - i):\n        if lista[j] > lista[j + 1]:\n            lista[j], lista[j + 1] = (lista[j + 1], lista[j])\n            trocado = True\n    if not trocado:\n        break\nreturn lista",
+      "parametros": "lista",
+      "real": "dados",
+      "prevista": "computacao",
+      "confianca": 0.5469343118966554,
+      "segunda": "dados",
+      "acertou": false
+    },
+    {
+      "id": "media_ponderada_excesso_v4",
+      "algoritmo": "media_ponderada",
+      "codigo": "soma_valores = 0\nsoma_pesos = 0\nfor v, p in zip(valores, pesos):\n    soma_valores += v * p\n    soma_pesos += p\n    soma_valores = soma_valores\n    soma_pesos = soma_pesos\nreturn soma_valores / soma_pesos if soma_pesos else 0",
+      "parametros": "valores,pesos",
+      "real": "excesso",
+      "prevista": "excesso",
+      "confianca": 0.979722222222222,
+      "segunda": "controle",
+      "acertou": true
+    },
+    {
+      "id": "ordenar_lista_comissao_v4",
+      "algoritmo": "ordenar_lista",
+      "codigo": "for i in range(len(lista)):\n    for j in range(i + 1, len(lista)):\n        if abs(lista[i]) > abs(lista[j]):\n            lista[i], lista[j] = (lista[j], lista[i])\nreturn lista",
+      "parametros": "lista",
+      "real": "comissao",
+      "prevista": "dados",
+      "confianca": 0.5632293179530021,
+      "segunda": "comissao",
+      "acertou": false
+    },
+    {
+      "id": "busca_binaria_comissao_v5",
+      "algoritmo": "busca_binaria",
+      "codigo": "esquerda, direita = (0, len(lista) - 1)\nresultado = -1\nwhile esquerda <= direita:\n    meio = (esquerda + direita) // 2\n    if lista[meio] >= alvo:\n        resultado = meio\n        direita = meio - 1\n    else:\n        esquerda = meio + 1\nreturn resultado",
+      "parametros": "lista,alvo",
+      "real": "comissao",
+      "prevista": "controle",
+      "confianca": 0.3945519224783931,
+      "segunda": "excesso",
+      "acertou": false
+    },
+    {
+      "id": "bubble_sort_computacao_v4",
+      "algoritmo": "bubble_sort",
+      "codigo": "n = len(lista)\nfor i in range(n):\n    trocado = False\n    for j in range(0, n - i - 1):\n        if lista[j] > lista[j + 1]:\n            lista[j] = lista[j + 1]\n            trocado = True\n    if not trocado:\n        break\nreturn lista",
+      "parametros": "lista",
+      "real": "computacao",
+      "prevista": "computacao",
+      "confianca": 0.3690386026007913,
+      "segunda": "dados",
+      "acertou": true
+    },
+    {
+      "id": "media_ponderada_computacao_v5",
+      "algoritmo": "media_ponderada",
+      "codigo": "soma_valores = 0\nsoma_pesos = 0\nfor v, p in zip(valores, pesos):\n    soma_valores = v * p\n    soma_pesos += p\nreturn soma_valores / soma_pesos if soma_pesos else 0",
+      "parametros": "valores,pesos",
+      "real": "computacao",
+      "prevista": "computacao",
+      "confianca": 0.7691479446479447,
+      "segunda": "excesso",
+      "acertou": true
+    },
+    {
+      "id": "contar_vogais_inicializacao_v5",
+      "algoritmo": "contar_vogais",
+      "codigo": "vogais = 'aeiouAEIOU'\ntotal = 0\nfor char in s:\n    if char in vogais:\n        contador += 1\nreturn contador",
+      "parametros": "s",
+      "real": "inicializacao",
+      "prevista": "inicializacao",
+      "confianca": 0.9936666666666667,
+      "segunda": "computacao",
+      "acertou": true
+    },
+    {
+      "id": "fibonacci_computacao_v4",
+      "algoritmo": "fibonacci",
+      "codigo": "a, b = (0, 1)\nfor _ in range(n):\n    a, b = (b, a - b)\nreturn a",
+      "parametros": "n",
+      "real": "computacao",
+      "prevista": "computacao",
+      "confianca": 0.4285202159668104,
+      "segunda": "dados",
+      "acertou": true
+    },
+    {
+      "id": "fibonacci_inicializacao_v1",
+      "algoritmo": "fibonacci",
+      "codigo": "for _ in range(n):\n    a, b = (b, a + b)\nreturn a",
+      "parametros": "n",
+      "real": "inicializacao",
+      "prevista": "inicializacao",
+      "confianca": 0.96,
+      "segunda": "comissao",
+      "acertou": true
+    },
+    {
+      "id": "reverter_string_inicializacao_v6",
+      "algoritmo": "reverter_string",
+      "codigo": "for char in s:\n    reversa = char + reversa\nreversa = ''\nreturn reversa",
+      "parametros": "s",
+      "real": "inicializacao",
+      "prevista": "inicializacao",
+      "confianca": 0.9966666666666667,
+      "segunda": "computacao",
+      "acertou": true
+    },
+    {
+      "id": "fatorial_desempenho_v6",
+      "algoritmo": "fatorial",
+      "codigo": "resultado = 1\nfor i in range(1, n + 1):\n    intervalo = list(range(1, i + 1))\n    resultado = 1\n    for k in intervalo:\n        resultado *= k\nreturn resultado",
+      "parametros": "n",
+      "real": "desempenho",
+      "prevista": "desempenho",
+      "confianca": 0.9266666666666666,
+      "segunda": "comissao",
+      "acertou": true
+    },
+    {
+      "id": "fatorial_controle_v4",
+      "algoritmo": "fatorial",
+      "codigo": "resultado = 1\nfor i in range(1, n + 1):\n    resultado *= i\n    break\nreturn resultado",
+      "parametros": "n",
+      "real": "controle",
+      "prevista": "controle",
+      "confianca": 0.8966666666666666,
+      "segunda": "excesso",
+      "acertou": true
+    },
+    {
+      "id": "bubble_sort_inicializacao_v6",
+      "algoritmo": "bubble_sort",
+      "codigo": "n = len(lista)\nfor i in range(n):\n    for j in range(0, n - i - 1):\n        if lista[j] > lista[j + 1]:\n            lista[j], lista[j + 1] = (lista[j + 1], lista[j])\n            trocado = True\n    trocado = False\n    if not trocado:\n        break\nreturn lista",
+      "parametros": "lista",
+      "real": "inicializacao",
+      "prevista": "computacao",
+      "confianca": 0.5469343118966554,
+      "segunda": "dados",
+      "acertou": false
+    },
+    {
+      "id": "contar_vogais_dados_v6",
+      "algoritmo": "contar_vogais",
+      "codigo": "ultima_letra = s[-1]\nvogais = 'aeiouAEIOU'\ncontador = 0\nfor char in s:\n    if char in vogais:\n        contador += 1\nreturn contador",
+      "parametros": "s",
+      "real": "dados",
+      "prevista": "dados",
+      "confianca": 0.4750505050505051,
+      "segunda": "excesso",
+      "acertou": true
+    },
+    {
+      "id": "fatorial_excesso_v6",
+      "algoritmo": "fatorial",
+      "codigo": "resultado = 1\nfor i in range(1, n + 1):\n    resultado *= i\n    if False:\n        resultado = 0\nreturn resultado",
+      "parametros": "n",
+      "real": "excesso",
+      "prevista": "excesso",
+      "confianca": 0.7544444444444445,
+      "segunda": "inicializacao",
+      "acertou": true
+    },
+    {
+      "id": "fibonacci_comissao_v3",
+      "algoritmo": "fibonacci",
+      "codigo": "a, b = (0, 1)\nsoma = 0\nfor _ in range(n):\n    soma += a\n    a, b = (b, a + b)\nreturn soma",
+      "parametros": "n",
+      "real": "comissao",
+      "prevista": "computacao",
+      "confianca": 0.5541402116402117,
+      "segunda": "excesso",
+      "acertou": false
+    },
+    {
+      "id": "calcular_media_desempenho_v2",
+      "algoritmo": "calcular_media",
+      "codigo": "soma = 0\nfor num in numeros:\n    for _ in numeros:\n        pass\n    soma += num\nreturn soma / len(numeros) if numeros else 0",
+      "parametros": "numeros",
+      "real": "desempenho",
+      "prevista": "excesso",
+      "confianca": 0.775,
+      "segunda": "desempenho",
+      "acertou": false
+    },
+    {
+      "id": "media_ponderada_inicializacao_v4",
+      "algoritmo": "media_ponderada",
+      "codigo": "for v, p in zip(valores, pesos):\n    soma_valores = 0\n    soma_pesos = 0\n    soma_valores += v * p\n    soma_pesos += p\nreturn soma_valores / soma_pesos if soma_pesos else 0",
+      "parametros": "valores,pesos",
+      "real": "inicializacao",
+      "prevista": "inicializacao",
+      "confianca": 0.88548075998076,
+      "segunda": "computacao",
+      "acertou": true
+    },
+    {
+      "id": "busca_linear_desempenho_v4",
+      "algoritmo": "busca_linear",
+      "codigo": "for i in range(len(lista)):\n    lista_temp = list(lista)\n    if lista_temp[i] == alvo:\n        return i\nreturn -1",
+      "parametros": "lista,alvo",
+      "real": "desempenho",
+      "prevista": "desempenho",
+      "confianca": 0.9269444444444446,
+      "segunda": "excesso",
+      "acertou": true
+    },
+    {
+      "id": "bubble_sort_desempenho_v6",
+      "algoritmo": "bubble_sort",
+      "codigo": "n = len(lista)\nfor i in range(n):\n    trocado = False\n    comparacoes = 0\n    for j in range(0, n - i - 1):\n        for _ in range(n):\n            comparacoes += 1\n        if lista[j] > lista[j + 1]:\n            lista[j], lista[j + 1] = (lista[j + 1], lista[j])\n            trocado = True\n    if not trocado:\n        break\nreturn lista",
+      "parametros": "lista",
+      "real": "desempenho",
+      "prevista": "excesso",
+      "confianca": 0.5066666666666667,
+      "segunda": "comissao",
+      "acertou": false
+    },
+    {
+      "id": "media_ponderada_excesso_v6",
+      "algoritmo": "media_ponderada",
+      "codigo": "soma_valores = 0\nsoma_pesos = 0\nfor v, p in zip(valores, pesos):\n    soma_valores += v * p\n    soma_pesos += p\n    if False:\n        soma_valores = 0\nreturn soma_valores / soma_pesos if soma_pesos else 0",
+      "parametros": "valores,pesos",
+      "real": "excesso",
+      "prevista": "excesso",
+      "confianca": 0.7366666666666667,
+      "segunda": "inicializacao",
+      "acertou": true
+    },
+    {
+      "id": "media_ponderada_desempenho_v6",
+      "algoritmo": "media_ponderada",
+      "codigo": "soma_valores = 0\nsoma_pesos = 0\nfor i in range(min(len(valores), len(pesos))):\n    for _ in range(len(valores)):\n        pass\n    soma_valores += valores[i] * pesos[i]\n    soma_pesos += pesos[i]\nreturn soma_valores / soma_pesos if soma_pesos else 0",
+      "parametros": "valores,pesos",
+      "real": "desempenho",
+      "prevista": "dados",
+      "confianca": 0.26330555555555557,
+      "segunda": "comissao",
+      "acertou": false
+    },
+    {
+      "id": "calcular_media_controle_v6",
+      "algoritmo": "calcular_media",
+      "codigo": "soma = 0\nfor num in numeros:\n    if num == num and num > -999999:\n        pass\n    soma += num\nreturn soma / len(numeros) if numeros else 0",
+      "parametros": "numeros",
+      "real": "controle",
+      "prevista": "controle",
+      "confianca": 0.6933333333333334,
+      "segunda": "dados",
+      "acertou": true
+    },
+    {
+      "id": "fatorial_dados_v3",
+      "algoritmo": "fatorial",
+      "codigo": "resultado = 1\nfor i in range(1, n + 1):\n    resultado *= i\nreturn resultado if n is not None else resultado",
+      "parametros": "n",
+      "real": "dados",
+      "prevista": "comissao",
+      "confianca": 0.5556949213817821,
+      "segunda": "dados",
+      "acertou": false
+    },
+    {
+      "id": "media_ponderada_comissao_v1",
+      "algoritmo": "media_ponderada",
+      "codigo": "soma = 0\nfor v in valores:\n    soma += v\nreturn soma / len(valores) if valores else 0",
+      "parametros": "valores,pesos",
+      "real": "comissao",
+      "prevista": "computacao",
+      "confianca": 0.4403358516872018,
+      "segunda": "comissao",
+      "acertou": false
+    },
+    {
+      "id": "busca_binaria_controle_v6",
+      "algoritmo": "busca_binaria",
+      "codigo": "esquerda = 0\ndireita = len(lista) - 1\nwhile esquerda <= direita:\n    meio = (esquerda + direita) // 2\n    if lista[meio] < alvo:\n        esquerda = meio + 1\n    elif lista[meio] > alvo:\n        direita = meio - 1\n    elif False:\n        return meio\nreturn -1",
+      "parametros": "lista,alvo",
+      "real": "controle",
+      "prevista": "excesso",
+      "confianca": 0.5133333333333333,
+      "segunda": "dados",
+      "acertou": false
+    },
+    {
+      "id": "media_ponderada_controle_v6",
+      "algoritmo": "media_ponderada",
+      "codigo": "soma_valores = 0\nsoma_pesos = 0\nfor v, p in zip(valores, pesos):\n    if p >= 0 or p < 0:\n        soma_valores += v * p\n    soma_pesos += p\nreturn soma_valores / soma_pesos if soma_pesos else 0",
+      "parametros": "valores,pesos",
+      "real": "controle",
+      "prevista": "desempenho",
+      "confianca": 0.6266666666666667,
+      "segunda": "controle",
+      "acertou": false
+    },
+    {
+      "id": "busca_binaria_controle_v1",
+      "algoritmo": "busca_binaria",
+      "codigo": "esquerda = 0\ndireita = len(lista) - 1\nwhile esquerda >= direita:\n    meio = (esquerda + direita) // 2\n    if lista[meio] == alvo:\n        return meio\n    elif lista[meio] < alvo:\n        esquerda = meio + 1\n    else:\n        direita = meio - 1\nreturn -1",
+      "parametros": "lista,alvo",
+      "real": "controle",
+      "prevista": "computacao",
+      "confianca": 0.27959084385400207,
+      "segunda": "dados",
+      "acertou": false
+    },
+    {
+      "id": "busca_binaria_controle_v2",
+      "algoritmo": "busca_binaria",
+      "codigo": "esquerda = 0\ndireita = len(lista) - 1\nwhile esquerda <= direita:\n    meio = (esquerda + direita) // 2\n    if lista[meio] < alvo:\n        esquerda = meio + 1\n    elif lista[meio] > alvo:\n        direita = meio - 1\n    else:\n        esquerda = meio + 1\nreturn -1",
+      "parametros": "lista,alvo",
+      "real": "controle",
+      "prevista": "excesso",
+      "confianca": 0.37666666666666665,
+      "segunda": "controle",
+      "acertou": false
+    },
+    {
+      "id": "reverter_string_excesso_v2",
+      "algoritmo": "reverter_string",
+      "codigo": "reversa = ''\nfor char in s:\n    maiuscula = char.upper()\n    reversa = char + reversa\nreturn reversa",
+      "parametros": "s",
+      "real": "excesso",
+      "prevista": "desempenho",
+      "confianca": 0.4302777777777777,
+      "segunda": "excesso",
+      "acertou": false
+    },
+    {
+      "id": "busca_linear_excesso_v6",
+      "algoritmo": "busca_linear",
+      "codigo": "for i in range(len(lista)):\n    if lista[i] == alvo:\n        return i\n        print('nunca executado')\nreturn -1",
+      "parametros": "lista,alvo",
+      "real": "excesso",
+      "prevista": "excesso",
+      "confianca": 0.39666666666666667,
+      "segunda": "desempenho",
+      "acertou": true
+    },
+    {
+      "id": "calcular_media_comissao_v1",
+      "algoritmo": "calcular_media",
+      "codigo": "soma = 0\nfor num in numeros:\n    soma += num\nreturn soma",
+      "parametros": "numeros",
+      "real": "comissao",
+      "prevista": "comissao",
+      "confianca": 0.5053444594291324,
+      "segunda": "computacao",
+      "acertou": true
+    },
+    {
+      "id": "calcular_media_dados_v2",
+      "algoritmo": "calcular_media",
+      "codigo": "soma = 0\nfor i in range(len(numeros) + 1):\n    soma += numeros[i]\nreturn soma / len(numeros) if numeros else 0",
+      "parametros": "numeros",
+      "real": "dados",
+      "prevista": "comissao",
+      "confianca": 0.4108757262164125,
+      "segunda": "dados",
+      "acertou": false
+    },
+    {
+      "id": "bubble_sort_desempenho_v3",
+      "algoritmo": "bubble_sort",
+      "codigo": "n = len(lista)\nfor i in range(n):\n    trocado = False\n    if lista == sorted(lista):\n        pass\n    for j in range(0, n - i - 1):\n        if lista[j] > lista[j + 1]:\n            lista[j], lista[j + 1] = (lista[j + 1], lista[j])\n            trocado = True\n    if not trocado:\n        break\nreturn lista",
+      "parametros": "lista",
+      "real": "desempenho",
+      "prevista": "desempenho",
+      "confianca": 0.7,
+      "segunda": "excesso",
+      "acertou": true
+    },
+    {
+      "id": "ordenar_lista_comissao_v2",
+      "algoritmo": "ordenar_lista",
+      "codigo": "resultado = []\nfor item in lista:\n    if item not in resultado:\n        resultado.append(item)\nreturn resultado",
+      "parametros": "lista",
+      "real": "comissao",
+      "prevista": "comissao",
+      "confianca": 0.5038888888888888,
+      "segunda": "controle",
+      "acertou": true
+    },
+    {
+      "id": "reverter_string_inicializacao_v3",
+      "algoritmo": "reverter_string",
+      "codigo": "reversa = []\nfor char in s:\n    reversa = char + reversa\nreturn reversa",
+      "parametros": "s",
+      "real": "inicializacao",
+      "prevista": "computacao",
+      "confianca": 0.7091641044141045,
+      "segunda": "dados",
+      "acertou": false
+    },
+    {
+      "id": "fatorial_computacao_v6",
+      "algoritmo": "fatorial",
+      "codigo": "resultado = 1\nfor i in range(1, n + 1):\n    resultado //= i\nreturn resultado",
+      "parametros": "n",
+      "real": "computacao",
+      "prevista": "computacao",
+      "confianca": 0.4403358516872018,
+      "segunda": "comissao",
+      "acertou": true
+    },
+    {
+      "id": "ordenar_lista_inicializacao_v1",
+      "algoritmo": "ordenar_lista",
+      "codigo": "for i in range(len(lista)):\n    for j in range(i + 1, len(lista)):\n        if lista[i] > lista[j]:\n            auxiliar.append(lista[i])\n            lista[i], lista[j] = (lista[j], lista[i])\nreturn lista",
+      "parametros": "lista",
+      "real": "inicializacao",
+      "prevista": "inicializacao",
+      "confianca": 0.6066666666666667,
+      "segunda": "dados",
+      "acertou": true
+    },
+    {
+      "id": "fatorial_inicializacao_v1",
+      "algoritmo": "fatorial",
+      "codigo": "for i in range(1, n + 1):\n    resultado *= i\nreturn resultado",
+      "parametros": "n",
+      "real": "inicializacao",
+      "prevista": "inicializacao",
+      "confianca": 0.9533333333333334,
+      "segunda": "comissao",
+      "acertou": true
+    },
+    {
+      "id": "contar_vogais_dados_v3",
+      "algoritmo": "contar_vogais",
+      "codigo": "primeiro = s[0]\nvogais = 'aeiouAEIOU'\ncontador = 0\nfor char in s:\n    if char in vogais:\n        contador += 1\nreturn contador",
+      "parametros": "s",
+      "real": "dados",
+      "prevista": "dados",
+      "confianca": 0.7477777777777778,
+      "segunda": "excesso",
+      "acertou": true
+    },
+    {
+      "id": "fibonacci_inicializacao_v5",
+      "algoritmo": "fibonacci",
+      "codigo": "x, y = (0, 1)\nfor _ in range(n):\n    a, b = (b, a + b)\nreturn a",
+      "parametros": "n",
+      "real": "inicializacao",
+      "prevista": "inicializacao",
+      "confianca": 0.9966666666666667,
+      "segunda": "dados",
+      "acertou": true
+    },
+    {
+      "id": "media_ponderada_computacao_v2",
+      "algoritmo": "media_ponderada",
+      "codigo": "soma_valores = 0\nsoma_pesos = 0\nfor v, p in zip(valores, pesos):\n    soma_valores += v * p\n    soma_pesos += v\nreturn soma_valores / soma_pesos if soma_pesos else 0",
+      "parametros": "valores,pesos",
+      "real": "computacao",
+      "prevista": "computacao",
+      "confianca": 0.5910864968364964,
+      "segunda": "comissao",
+      "acertou": true
+    },
+    {
+      "id": "reverter_string_desempenho_v3",
+      "algoritmo": "reverter_string",
+      "codigo": "reversa = ''\nfor char in s:\n    for _ in s:\n        pass\n    reversa = char + reversa\nreturn reversa",
+      "parametros": "s",
+      "real": "desempenho",
+      "prevista": "excesso",
+      "confianca": 0.7269444444444444,
+      "segunda": "desempenho",
+      "acertou": false
+    },
+    {
+      "id": "calcular_media_comissao_v5",
+      "algoritmo": "calcular_media",
+      "codigo": "produto = 1\nfor num in numeros:\n    produto *= num\nreturn produto ** (1 / len(numeros)) if numeros else 0",
+      "parametros": "numeros",
+      "real": "comissao",
+      "prevista": "computacao",
+      "confianca": 0.4403358516872018,
+      "segunda": "comissao",
+      "acertou": false
+    },
+    {
+      "id": "reverter_string_comissao_v6",
+      "algoritmo": "reverter_string",
+      "codigo": "reversa = ''\nfor char in s:\n    reversa = char + reversa\nreturn len(reversa)",
+      "parametros": "s",
+      "real": "comissao",
+      "prevista": "computacao",
+      "confianca": 0.4285202159668104,
+      "segunda": "dados",
+      "acertou": false
+    },
+    {
+      "id": "calcular_media_excesso_v2",
+      "algoritmo": "calcular_media",
+      "codigo": "soma = 0\nfor num in numeros:\n    soma += num\n    soma += 0\nreturn soma / len(numeros) if numeros else 0",
+      "parametros": "numeros",
+      "real": "excesso",
+      "prevista": "excesso",
+      "confianca": 0.8685912698412699,
+      "segunda": "desempenho",
+      "acertou": true
+    },
+    {
+      "id": "fatorial_inicializacao_v5",
+      "algoritmo": "fatorial",
+      "codigo": "valor = 1\nfor i in range(1, n + 1):\n    resultado *= i\nreturn resultado",
+      "parametros": "n",
+      "real": "inicializacao",
+      "prevista": "inicializacao",
+      "confianca": 1.0,
+      "segunda": "comissao",
+      "acertou": true
+    }
+  ]
+}
