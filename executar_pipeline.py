@@ -1,13 +1,16 @@
 """
 Roda o projeto inteiro, nas 7 etapas, em ordem. Se uma etapa falhar, o pipeline para.
-No fim ficam prontos os resultados em resultados/, o dashboard.html e o Relatorio_do_Projeto.docx.
+No fim ficam prontos os resultados em resultados/, o dashboard.html e o Relatorio_do_Projeto.docx,
+e o dashboard.html (o relatório em HTML) abre no navegador.
 Para rodar: python executar_pipeline.py
+Para não abrir o navegador: python executar_pipeline.py --sem-abrir
 """
 
 import os
 import subprocess
 import sys
 import time
+import webbrowser
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 ETAPAS = [
@@ -35,6 +38,10 @@ def main():
         print(f"Etapa concluída em {time.time() - inicio:.1f} s".replace(".", ","), flush=True)
     print(f"\nPipeline concluído em {time.time() - inicio_total:.0f} s", flush=True)
     print("Resultados em resultados/, dashboard em dashboard.html, relatório em Relatorio_do_Projeto.docx", flush=True)
+    if "--sem-abrir" not in sys.argv:
+        caminho = os.path.join(BASE_DIR, "dashboard.html")
+        print("Abrindo o dashboard.html no navegador", flush=True)
+        webbrowser.open("file:///" + caminho.replace("\\", "/"))
 
 
 if __name__ == "__main__":

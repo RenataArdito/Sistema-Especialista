@@ -25,8 +25,9 @@ pip install pandas numpy scikit-learn joblib matplotlib seaborn python-docx
 python executar_pipeline.py
 ```
 
-Roda as 7 etapas e gera os resultados em `resultados/`, o `dashboard.html` (abre no navegador) e o
-`Relatorio_do_Projeto.docx`.
+Roda as 7 etapas e gera os resultados em `resultados/`, o `dashboard.html` e o
+`Relatorio_do_Projeto.docx`. No fim, o `dashboard.html` (o relatório completo em HTML) abre sozinho no
+navegador. Para não abrir, use `python executar_pipeline.py --sem-abrir`.
 
 Para classificar as funções de um arquivo qualquer, depois do pipeline:
 
