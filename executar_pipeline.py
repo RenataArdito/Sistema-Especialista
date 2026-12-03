@@ -17,7 +17,7 @@ ETAPAS = [
     ("base de dados", [("dados", "gerar_ampliacao.py"), ("dados", "construir_dataset.py")]),
     ("pré-processamento e atributos", [("preprocessamento", "preprocessamento.py")]),
     ("treino e avaliação", [("modelo", "treinar_avaliar.py")]),
-    ("comparação com outros 2 algoritmos", [("modelo", "comparacao_algoritmos.py")]),
+    ("comparação com outros algoritmos, baselines e teste estatístico", [("modelo", "comparacao_algoritmos.py")]),
     ("relevância dos atributos e explicação", [("modelo", "relevancia_explicacao.py")]),
     ("generalização com algoritmo nunca visto", [("modelo", "generalizacao.py")]),
     ("dashboard e relatório", [(".", "dashboard.py"), ("relatorio", "gerar_relatorio.py")]),

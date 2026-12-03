@@ -51,6 +51,19 @@
     "f1_visto": 0.5803311374851209,
     "f1_nunca_visto": 0.4688726182645532
   },
+  "regras_ast": {
+    "f1_macro": 0.318089307275916,
+    "acuracia": 0.34285714285714286,
+    "f1_por_categoria": {
+      "comissao": 0.3113456464379947,
+      "computacao": 0.0,
+      "controle": 0.0,
+      "dados": 0.3561643835616438,
+      "desempenho": 0.5517241379310345,
+      "excesso": 0.21951219512195122,
+      "inicializacao": 0.7878787878787878
+    }
+  },
   "robustez": {
     "comentarios": 1.0,
     "nomes curtos": 1.0,

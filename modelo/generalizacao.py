@@ -1,7 +1,8 @@
 """
 Etapa 6 do pipeline: testa se o modelo reconhece o defeito ou só o programa.
 Treina sem um dos 10 algoritmos-base e testa nos 42 exemplos dele (repetido para os 10), e compara com
-uma validação em que todo algoritmo aparece no treino. Também mede se renomear variáveis muda as previsões.
+uma validação em que todo algoritmo aparece no treino e com o baseline por regras sobre a AST, que não
+aprende com os dados. Também mede se renomear variáveis muda as previsões.
 Grava generalizacao.json e o gráfico. Para rodar: python generalizacao.py
 """
 
@@ -12,9 +13,9 @@ import pandas as pd
 from sklearn.metrics import accuracy_score, f1_score
 from sklearn.model_selection import StratifiedKFold
 
-from comum import (ATRIBUTOS, CONFIG_RF, DIR_RESULTADOS, RANDOM_STATE, USAR_AMPLIACAO, algoritmo_fora,
+from comum import (ATRIBUTOS, CONFIG_RF, DIR_RESULTADOS, NOMES, RANDOM_STATE, USAR_AMPLIACAO, algoritmo_fora,
                    carregar_ampliacao, carregar_features, dividir_treino_teste, ler_json, plt, random_forest,
-                   salvar_figura, salvar_json, treinar)
+                   regras_ast, salvar_figura, salvar_json, treinar)
 from reescrita import comentar, features_de, renomear
 
 
@@ -38,6 +39,16 @@ def main():
     for a, v in sorted(por_alg.items(), key=lambda kv: kv[1]["nunca_visto"]):
         print(f"  {a:18s} acurácia visto {v['visto']:.2f}, nunca visto {v['nunca_visto']:.2f}")
 
+    # as regras não aprendem com os dados: aplicá-las às 420 funções equivale a testar com todo algoritmo fora
+    pred_regras = regras_ast(df)
+    categorias = sorted(y.unique())
+    f1_cat = f1_score(y, pred_regras, labels=categorias, average=None, zero_division=0)
+    regras = {"f1_macro": float(f1_score(y, pred_regras, average="macro")),
+              "acuracia": float(accuracy_score(y, pred_regras)),
+              "f1_por_categoria": {c: float(v) for c, v in zip(categorias, f1_cat)}}
+    print(f"Regras sobre a AST nas 420 funções: F1 {regras['f1_macro']:.3f} ("
+          + ", ".join(f"{NOMES[c]} {v:.2f}" for c, v in regras["f1_por_categoria"].items()) + ")")
+
     # robustez a reescritas que não mudam o defeito (teste, 84 exemplos)
     treino, teste = dividir_treino_teste(df)
     modelo = treinar(fab, treino, ATRIBUTOS, ampliacao)
@@ -53,7 +64,7 @@ def main():
     inicial = None
     if os.path.exists(os.path.join(DIR_RESULTADOS, "estudo_decisoes.json")):
         inicial = ler_json("estudo_decisoes.json")["generalizacao_420"]["inicial"]
-    salvar_json("generalizacao.json", {"final": r, "inicial": inicial, "robustez": robustez})
+    salvar_json("generalizacao.json", {"final": r, "inicial": inicial, "regras_ast": regras, "robustez": robustez})
 
     fig, ax = plt.subplots(figsize=(7.5, 4.2))
     x = np.arange(2)

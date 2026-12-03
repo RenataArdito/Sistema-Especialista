@@ -144,6 +144,8 @@ def main():
 
     linhas_comp = [[f"<b>{esc(k)}</b>", f"{n(v['f1_media'])} ± {n(v['f1_desvio'])}", pc(v["teste_acuracia"]),
                     n(v["teste_f1"])] for k, v in comp["algoritmos"].items()]
+    linhas_comp += [[f"<small>Baseline:</small> {esc(k)}", f"{n(v['f1_media'])} ± {n(v['f1_desvio'])}",
+                     pc(v["teste_acuracia"]), n(v["teste_f1"])] for k, v in comp["baselines"].items()]
     rf = comp["algoritmos"]["Random Forest"]
     outros = {k: v for k, v in comp["algoritmos"].items() if k != "Random Forest"}
     melhor_outro = max(outros, key=lambda k: outros[k]["f1_media"])
@@ -155,6 +157,14 @@ def main():
         txt_comp = (f"A {melhor_outro} teve F1 médio um pouco maior ({n(outros[melhor_outro]['f1_media'])}) que o Random "
                     f"Forest ({n(rf['f1_media'])}). O Random Forest foi mantido por ser o modelo do artigo e por fornecer "
                     "a relevância usada nas explicações.")
+    base = comp["baselines"]
+    txt_comp += (f" Os baselines dão a escala: regras sobre a AST, escritas a partir das definições das categorias, "
+                 f"chegam a {n(base['Regras sobre a AST']['f1_media'])}, e o Dummy fica entre "
+                 f"{n(base['Dummy (mais frequente)']['f1_media'])} e {n(base['Dummy (estratificado)']['f1_media'])}.")
+    txt_pareado = " ".join(
+        f"Contra a {k}, o Random Forest foi melhor em {v['vitorias_rf']} das {v['particoes']} partições "
+        f"(t corrigido: p = {n(v['p_t_corrigido'], 3)}; Wilcoxon: p = {n(v['p_wilcoxon'], 4)})."
+        for k, v in comp["teste_pareado"].items())
 
     por_alg = g_fim["por_algoritmo"]
     pior = min(por_alg, key=lambda a: por_alg[a]["nunca_visto"])
@@ -332,7 +342,10 @@ a taxonomia do artigo de referência está fora do escopo deste trabalho. O test
 <h2 id="comparacao">Comparação com outros algoritmos</h2>
 <div class="grade2">
 <div>{tabela(["Algoritmo", "F1 validação (média ± desvio)", "Acurácia teste", "F1 teste"], linhas_comp)}
-<p>{txt_comp}</p></div>
+<p>{txt_comp}</p>
+<p><b>Teste pareado nas 15 partições.</b> {txt_pareado} O t corrigido de Nadeau e Bengio (2003) leva em conta que as
+partições compartilham exemplos; o Wilcoxon trata as 15 medidas como independentes e por isso tende a indicar significância
+com mais facilidade. Como os resultados vêm de uma única base, sintética, não se afirma superioridade geral de um modelo.</p></div>
 <figure>{img("comparacao_algoritmos.png", "Comparação de algoritmos")}<figcaption>Barras: média do F1 em 15 rodadas de validação; traço: variação entre as rodadas.</figcaption></figure>
 </div>
 
@@ -343,7 +356,8 @@ a taxonomia do artigo de referência está fora do escopo deste trabalho. O test
 <figure>{img("generalizacao_visto_nao_visto.png", "F1 com algoritmo visto e não visto")}<figcaption>F1 com o algoritmo presente no treino e com o algoritmo nunca visto, antes e depois do refinamento.</figcaption></figure>
 <div><p>Com algoritmos nunca vistos, o F1 do modelo final é {n(g_fim['f1_nunca_visto'])}, contra {n(g_fim['f1_visto'])} quando o
 algoritmo aparece no treino. Parte do acerto ainda vem de reconhecer programas parecidos. Essa é uma limitação real do trabalho,
-que diminuiu com o refinamento (antes: {n(g_ini['f1_nunca_visto'])}), mas não desapareceu.</p>
+que diminuiu com o refinamento (antes: {n(g_ini['f1_nunca_visto'])}), mas não desapareceu. O baseline por regras sobre a AST,
+que não aprende com os dados, fica em {n(gen['regras_ast']['f1_macro'])} nas mesmas 420 funções.</p>
 <p><small>Este “nunca visto” é medido nos 420 exemplos; o da seção “Como chegamos aqui” é medido só no treino, por isso os
 valores são um pouco diferentes.</small></p>
 <p>O caso mais difícil é <code>{esc(pior)}</code>: quando fica de fora, a acurácia é {pc(por_alg[pior]['nunca_visto'])},

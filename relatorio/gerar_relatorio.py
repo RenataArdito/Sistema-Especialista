@@ -719,8 +719,24 @@ h2("23. Comparação com outros algoritmos")
 linhas = [["Algoritmo", "F1 validação (média ± desvio)", "Acurácia teste", "F1 teste"]]
 for k, v in comp["algoritmos"].items():
     linhas.append([k, f"{n(v['f1_media'], 3)} ± {n(v['f1_desvio'], 3)}", pc(v["teste_acuracia"]), n(v["teste_f1"], 3)])
-tabela(linhas, "Comparação nas mesmas condições do modelo final.")
+for k, v in comp["baselines"].items():
+    linhas.append([f"Baseline: {k}", f"{n(v['f1_media'], 3)} ± {n(v['f1_desvio'], 3)}", pc(v["teste_acuracia"]),
+                   n(v["teste_f1"], 3)])
+tabela(linhas, "Comparação nas mesmas condições do modelo final, com dois baselines nas mesmas partições.")
 figura("comparacao_algoritmos.png", "F1 médio e variação na validação cruzada.", 4.6)
+par("Os baselines dão a escala do resultado. O Dummy prevê a categoria mais frequente ou sorteia categorias na "
+    "proporção do treino. As regras sobre a AST não aprendem com os dados: aplicam, em ordem, uma regra fixa por "
+    "categoria, escrita a partir das definições (variável lida antes de receber valor ou iniciada com None indica "
+    "inicialização; chamada que percorre a coleção ou fatiamento dentro de laço indica desempenho; if com condição "
+    "constante, operação entre operandos idênticos ou função aninhada indica excesso; posição fixa acessada sem verificar "
+    "se a coleção está vazia indica dados; o resto fica como comissão).")
+par("Teste pareado nas 15 partições. " + " ".join(
+    f"Contra a {k}, o Random Forest foi melhor em {v['vitorias_rf']} das {v['particoes']} partições, com diferença média "
+    f"de {n(v['diferenca_media'], 3)} (t corrigido: p = {n(v['p_t_corrigido'], 3)}; Wilcoxon: p = {n(v['p_wilcoxon'], 4)})."
+    for k, v in comp["teste_pareado"].items()) +
+    " O t corrigido de Nadeau e Bengio (2003) leva em conta que as partições compartilham exemplos; o Wilcoxon trata as "
+    "15 medidas como independentes e é usado como complemento. Como os resultados vêm de uma única base, sintética, não "
+    "se afirma superioridade geral de um modelo.")
 rf = comp["algoritmos"]["Random Forest"]
 melhor = max(comp["algoritmos"], key=lambda k: comp["algoritmos"][k]["f1_media"])
 if melhor == "Random Forest":
@@ -739,6 +755,11 @@ par(f"Ponto de partida: F1 {n(g_ini['f1_visto'])} com algoritmo visto e {n(g_ini
     "melhorou, mas a distância entre as duas situações continua: parte do acerto vem de reconhecer programas parecidos com "
     "os do treino. É a principal limitação do trabalho. Este “nunca visto” é medido nos 420 exemplos; o da Seção 21 é "
     "medido só no treino, por isso os valores são um pouco diferentes.")
+reg = gen["regras_ast"]
+par(f"O baseline por regras sobre a AST não aprende com os dados, então aplicá-lo às 420 funções equivale a testar com "
+    f"todo algoritmo fora: F1 de {n(reg['f1_macro'], 3)}. Em inicialização, só as duas regras da categoria já chegam a F1 "
+    f"de {n(reg['f1_por_categoria']['inicializacao'])}, sinal de que parte do acerto nessa categoria vem da forma como o "
+    "defeito foi inserido.")
 pa = g_fim["por_algoritmo"]
 tabela([["Algoritmo-base", "Acurácia (visto)", "Acurácia (nunca visto)"]] +
        [[a, pc(v["visto"], 0), pc(v["nunca_visto"], 0)] for a, v in sorted(pa.items(), key=lambda kv: kv[1]["nunca_visto"])],

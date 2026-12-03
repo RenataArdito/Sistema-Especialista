@@ -84,6 +84,10 @@ Por quê:
 - Acrescentamos ao relatório a leitura cautelosa do teste (cada acerto vale cerca de 1,2 ponto percentual), a
   origem do ganho, a ressalva sobre `num_linhas` e a seção sobre o uso do sistema no processo de inspeção.
 - A checagem com código real (QuixBugs) ficou como trabalho futuro.
+- Comparação com dois baselines nas mesmas partições (Dummy e regras sobre a AST, escritas a partir das definições
+  das categorias) e teste pareado nas 15 partições (t corrigido de Nadeau e Bengio; Wilcoxon como complemento), na
+  etapa 4. As regras também são aplicadas às 420 funções na etapa 6, como referência para o algoritmo nunca visto.
+- Versões das bibliotecas fixadas em `requirements.txt`.
 
 ## Resultado atual
 
@@ -97,4 +101,6 @@ Por quê:
 
 A melhora é modesta. O teste tem 12 exemplos por categoria, então a diferença no teste é indício, não prova;
 a evidência principal está na validação cruzada. Comparação final: Random Forest 0,584, Regressão Logística
-0,548, Árvore de Decisão 0,538 (F1 na validação).
+0,548, Árvore de Decisão 0,538 (F1 na validação). Baselines: regras sobre a AST 0,296 e Dummy entre 0,034 e 0,139.
+O teste t corrigido indica diferença significativa contra a Árvore de Decisão (p = 0,001), mas não contra a
+Regressão Logística (p = 0,07). Com algoritmo nunca visto, as regras ficam em 0,318, contra 0,505 do modelo.

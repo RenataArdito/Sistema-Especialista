@@ -13,10 +13,10 @@ estrutura do código.
 
 ## Como instalar
 
-Python 3 e as bibliotecas:
+Python 3.13 e as bibliotecas nas versões usadas para gerar os resultados:
 
 ```bash
-pip install pandas numpy scikit-learn joblib matplotlib seaborn python-docx
+pip install -r requirements.txt
 ```
 
 ## Como rodar
@@ -41,11 +41,12 @@ python modelo/classificar.py caminho/do/arquivo.py
 | --- | --- |
 | `dados/` | as 420 funções com defeito (`erros.py`), o gerador dos exemplos extras de treino e a montagem da tabela |
 | `preprocessamento/` | padronização do código e cálculo dos atributos |
-| `modelo/` | treino e avaliação, comparação de algoritmos, relevância e explicação, generalização, estudo das decisões e a ferramenta `classificar.py` |
+| `modelo/` | treino e avaliação, comparação com outros algoritmos e baselines (com teste estatístico), relevância e explicação, generalização, estudo das decisões e a ferramenta `classificar.py` |
 | `relatorio/` | gerador do `Relatorio_do_Projeto.docx` |
 | `resultados/` | tudo o que o pipeline gera |
 | `historico/` | material das entregas semanais anteriores |
 | `docs/` | declaração de uso de IA |
 | `dashboard.py` | gera o `dashboard.html` |
 | `executar_pipeline.py` | roda as 7 etapas |
+| `requirements.txt` | bibliotecas e versões usadas |
 | `diario_de_decisoes.md` | o que testamos, decidimos e por quê |

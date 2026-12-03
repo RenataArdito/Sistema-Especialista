@@ -108,6 +108,21 @@ def algoritmo_fora(fabrica, df, colunas, ampliacao=None, taxonomia=None):
     return saida
 
 
+def regras_ast(df):
+    # baseline por regras: uma regra fixa por categoria, escrita a partir das definições das categorias e aplicada
+    # em ordem, sem aprender com os dados; o que nenhuma regra pega fica como comissão
+    regras = [
+        ("inicializacao", (df["uso_antes_definicao"] > 0) | (df["atrib_none"] > 0)),
+        ("desempenho", (df["custosas_em_lacos"] > 0) | (df["fatias_em_lacos"] > 0)),
+        ("excesso", (df["if_constante"] > 0) | (df["operandos_identicos"] > 0) | (df["num_defs_aninhadas"] > 0)),
+        ("dados", df["indice_constante_sem_guarda"] > 0),
+    ]
+    previsto = pd.Series("comissao", index=df.index, dtype=object)
+    for categoria, condicao in reversed(regras):
+        previsto[condicao] = categoria
+    return previsto.to_numpy()
+
+
 def treinar(fabrica, treino, colunas, ampliacao=None, taxonomia=None):
     base = _treino_com_ampliacao(treino, ampliacao)
     return fabrica().fit(base[colunas], _rotulos(base["categoria"], taxonomia))
